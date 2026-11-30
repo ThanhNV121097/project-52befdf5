@@ -59,6 +59,7 @@ export default function Shop() {
   const sortLabel = useContent("pages.shop.sort");
   const searchLabel = useContent("pages.shop.search");
   const [q, setQ] = useState(t.q);
+  const [filters, setFilters] = useState(false);
   useEffect(() => { setQ(t.q); }, [t.q]);
   const search = (e: FormEvent) => { e.preventDefault(); t.setQ(q.trim()); };
   const one = t.list("category").length === 1 ? origins.find((d) => d.id === t.list("category")[0]) : undefined;
@@ -110,8 +111,12 @@ export default function Shop() {
         <p className="mb-6 text-sm text-ink-soft"><T k="pages.shop.searching" />{" "}<span className="font-medium text-ink">“{t.q}”</span></p>
       )}
 
+      <button type="button" aria-expanded={filters} onClick={() => setFilters((f) => !f)} data-testid="shop-filters"
+        className={`mb-6 inline-flex items-center gap-2 lg:hidden ${cream}`}>
+        <Icon name="filter" size={18} /><T k="pages.shop.filters" />
+      </button>
       <div className="flex flex-col gap-8 lg:flex-row lg:gap-12">
-        <div className="flex flex-col gap-6 lg:w-56 lg:shrink-0">
+        <div className={`${filters ? "flex" : "hidden"} flex-col gap-6 lg:flex lg:w-56 lg:shrink-0`}>
           <FilterRail
             clear={<T k="pages.shop.clear" />}
             groups={[
