@@ -6,6 +6,7 @@ import ContactForm from "../components/ContactForm";
 import { digits } from "../components/ContactDock";
 import Icon, { type IconName } from "../components/Icon";
 import MapEmbed from "../components/MapEmbed";
+import { Picture } from "../picture";
 import PhotoBand from "../components/PhotoBand";
 import { brown, cream } from "../components/ProductCard";
 import SectionHead from "../components/SectionHead";
@@ -72,7 +73,10 @@ export default function Contact() {
         <section className="pt-24">
           <SectionHead k="pages.contact.map" />
           <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
-            <MapEmbed className="h-[26rem] overflow-hidden rounded" />
+            <div className="relative h-[26rem] overflow-hidden rounded bg-surface">
+              <Picture src="/images/contact-street.jpg" alt="" width={1280} height={960} className="absolute inset-0 h-full w-full object-cover" />
+              <MapEmbed className="absolute inset-0 h-full" />
+            </div>
             <div className="flex flex-col justify-between gap-8 rounded bg-surface p-6 lg:p-8">
               <div className="flex flex-col gap-4">
                 <span className="grid h-11 w-11 place-items-center rounded-full bg-ground text-accent"><Icon name="address" size={20} /></span>
