@@ -1,4 +1,4 @@
-import { useRecord } from "../data";
+import { useCollection, useRecord } from "../data";
 
 /**
  * What this roastery's records are, as the pages read them. The fields are
@@ -35,8 +35,6 @@ export interface Product {
   altitude?: string;
   variety?: string;
   producer?: string;
-  rating?: number;
-  review_count?: number;
   image?: string;
   image_back?: string;
   image_detail?: string;
@@ -66,10 +64,7 @@ export interface Terms {
   sub_ship_day: number;
   sub_rules: string;
   founded: number;
-  beans_per_week: number;
   kg_per_week: number;
-  rating: number;
-  review_count: number;
 }
 
 export interface Review {
@@ -142,6 +137,19 @@ export function picturesOf(p: Product): string[] {
 /** The price of one bag of a size. */
 export function priceFor(p: Product, size: Size): number {
   return size === "500g" ? p.price_500 : p.price;
+}
+
+/**
+ * WHAT CUSTOMERS SAY, IN FIGURES: the average and the count, worked out from
+ * the reviews themselves (src/data/reviews.json) and never typed in anywhere
+ * else, so a bean's line, its Reviews tab, the home page and /about all quote
+ * the same thing. Pass a bean's id for its own; leave it out for the
+ * roastery's.
+ */
+export function useReviewStats(product?: string): { average: number; count: number } {
+  const { items, total } = useCollection<Review>("reviews", { where: product ? { product } : {}, pageSize: 1000 });
+  const sum = items.reduce((s, r) => s + (r.rating ?? 0), 0);
+  return { average: items.length > 0 ? sum / items.length : 0, count: total };
 }
 
 /** The roastery's terms, from src/data/shop.json. */
