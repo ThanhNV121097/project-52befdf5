@@ -76,7 +76,9 @@ export default function Subscribe() {
   const input = "w-full appearance-none rounded-[var(--radius-sm)] border border-field bg-ground px-4 py-3 text-ink";
   return (
     <div className="pt-8">
-      <PhotoBand image="/images/subscribe-band.jpg">
+      <PhotoBand image="/images/subscribe-band.jpg" aside={terms && terms.sub_discount > 0 && (
+        <p data-record="shop:hat-moc" className="rounded-[var(--radius-sm)] bg-[var(--pill-dark)] px-5 py-3 text-sm"><span className="font-display text-4xl font-semibold tabular-nums">{terms.sub_discount}%</span> <T k="pages.subscribe.off" /></p>
+      )}>
         <T k="pages.subscribe.band_title" as="h1" className="max-w-[16ch] font-display text-[length:var(--size-h1)] font-semibold leading-[1.08]" />
         <a href="#builder" className={cream}><T k="pages.subscribe.band_cta" /></a>
       </PhotoBand>
