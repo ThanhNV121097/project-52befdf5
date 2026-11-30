@@ -5,7 +5,7 @@ import { usePageMeta } from "../seo";
 import { useCollection, useRecord } from "../data";
 import { addToCart } from "../lib/cart";
 import { formatDate, formatPrice } from "../lib/format";
-import { GRINDS, SIZES, picturesOf, priceFor, useTerms, type Department, type Grind, type Product as Bean, type Review, type Size } from "../lib/shop";
+import { GRINDS, SIZES, picturesOf, priceFor, useReviewStats, useTerms, type Department, type Grind, type Product as Bean, type Review, type Size } from "../lib/shop";
 import Chips from "../components/Chips";
 import Grid from "../components/Grid";
 import Icon from "../components/Icon";
@@ -76,9 +76,9 @@ export default function Product() {
   );
 }
 
-/** Three more beans from this week's roast, the best rated first. */
+/** Three more beans from this week's roast, the freshest first. */
 function Related({ exclude }: { exclude: string }) {
-  const items = useCollection<Bean>("products", { where: { status: "live" }, sort: "-rating", pageSize: 4 }).items
+  const items = useCollection<Bean>("products", { where: { status: "live" }, sort: "-roast_date", pageSize: 4 }).items
     .filter((p) => p.id !== exclude).slice(0, 3);
   if (items.length < 3) return null;
   return (
@@ -138,13 +138,20 @@ function BuyPanel({ item, origin }: { item: Bean; origin?: Department }) {
   );
 }
 
-/** Its rating, its roast and the day it was roasted, on one line. */
+/**
+ * Its rating, its roast and the day it was roasted, on one line. The rating
+ * and its count are the bean's own reviews — the ones its Reviews tab lists —
+ * so the two can never say different things; a bean nobody has reviewed
+ * shows no stars at all.
+ */
 function Standing({ item }: { item: Bean }) {
-  const rating = item.rating ?? 0;
+  const { average, count } = useReviewStats(item.id);
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink">
-      <span className="flex items-center gap-2"><Rating value={rating} /><span className="tabular-nums">{rating.toFixed(1)}</span>
-        <span className="text-ink-soft">· <span className="tabular-nums">{item.review_count ?? 0}</span> <T k="pages.product.reviews" /></span></span>
+      {count > 0 && (
+        <span data-testid="product-rating" className="flex items-center gap-2"><Rating value={average} /><span className="tabular-nums">{average.toFixed(1)}</span>
+          <span className="text-ink-soft">· <span className="tabular-nums">{count}</span> <T k={count === 1 ? "pages.product.review" : "pages.product.reviews"} /></span></span>
+      )}
       <RoastScale roast={item.roast} />
       <span className="flex items-center gap-2 text-ink-soft"><Icon name="date" size={16} /><T k="pages.product.roasted" /> <span className="tabular-nums text-ink">{formatDate(item.roast_date)}</span></span>
     </div>
@@ -212,7 +219,7 @@ function Figures({ item }: { item: Bean }) {
 /** The longer answers: about it, how to brew it, keeping it, delivery, reviews. */
 function BeanTabs({ item }: { item: Bean }) {
   const terms = useTerms();
-  const reviews = useCollection<Review>("reviews", { where: { product: item.id }, sort: "-date", pageSize: 20 }).items;
+  const { items: reviews, total } = useCollection<Review>("reviews", { where: { product: item.id }, sort: "-date", pageSize: 20 });
   return (
     <ProductTabs className="mx-auto mt-16 max-w-3xl" tabs={[
       { label: <T k="pages.product.tab_about" />, content: <p className="max-w-[65ch] leading-relaxed">{item.description}</p> },
@@ -228,7 +235,7 @@ function BeanTabs({ item }: { item: Bean }) {
           <li>{terms.cutoff}</li><li>{terms.cancel_window}</li><li>{terms.sold_out}</li>
         </ul>
       ) : null },
-      { label: <><T k="pages.product.tab_reviews" /> <span className="tabular-nums">({reviews.length})</span></>, content: <ReviewList reviews={reviews} /> },
+      { label: <><T k="pages.product.tab_reviews" /> <span data-testid="reviews-tab-count" className="tabular-nums">({total})</span></>, content: <ReviewList reviews={reviews} /> },
     ]} />
   );
 }
