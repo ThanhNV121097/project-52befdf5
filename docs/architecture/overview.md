@@ -36,7 +36,7 @@ docs/architecture/        overview.md (this), erd.md, services.md
 - In a deployment one hostname serves both: Caddy sends `/api/*` to the backend **with the `/api` prefix stripped**, everything else to nginx. So the backend serves `/healthz` and `/v1/...`; the browser calls `/api/v1/...`. Contracts in `services.md` therefore never carry `/api`.
 - The front end's base address is `import.meta.env.VITE_API_URL ?? "/api"` (already stated in `src/data/index.ts`). Same origin in production, so no CORS and the session cookie is first-party.
 - The collection read API is the one `src/data/index.ts` documents: `GET /v1/{collection}?page=&limit=&sort=&q=&search=&{field}=…` → `{items,total,page,limit}`, and `GET /v1/{collection}/{id}`. Field names are the JSON's (`price_500`, `roast_date`, `_source`).
-- Errors are JSON `{"error":"message"}` with the right status (400 field/validation, 401 no session, 403 admin on an owner-only route, 404, 409, 429). Internal detail goes to the log, never to the response.
+- Errors are JSON `{"error":{"code","message","details","request_id"}}` (the catalog is in `services.md` §2.3) with the right status (400 malformed or invalid, 401 no session, 403 admin on an owner-only route, 404, 409, 413, 429). The human text is `error.message`. Internal detail goes to the log, never to the response.
 
 ## 4. Key decisions
 
