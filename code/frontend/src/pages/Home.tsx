@@ -95,7 +95,10 @@ function Hero() {
       <SiteHeader over />
       {slide && (
         <div className="relative mx-auto w-full max-w-page px-[var(--gutter)] pt-[var(--header-h)]">
-          <SplitHeading key={i} k={`hero.slides.${i}.headline`} as="h1" className="max-w-[13ch] text-[length:var(--size-h1)] leading-[1.08]" />
+          <div className="[text-shadow:0_2px_24px_var(--scrim)]">
+            <SplitHeading key={i} k={`hero.slides.${i}.headline`} as="h1" className="max-w-[13ch] text-[length:var(--size-h1)] leading-[1.08]" />
+            <T k={`hero.slides.${i}.line`} as="p" className="mt-5 max-w-[42ch] text-base leading-relaxed lg:text-lg" />
+          </div>
           <Link to={slide.href} data-testid="hero-cta" data-magnetic="" className={`mt-8 ${cream} px-7 py-3 text-base`}><T k={`hero.slides.${i}.cta`} /></Link>
         </div>
       )}
@@ -160,12 +163,12 @@ function Monthly() {
   return (
     <section className="mt-24 rounded bg-[var(--accent-soft)] px-6 py-16 lg:px-12 lg:py-20">
       <SectionHead k="home.monthly" />
-      <div data-record="shop:hat-moc" className="flex flex-col gap-10 lg:flex-row lg:items-stretch lg:gap-14">
+      <div className="flex flex-col gap-10 lg:flex-row lg:items-stretch lg:gap-14">
         <div className="relative aspect-[3/2] overflow-hidden rounded lg:aspect-auto lg:w-7/12">
-          <Picture src="/images/subscribe-band.jpg" alt="" width={1200} height={800} className="absolute inset-0 h-full w-full object-cover" />
+          <Picture src="/images/monthly-band.jpg" alt="" width={1200} height={800} className="absolute inset-0 h-full w-full object-cover" />
         </div>
         <div className="flex flex-col justify-center lg:w-5/12">
-          <ul className="border-b border-line">
+          <ul data-record="shop:hat-moc" className="border-b border-line">
             <li className={fact}><span className="w-24 shrink-0 font-display text-4xl font-semibold tabular-nums text-accent">{terms.sub_discount}%</span><T k="home.monthly.off" className="text-ink" /></li>
             <li className={fact}><span className="w-24 shrink-0 font-display text-4xl font-semibold tabular-nums text-accent">{terms.sub_ship_day}</span><span className="text-ink"><T k="home.monthly.day" /> {terms.sub_ship_day} <T k="home.monthly.of_month" /></span></li>
             <li className={fact}><span className="grid w-24 shrink-0 text-accent"><Icon name="cash" size={32} /></span><T k="home.monthly.cash" className="text-ink" /></li>
