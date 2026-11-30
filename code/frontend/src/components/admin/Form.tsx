@@ -119,7 +119,7 @@ function TagsControl({ spec, value, error, onChange }: ControlProps) {
             if (e.key === "Enter" || e.key === ",") { e.preventDefault(); add(); }
             if (e.key === "Backspace" && draft === "" && tags.length > 0) onChange(tags.slice(0, -1));
           }}
-          className="min-w-20 flex-1 bg-transparent text-sm font-normal text-ink outline-none" />
+          className="min-w-20 flex-1 rounded-sm border border-dashed border-field bg-transparent px-1.5 py-0.5 text-sm font-normal text-ink outline-none" />
       </div>
     </Field>
   );
@@ -130,7 +130,7 @@ function PriceControl({ spec, value, error, onChange }: ControlProps) {
   return (
     <Field label={spec.label} hint={spec.hint} error={error}>
       <span className="relative block">
-        <Input type="number" inputMode="decimal" min={0} value={text(value)} className="pr-14 tabular-nums"
+        <Input type="number" inputMode="decimal" min={0} value={text(value)} className="appearance-none pr-14 tabular-nums"
           onChange={(e) => onChange(e.target.value === "" ? "" : Number(e.target.value))} />
         <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs font-normal text-ink-soft">
           {siteCurrency()}
@@ -169,7 +169,7 @@ function Control(props: ControlProps) {
   return (
     <Field label={spec.label} hint={spec.hint} error={error}>
       <Input type={numeric ? "number" : spec.type === "url" ? "url" : "text"} value={text(value)}
-        className={numeric ? "tabular-nums" : undefined}
+        className={numeric ? "appearance-none tabular-nums" : undefined}
         onChange={(e) => onChange(numeric && e.target.value !== "" ? Number(e.target.value) : e.target.value)} />
     </Field>
   );

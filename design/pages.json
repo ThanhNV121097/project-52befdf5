@@ -1,13 +1,23 @@
 [
   { "path": "/", "name": "Home" },
-  { "path": "/shop", "name": "Shop" },
-  { "path": "/shop/:id", "name": "Product", "example": "/shop/stoneware-teapot" },
+  { "path": "/shop", "name": "Beans" },
+  { "path": "/shop/:id", "name": "Bean", "example": "/shop/cau-dat-bourbon" },
   { "path": "/bag", "name": "Bag" },
   { "path": "/checkout", "name": "Check out" },
+  { "path": "/order/:id", "name": "Order placed", "example": "/order/hm-1048" },
+  { "path": "/subscribe", "name": "Monthly delivery" },
+  { "path": "/about", "name": "Our story" },
   { "path": "/contact", "name": "Contact" },
   { "path": "/admin/sign-in", "name": "Sign in" },
   { "path": "/admin", "name": "Overview", "auth": true, "dashboard": true },
-  { "path": "/admin/products", "name": "Products", "auth": true, "dashboard": true },
-  { "path": "/admin/products/:id", "name": "Product", "example": "/admin/products/stoneware-teapot", "auth": true, "dashboard": true },
-  { "path": "/admin/kinds", "name": "Departments", "auth": true, "dashboard": true }
+  { "path": "/admin/products", "name": "Beans", "auth": true, "dashboard": true },
+  { "path": "/admin/products/:id", "name": "Bean", "example": "/admin/products/cau-dat-bourbon", "auth": true, "dashboard": true },
+  { "path": "/admin/orders", "name": "Orders", "auth": true, "dashboard": true },
+  { "path": "/admin/orders/:id", "name": "Order", "example": "/admin/orders/hm-1048", "auth": true, "dashboard": true },
+  { "path": "/admin/subscriptions", "name": "Monthly deliveries", "auth": true, "dashboard": true },
+  { "path": "/admin/kinds", "name": "Origins", "auth": true, "dashboard": true },
+  { "path": "/admin/reviews", "name": "Reviews", "auth": true, "dashboard": true },
+  { "path": "/admin/team", "name": "Team", "auth": true, "dashboard": true },
+  { "path": "/admin/faqs", "name": "Questions", "auth": true, "dashboard": true },
+  { "path": "/admin/settings", "name": "Delivery and terms", "auth": true, "dashboard": true }
 ]

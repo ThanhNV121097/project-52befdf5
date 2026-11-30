@@ -1,133 +1,117 @@
 {
   "collections": {
     "products": {
-      "label": "Products",
+      "label": "Beans",
       "fields": [
-        {
-          "key": "image",
-          "label": "Photograph",
-          "type": "image",
-          "section": "Basics",
-          "hint": "A photograph of the thing, alone on a plain backdrop or in its place. It fills its tile."
-        },
-        {
-          "key": "name",
-          "label": "Name",
-          "type": "text",
-          "required": true,
-          "section": "Basics"
-        },
-        {
-          "key": "category",
-          "label": "Department",
-          "type": "ref:categories",
-          "section": "Basics"
-        },
-        {
-          "key": "price",
-          "label": "Price",
-          "type": "price",
-          "currency": "VND",
-          "section": "Basics"
-        },
-        {
-          "key": "was",
-          "label": "Price before",
-          "type": "price",
-          "currency": "VND",
-          "section": "Basics",
-          "hint": "Shown struck through beside the price. Leave empty when nothing was reduced."
-        },
-        {
-          "key": "fact",
-          "label": "One fact under the name",
-          "type": "text",
-          "section": "Basics",
-          "hint": "A size, a capacity, how long it lasts — what a buyer compares by."
-        },
-        {
-          "key": "stock",
-          "label": "In stock",
-          "type": "number",
-          "section": "Basics"
-        },
-        {
-          "key": "status",
-          "label": "Status",
-          "type": "text",
-          "options": [
-            [
-              "draft",
-              "Draft"
-            ],
-            [
-              "live",
-              "Live"
-            ]
-          ],
-          "section": "Basics"
-        },
-        {
-          "key": "deal",
-          "label": "Reduced",
-          "type": "bool",
-          "section": "Basics",
-          "hint": "Its old price is shown struck through beside the price."
-        },
-        {
-          "key": "description",
-          "label": "Description",
-          "type": "longtext",
-          "section": "Basics"
-        },
-        {
-          "key": "options",
-          "label": "Options",
-          "type": "list",
-          "section": "Details",
-          "hint": "Colours or sizes a buyer chooses between."
-        },
-        {
-          "key": "material",
-          "label": "Made of",
-          "type": "text",
-          "section": "Details"
-        },
-        {
-          "key": "care",
-          "label": "Care",
-          "type": "longtext",
-          "section": "Details"
-        },
-        {
-          "key": "image_back",
-          "label": "A second picture",
-          "type": "image",
-          "section": "More pictures"
-        },
-        {
-          "key": "image_detail",
-          "label": "A detail",
-          "type": "image",
-          "section": "More pictures"
-        }
+        { "key": "image", "label": "Photograph", "type": "image", "section": "Basics", "hint": "The bean in its place — a scoop, a jar, a cup. It fills its square tile." },
+        { "key": "name", "label": "Name", "type": "text", "required": true, "section": "Basics" },
+        { "key": "category", "label": "Origin", "type": "ref:categories", "required": true, "section": "Basics" },
+        { "key": "roast", "label": "Roast", "type": "text", "options": [["light", "Light"], ["medium", "Medium"], ["dark", "Dark"]], "required": true, "section": "Basics" },
+        { "key": "process", "label": "Process", "type": "text", "options": [["washed", "Washed"], ["natural", "Natural"], ["honey", "Honey"]], "section": "Basics" },
+        { "key": "price", "label": "Price, 250 g", "type": "price", "currency": "VND", "required": true, "section": "Basics" },
+        { "key": "price_500", "label": "Price, 500 g", "type": "price", "currency": "VND", "required": true, "section": "Basics" },
+        { "key": "roast_date", "label": "Roasted on", "type": "text", "section": "Basics", "hint": "The date this batch came out of the roaster, as 2026-11-27." },
+        { "key": "stock", "label": "Bags left (250 g)", "type": "number", "section": "Basics", "hint": "0 shows the bean as sold out until the next roast." },
+        { "key": "status", "label": "Status", "type": "text", "options": [["draft", "Draft"], ["live", "On sale"]], "section": "Basics" },
+        { "key": "fact", "label": "One line under the name", "type": "text", "section": "Details" },
+        { "key": "notes", "label": "Flavour notes", "type": "list", "section": "Details", "hint": "Three words a cupper would use: Orange zest, Jasmine, Honey." },
+        { "key": "description", "label": "About this bean", "type": "longtext", "section": "Details" },
+        { "key": "brew", "label": "Best for", "type": "list", "section": "Details", "hint": "Phin, Pour-over, Espresso." },
+        { "key": "recipe", "label": "How we brew it", "type": "longtext", "section": "Details" },
+        { "key": "altitude", "label": "Altitude", "type": "text", "section": "Details" },
+        { "key": "variety", "label": "Variety", "type": "text", "section": "Details" },
+        { "key": "producer", "label": "Grown by", "type": "text", "section": "Details" },
+        { "key": "image_back", "label": "A second picture", "type": "image", "section": "Pictures" },
+        { "key": "image_detail", "label": "A third picture", "type": "image", "section": "Pictures" },
+        { "key": "_invented", "label": "Invented fields", "type": "list", "hidden": true }
       ]
     },
     "categories": {
-      "label": "Departments",
+      "label": "Origins",
       "fields": [
-        {
-          "key": "image",
-          "label": "Picture for the circle",
-          "type": "image",
-          "hint": "A photograph of the collection — a scene. Its name is laid over its foot."
-        },
-        {
-          "key": "name",
-          "label": "Name",
-          "type": "text",
-          "required": true
-        }
+        { "key": "image", "label": "Photograph", "type": "image", "hint": "The place the beans grow — a scene. Its name is laid over its foot." },
+        { "key": "name", "label": "Name", "type": "text", "required": true },
+        { "key": "region", "label": "Region", "type": "text" },
+        { "key": "line", "label": "One line about it", "type": "text" }
+      ]
+    },
+    "shop": {
+      "label": "Delivery and terms",
+      "fields": [
+        { "key": "delivery_fee", "label": "Delivery fee", "type": "price", "currency": "VND", "section": "Delivery" },
+        { "key": "free_over", "label": "Free delivery from", "type": "price", "currency": "VND", "section": "Delivery" },
+        { "key": "delivery_days", "label": "Delivery time", "type": "text", "section": "Delivery" },
+        { "key": "cutoff", "label": "Order cut-off", "type": "text", "section": "Delivery" },
+        { "key": "districts", "label": "Districts we deliver to", "type": "list", "section": "Delivery" },
+        { "key": "cancel_window", "label": "Cancelling an order", "type": "longtext", "section": "Orders" },
+        { "key": "sold_out", "label": "When a bean sells out", "type": "longtext", "section": "Orders" },
+        { "key": "roast_days", "label": "Roast days", "type": "text", "section": "Orders" },
+        { "key": "sub_discount", "label": "Monthly delivery discount (%)", "type": "number", "section": "Monthly" },
+        { "key": "sub_ship_day", "label": "Monthly delivery goes out on day", "type": "number", "section": "Monthly" },
+        { "key": "sub_rules", "label": "Pausing and cancelling", "type": "longtext", "section": "Monthly" },
+        { "key": "founded", "label": "Roasting since", "type": "number", "section": "Figures" },
+        { "key": "kg_per_week", "label": "Kilos roasted a week", "type": "number", "section": "Figures" }
+      ]
+    },
+    "reviews": {
+      "label": "Reviews",
+      "fields": [
+        { "key": "name", "label": "First name", "type": "text", "required": true },
+        { "key": "district", "label": "District", "type": "text" },
+        { "key": "rating", "label": "Stars", "type": "number" },
+        { "key": "date", "label": "Date", "type": "text" },
+        { "key": "product", "label": "Bean", "type": "ref:products" },
+        { "key": "text", "label": "What they said", "type": "longtext", "required": true }
+      ]
+    },
+    "team": {
+      "label": "Team",
+      "fields": [
+        { "key": "name", "label": "Name", "type": "text", "required": true },
+        { "key": "role", "label": "Role", "type": "text" },
+        { "key": "line", "label": "What they do", "type": "text" },
+        { "key": "since", "label": "With us since", "type": "number" }
+      ]
+    },
+    "orders": {
+      "label": "Orders",
+      "fields": [
+        { "key": "placed", "label": "Placed", "type": "text", "section": "Order" },
+        { "key": "status", "label": "Status", "type": "text", "options": [["new", "New"], ["roasting", "Packing"], ["out", "Out for delivery"], ["delivered", "Delivered"], ["cancelled", "Cancelled"]], "section": "Order" },
+        { "key": "customer", "label": "Customer", "type": "text", "private": true, "section": "Order" },
+        { "key": "phone", "label": "Phone", "type": "text", "private": true, "section": "Order" },
+        { "key": "district", "label": "District", "type": "text", "section": "Order" },
+        { "key": "address", "label": "Address", "type": "text", "private": true, "section": "Order" },
+        { "key": "summary", "label": "Beans", "type": "longtext", "section": "Order" },
+        { "key": "subtotal", "label": "Beans total", "type": "price", "currency": "VND", "section": "Money" },
+        { "key": "delivery_fee", "label": "Delivery", "type": "price", "currency": "VND", "section": "Money" },
+        { "key": "total", "label": "To collect", "type": "price", "currency": "VND", "section": "Money" },
+        { "key": "payment", "label": "Payment", "type": "text", "options": [["cod", "Cash on delivery"]], "section": "Money" },
+        { "key": "note", "label": "Note from the customer", "type": "longtext", "private": true, "section": "Order" },
+        { "key": "items", "label": "Lines", "type": "list", "hidden": true }
+      ]
+    },
+    "faqs": {
+      "label": "Questions",
+      "fields": [
+        { "key": "q", "label": "Question", "type": "text", "required": true },
+        { "key": "a", "label": "Answer", "type": "longtext", "required": true }
+      ]
+    },
+    "subscriptions": {
+      "label": "Monthly deliveries",
+      "fields": [
+        { "key": "customer", "label": "Customer", "type": "text", "private": true, "required": true },
+        { "key": "phone", "label": "Phone", "type": "text", "private": true },
+        { "key": "district", "label": "District", "type": "text" },
+        { "key": "address", "label": "Address", "type": "text", "private": true },
+        { "key": "bean", "label": "Bean", "type": "ref:products", "hint": "Leave empty for the roaster's choice." },
+        { "key": "size", "label": "Bag", "type": "text", "options": [["250g", "250 g"], ["500g", "500 g"]] },
+        { "key": "grind", "label": "Grind", "type": "text", "options": [["whole", "Whole bean"], ["phin", "Phin"], ["pour-over", "Pour-over"], ["espresso", "Espresso"]] },
+        { "key": "bags", "label": "Bags a month", "type": "number" },
+        { "key": "monthly", "label": "A month", "type": "price", "currency": "VND" },
+        { "key": "started", "label": "Started", "type": "text" },
+        { "key": "status", "label": "Status", "type": "text", "options": [["active", "Active"], ["paused", "Paused"], ["cancelled", "Cancelled"]] }
       ]
     }
   }

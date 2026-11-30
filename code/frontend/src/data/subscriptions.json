@@ -1,0 +1,8 @@
+[
+  { "id": "s-201", "customer": "Ngọc", "phone": "0989 221 776", "district": "Quận 10", "address": "120 Ba Tháng Hai", "bean": "cau-dat-honey", "size": "250g", "grind": "espresso", "bags": 2, "monthly": 297000, "started": "2026-03-05", "status": "active", "_source": "assumed" },
+  { "id": "s-202", "customer": "Lan", "phone": "0901 234 567", "district": "Quận 3", "address": "12 Lý Chính Thắng", "bean": "dak-lak-phin-blend", "size": "500g", "grind": "phin", "bags": 1, "monthly": 180000, "started": "2025-11-05", "status": "active", "_source": "assumed" },
+  { "id": "s-203", "customer": "Minh", "phone": "0938 112 908", "district": "Bình Thạnh", "address": "201 Xô Viết Nghệ Tĩnh", "bean": "", "size": "250g", "grind": "pour-over", "bags": 2, "monthly": 405000, "started": "2026-07-05", "status": "active", "_source": "assumed" },
+  { "id": "s-204", "customer": "Thảo", "phone": "0977 450 221", "district": "Phú Nhuận", "address": "58 Phan Xích Long", "bean": "dak-lak-robusta-honey", "size": "500g", "grind": "phin", "bags": 2, "monthly": 396000, "started": "2026-01-05", "status": "paused", "_source": "assumed" },
+  { "id": "s-205", "customer": "Trang", "phone": "0905 773 641", "district": "Quận 3", "address": "40 Võ Văn Tần", "bean": "colombia-decaf", "size": "250g", "grind": "phin", "bags": 1, "monthly": 216000, "started": "2026-09-05", "status": "active", "_source": "assumed" },
+  { "id": "s-206", "customer": "Khang", "phone": "0916 702 390", "district": "Quận 7", "address": "9 Nguyễn Lương Bằng", "bean": "colombia-huila", "size": "500g", "grind": "whole", "bags": 1, "monthly": 378000, "started": "2026-05-05", "status": "cancelled", "_source": "assumed" }
+]

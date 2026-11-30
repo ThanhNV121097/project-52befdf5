@@ -1,100 +1,71 @@
 [
   {
-    "name": "From the hero to the shop",
+    "name": "From the hero to the beans",
     "steps": [
-      {
-        "action": "open",
-        "path": "/"
-      },
-      {
-        "action": "click",
-        "selector": "[data-testid='hero-cta']"
-      },
-      {
-        "action": "expect",
-        "selector": "[data-testid='shop-count']"
-      }
+      { "action": "open", "path": "/" },
+      { "action": "click", "selector": "[data-testid='hero-cta']" },
+      { "action": "expect", "selector": "[data-testid='shop-count']" }
     ]
   },
   {
-    "name": "Buy a thing now from its card",
+    "name": "Choose a size and a grind, put it in the bag and place a cash-on-delivery order",
     "steps": [
-      {
-        "action": "open",
-        "path": "/"
-      },
-      {
-        "action": "click",
-        "selector": "[data-testid='buy-stoneware-teapot']"
-      },
-      {
-        "action": "expect",
-        "selector": "[data-testid='place-order']"
-      }
+      { "action": "open", "path": "/shop/cau-dat-bourbon" },
+      { "action": "click", "selector": "[data-testid='size-500g']" },
+      { "action": "click", "selector": "[data-testid='grind-phin']" },
+      { "action": "expect", "selector": "[data-testid='product-price']", "text": "330.000" },
+      { "action": "click", "selector": "[data-testid='product-add']" },
+      { "action": "open", "path": "/bag" },
+      { "action": "expect", "selector": "[data-testid='bag-line-cau-dat-bourbon']", "text": "Phin" },
+      { "action": "click", "selector": "[data-testid='bag-checkout']" },
+      { "action": "type", "selector": "#co-name", "value": "Lan" },
+      { "action": "type", "selector": "#co-phone", "value": "0901234567" },
+      { "action": "type", "selector": "#co-address", "value": "12 Lý Chính Thắng" },
+      { "action": "click", "selector": "#co-district" },
+      { "action": "click", "selector": "#co-district-list-10" },
+      { "action": "expect", "selector": "#co-district", "text": "Bình Thạnh" },
+      { "action": "click", "selector": "[data-testid='place-order']" },
+      { "action": "expect", "selector": "[data-testid='order-placed']" }
     ]
   },
   {
-    "name": "Put a thing in the bag and check out",
+    "name": "Buy a bean now from its card",
     "steps": [
-      {
-        "action": "open",
-        "path": "/shop/stoneware-teapot"
-      },
-      {
-        "action": "click",
-        "selector": "[data-testid='product-add']"
-      },
-      {
-        "action": "open",
-        "path": "/bag"
-      },
-      {
-        "action": "expect",
-        "selector": "[data-testid='bag-line-stoneware-teapot']"
-      },
-      {
-        "action": "click",
-        "selector": "[data-testid='bag-checkout']"
-      },
-      {
-        "action": "expect",
-        "selector": "[data-testid='place-order']"
-      }
+      { "action": "open", "path": "/" },
+      { "action": "click", "selector": "[data-testid='buy-cau-dat-bourbon']" },
+      { "action": "expect", "selector": "[data-testid='place-order']" }
     ]
   },
   {
-    "name": "Open a collection from the mosaic",
+    "name": "Open an origin from the mosaic",
     "steps": [
-      {
-        "action": "open",
-        "path": "/"
-      },
-      {
-        "action": "click",
-        "selector": "[data-testid='collection-audio']"
-      },
-      {
-        "action": "expect",
-        "selector": "[data-testid='card-over-ear']"
-      }
+      { "action": "open", "path": "/" },
+      { "action": "click", "selector": "[data-testid='collection-ethiopia']" },
+      { "action": "expect", "selector": "[data-testid='card-ethiopia-yirgacheffe']" }
     ]
   },
   {
-    "name": "Turn the hero to its next photograph",
+    "name": "Narrow the beans to light roasts",
     "steps": [
-      {
-        "action": "open",
-        "path": "/"
-      },
-      {
-        "action": "click",
-        "selector": "[data-testid='hero-next']"
-      },
-      {
-        "action": "expect",
-        "selector": "[data-testid='hero-cta']",
-        "text": "Shop the kitchen"
-      }
+      { "action": "open", "path": "/shop" },
+      { "action": "click", "selector": "[data-testid='roast-light']" },
+      { "action": "expect", "selector": "[data-testid='card-ethiopia-guji-natural']" }
+    ]
+  },
+  {
+    "name": "Start a monthly delivery",
+    "steps": [
+      { "action": "open", "path": "/subscribe" },
+      { "action": "click", "selector": "[data-testid='sub-size-500g']" },
+      { "action": "expect", "selector": "[data-testid='sub-price']" },
+      { "action": "type", "selector": "#sub-name", "value": "Minh" },
+      { "action": "type", "selector": "#sub-phone", "value": "0909876543" },
+      { "action": "type", "selector": "#sub-address", "value": "88 Nguyễn Đình Chiểu" },
+      { "action": "click", "selector": "#sub-district" },
+      { "action": "click", "selector": "#sub-district-list-16" },
+      { "action": "expect", "selector": "#sub-district", "text": "Thủ Đức" },
+      { "action": "click", "selector": "[data-testid='sub-submit']" },
+      { "action": "expect", "selector": "[data-testid='sub-confirmed']" }
     ]
   }
 ]

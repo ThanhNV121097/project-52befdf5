@@ -1,0 +1,6 @@
+[
+  { "id": "t-roaster", "name": "Tuấn", "role": "Founder and head roaster", "line": "Buys the green beans, sets every roast profile and roasts on Tuesdays and Fridays.", "since": 2019, "_source": "assumed" },
+  { "id": "t-cupping", "name": "Lan Anh", "role": "Cupping and quality", "line": "Tastes every batch the day after it is roasted before it goes on sale.", "since": 2020, "_source": "assumed" },
+  { "id": "t-packing", "name": "Huy", "role": "Grinding and packing", "line": "Grinds each bag to order for your phin, pour-over or espresso, and seals it.", "since": 2021, "_source": "assumed" },
+  { "id": "t-orders", "name": "Vy", "role": "Orders and Zalo", "line": "Answers the phone and Zalo, confirms every order and books the courier.", "since": 2023, "_source": "assumed" }
+]

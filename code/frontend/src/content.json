@@ -1,238 +1,627 @@
 {
-  "site": {
-    "name": "Sample & Co.",
-    "logo": "",
-    "description": "A short range of things for the kitchen, the house and the desk, sent the next working day.",
-    "locale": "vi-VN"
-  },
-  "nav": {
-    "links": [
-      {
-        "label": "Shop",
-        "href": "/shop"
-      },
-      {
-        "label": "Kitchen",
-        "href": "/shop?category=kitchen"
-      },
-      {
-        "label": "Home",
-        "href": "/shop?category=home"
-      },
-      {
-        "label": "Bags",
-        "href": "/shop?category=bags"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact"
-      }
-    ],
-    "cta": {
-      "label": "Shop",
-      "href": "/shop"
-    },
-    "menu": {
-      "open": "Open menu",
-      "close": "Close menu"
-    }
-  },
-  "header": {
-    "search": "Search the shop",
-    "account": "Shop sign-in",
-    "bag": "Bag"
-  },
-  "hero": {
-    "slides": [
-      {
-        "headline": "Things that earn their place every day",
-        "cta": "Shop now",
-        "href": "/shop",
-        "image": ""
-      },
-      {
-        "headline": "A kitchen that works as hard as you do",
-        "cta": "Shop the kitchen",
-        "href": "/shop?category=kitchen",
-        "image": ""
-      }
-    ]
-  },
-  "home": {
-    "promises": [
-      {
-        "title": "Made to be used, comfortable to live with, and always in stock.",
-        "cta": "Find yours",
-        "href": "/shop",
-        "image": ""
-      },
-      {
-        "title": "New this month. A short list, each one chosen by hand.",
-        "cta": "See what is new",
-        "href": "/shop",
-        "image": ""
-      },
-      {
-        "title": "For the desk",
-        "cta": "Shop audio",
-        "href": "/shop?category=audio",
-        "image": ""
-      }
-    ],
-    "goods": {
-      "title": "Newly arrived in the shop",
-      "line": "From the kitchen to the desk — a short range, each thing chosen to be used every day.",
-      "more": "See everything"
-    },
-    "collections": {
-      "title": "Find it by collection",
-      "line": "Four parts of the house, and what we keep for each of them.",
-      "cta": "View all"
-    },
-    "add": "Add to cart",
-    "buy": "Buy now"
-  },
-  "footer": {
-    "line": "Sample & Co. — things for the kitchen, the house and the desk.",
-    "departments": "Collections",
-    "help": "Help",
-    "contact": "Contact us",
-    "bag": "Your bag",
-    "admin": "Shop sign-in"
-  },
-  "credits": {
-    "label": "Photos"
-  },
   "contact": {
-    "heading": "Ask us anything",
-    "phone": "",
-    "zalo": "",
-    "email": "",
-    "address": "",
-    "hours": "",
+    "address": "45 Trần Quốc Thảo, Phường 7, Quận 3, TP.HCM",
     "dock": {
       "call": "Call us",
       "zalo": "Message us on Zalo"
     },
+    "email": "hello@hatmoc.vn",
     "form": {
-      "name": "Your name",
-      "reply_to": "Phone or email",
-      "message": "Your message",
-      "send": "Send",
-      "sending": "Sending…",
-      "sent": "Thank you — we have your message and will answer soon.",
-      "offline": "This form is not connected yet — call or message us instead.",
       "fields": {
         "address": "Where to deliver"
+      },
+      "message": "Your message",
+      "name": "Your name",
+      "offline": "This form is not connected yet — call or message us on Zalo instead.",
+      "reply_to": "Phone or email",
+      "send": "Send message",
+      "sending": "Sending…",
+      "sent": "Thank you — we have your message and will answer the same day."
+    },
+    "heading": "Come by, call, or message us",
+    "hours": "7:00–19:00, thứ Hai đến thứ Bảy",
+    "phone": "0912345678",
+    "zalo": "0912345678"
+  },
+  "credits": {
+    "label": "Photos"
+  },
+  "footer": {
+    "admin": "Owner sign-in",
+    "bag": "Your bag",
+    "contact": "Contact us",
+    "departments": "Origins",
+    "help": "Help",
+    "line": "A small coffee roastery in District 3, Saigon. Roasted twice a week, delivered across inner HCMC in 1–2 days.",
+    "monthly": "Monthly delivery",
+    "story": "Our story",
+    "visit": "Visit"
+  },
+  "header": {
+    "account": "Owner sign-in",
+    "bag": "Bag",
+    "search": "Search the beans",
+    "search_close": "Close search",
+    "search_go": "Search",
+    "search_placeholder": "Search beans, origins or flavours"
+  },
+  "hero": {
+    "next": "Next photograph",
+    "prev": "Previous photograph",
+    "slides": [
+      {
+        "cta": "Shop the beans",
+        "headline": "Roasted on Trần Quốc Thảo, twice a week",
+        "href": "/shop",
+        "image": "/images/hero-roaster.jpg",
+        "line": "Beans from Cầu Đất, Sơn La, Đắk Lắk, Ethiopia and Colombia, ground for your brew and brought to your door."
+      },
+      {
+        "cta": "Light roasts",
+        "headline": "Ground for your pour-over the day it ships",
+        "href": "/shop?roast=light",
+        "image": "/images/hero-pourover.jpg",
+        "line": "Light roasts from Cầu Đất and Ethiopia, ground medium-fine on the morning they leave."
+      },
+      {
+        "cta": "Dark roasts",
+        "headline": "A phin as strong as you like it",
+        "href": "/shop?roast=dark",
+        "image": "/images/hero-phin.jpg",
+        "line": "Honey robusta from Đắk Lắk and our house blend, roasted dark for cà phê sữa đá."
       }
+    ]
+  },
+  "home": {
+    "add": "Add to bag",
+    "buy": "Buy now",
+    "collections": {
+      "cta": "View beans",
+      "line": "Three Vietnamese hills and two imports, each roasted for the way it is best drunk.",
+      "title": "Beans by origin"
+    },
+    "goods": {
+      "line": "Out of the roaster on Tuesday and Friday, each with its roast date, its tasting notes and two bag sizes.",
+      "more": "See all beans",
+      "title": "Roasted this week"
+    },
+    "monthly": {
+      "ask": "Ask on Zalo",
+      "cash": "Paid in cash to the courier",
+      "cta": "Start monthly delivery",
+      "day": "Leaves the roastery on day",
+      "line": "Choose a bean, a grind and how many bags. We roast it and bring it to your door every month.",
+      "of_month": "of each month",
+      "off": "off every bag",
+      "title": "Never run out of coffee"
+    },
+    "promises": [
+      {
+        "cta": "This week's roast",
+        "href": "/shop",
+        "image": "/images/promise-roast.jpg",
+        "title": "Roasted every Tuesday and Friday, with the date on every bag."
+      },
+      {
+        "cta": "Choose a bean",
+        "href": "/shop/dak-lak-phin-blend",
+        "image": "/images/promise-grind.jpg",
+        "title": "Ground for your phin, pour-over or espresso — or left whole."
+      },
+      {
+        "cta": "Start monthly delivery",
+        "href": "/subscribe",
+        "image": "/images/promise-monthly.jpg",
+        "title": "A bag every month"
+      }
+    ],
+    "reviews": {
+      "average": "average from",
+      "count": "reviews",
+      "line": "From people who buy a bag every week or two.",
+      "next": "Next reviews",
+      "prev": "Previous reviews",
+      "title": "What regulars say"
+    },
+    "roasted": "Roasted",
+    "sold_out": "Sold out"
+  },
+  "nav": {
+    "cta": {
+      "href": "/shop",
+      "label": "Shop the beans"
+    },
+    "links": [
+      {
+        "href": "/shop",
+        "label": "Beans"
+      },
+      {
+        "href": "/subscribe",
+        "label": "Monthly delivery"
+      },
+      {
+        "href": "/about",
+        "label": "Our story"
+      },
+      {
+        "href": "/contact",
+        "label": "Contact"
+      }
+    ],
+    "menu": {
+      "close": "Close menu",
+      "open": "Open menu"
     }
   },
   "pages": {
-    "home": {
-      "title": "Sample & Co.",
-      "description": "A short range of things for the kitchen, the house and the desk, sent the next working day."
-    },
-    "shop": {
-      "title": "Shop",
-      "description": "Everything in the shop, by department.",
-      "heading": "All departments",
-      "crumb": "Shop",
-      "count": "products",
-      "filter_department": "Department",
-      "clear": "Show everything",
-      "empty": "Nothing in the shop matches that.",
-      "searching": "Results for",
-      "previous": "Previous",
-      "next": "Next"
-    },
-    "product": {
-      "missing": "That is not in the shop any more.",
-      "back": "Back to the shop",
-      "option": "Choose",
-      "quantity": "Quantity",
-      "add": "Add to bag",
-      "added": "In your bag",
-      "in_stock": "In stock",
-      "low": "Only a few left",
-      "out": "Out of stock",
-      "saved": "You save",
-      "delivery": "Sent the next working day",
-      "returns": "Fourteen days to send it back",
-      "tab_about": "About it",
-      "tab_details": "Details",
-      "tab_care": "Care",
-      "spec_department": "Department",
-      "spec_material": "Made of",
-      "spec_options": "Comes in",
-      "related": "More from this department",
-      "buy": "Buy now"
-    },
-    "bag": {
-      "title": "Your bag",
-      "description": "What you have chosen.",
-      "heading": "Your bag",
-      "empty": "Nothing in your bag yet.",
-      "browse": "See the shop",
-      "total": "Total",
-      "checkout": "Check out",
-      "remove": "Remove",
-      "drawer_pay": "Check out"
-    },
-    "checkout": {
-      "title": "Check out",
-      "description": "Tell us where to send it.",
-      "heading": "Check out",
-      "lead": "Send your order and we confirm it by message, with the delivery charge. Nothing is charged on this page.",
-      "summary": "Your order",
-      "total": "Total",
-      "empty": "Your bag is empty."
-    },
-    "contact": {
-      "title": "Contact",
-      "description": "How to reach the shop.",
-      "lead": "Message us about an order, a product or a return. We answer the same day.",
-      "phone": "Phone",
-      "email": "Email",
-      "address": "Find us",
-      "hours": "Open"
+    "about": {
+      "band_cta": "Shop the beans",
+      "band_title": "A roastery the size of a shop front",
+      "cta": "Shop the beans",
+      "description": "Who roasts your coffee at Hạt Mộc Roastery on Trần Quốc Thảo, how we do it, and what our customers say.",
+      "fig_beans": "Beans on the shelf this week",
+      "fig_founded": "Roasting since",
+      "fig_kg": "Kilos roasted a week",
+      "fig_rating": "Average rating from our customers",
+      "figures_head": {
+        "line": "Small on purpose, and busy twice a week.",
+        "title": "The roastery in figures"
+      },
+      "figures_line": "Small on purpose.",
+      "figures_title": "The roastery in figures",
+      "process": [
+        {
+          "icon": "store",
+          "text": "Green beans bought by the sack from farms and importers we know.",
+          "title": "Buy"
+        },
+        {
+          "icon": "fresh",
+          "text": "Small batches on Tuesday and Friday, each with its own profile.",
+          "title": "Roast"
+        },
+        {
+          "icon": "quality",
+          "text": "Every batch cupped the next day before it goes on sale.",
+          "title": "Taste"
+        },
+        {
+          "icon": "package",
+          "text": "Ground to order for your phin, pour-over or espresso, then sealed.",
+          "title": "Grind"
+        },
+        {
+          "icon": "shipping",
+          "text": "Across inner HCMC in 1–2 days, paid in cash at the door.",
+          "title": "Deliver"
+        }
+      ],
+      "process_head": {
+        "line": "Five steps, all of them in District 3.",
+        "title": "From green bean to your door"
+      },
+      "process_line": "Five steps, all of them in District 3.",
+      "process_title": "From green bean to your door",
+      "reviews_head": {
+        "line": "From regulars across the city.",
+        "title": "What customers say"
+      },
+      "reviews_line": "From regulars across the city.",
+      "reviews_title": "What customers say",
+      "since": "With us since",
+      "story": [
+        "Hạt Mộc began as one small drum roaster at the back of a shop front on Trần Quốc Thảo. We wanted the coffee we drank every morning to be as fresh as the bread from the bakery down the street.",
+        "We still roast in small batches on Tuesdays and Fridays, taste every batch the next day, and print the roast date on the bag. Vietnamese beans from Cầu Đất, Sơn La and Đắk Lắk sit beside a few from Ethiopia and Colombia, so you can taste what each hill does."
+      ],
+      "story_head": {
+        "line": "Small batches, roasted close to the people who drink them.",
+        "title": "Why we roast"
+      },
+      "story_line": "Small batches, roasted close to the people who drink them.",
+      "story_title": "Why we roast",
+      "team_head": {
+        "line": "Four of us, between the roaster, the grinder and the phone.",
+        "title": "Who roasts your coffee"
+      },
+      "team_line": "Four of us, between the roaster, the grinder and the phone.",
+      "team_title": "Who roasts your coffee",
+      "title": "Our story"
     },
     "admin": {
-      "nav": {
-        "overview": "Overview",
-        "catalogue": "Catalogue",
-        "products": "Products",
-        "kinds": "Departments"
-      },
-      "overview": {
-        "title": "Overview",
-        "products": "Products",
-        "drafts": "still in draft",
-        "kinds": "Departments",
-        "low": "Running low",
-        "low_note": "under ten left",
-        "worth": "Stock on the shelf",
-        "worth_note": "at the prices shown",
-        "low_title": "Running low",
-        "low_none": "Nothing is running low.",
-        "col_product": "Product",
-        "col_kind": "Department",
-        "col_stock": "In stock"
-      },
-      "products": {
-        "title": "Products",
-        "search": "Search by name",
-        "status": "Status",
-        "live": "Live",
-        "draft": "Draft"
+      "faqs": {
+        "title": "Questions"
       },
       "kinds": {
-        "title": "Departments"
+        "title": "Origins"
+      },
+      "nav": {
+        "catalogue": "Catalogue",
+        "content": "Site",
+        "faqs": "Questions",
+        "kinds": "Origins",
+        "orders": "Orders",
+        "overview": "Overview",
+        "products": "Beans",
+        "reviews": "Reviews",
+        "sales": "Sales",
+        "settings": "Delivery and terms",
+        "subscriptions": "Monthly deliveries",
+        "team": "Team"
+      },
+      "orders": {
+        "cancelled": "Cancelled",
+        "delivered": "Delivered",
+        "new": "New",
+        "out": "Out for delivery",
+        "roasting": "Packing",
+        "search": "Search orders",
+        "status": "Status",
+        "title": "Orders"
+      },
+      "overview": {
+        "col_district": "District",
+        "col_kind": "Origin",
+        "col_order": "Order",
+        "col_placed": "Placed",
+        "col_product": "Bean",
+        "col_roast": "Roasted on",
+        "col_status": "Status",
+        "col_stock": "Bags left",
+        "col_total": "Total",
+        "collect_note": "with couriers",
+        "latest_title": "Orders",
+        "low_none": "Nothing is running low.",
+        "low_title": "Running low",
+        "new_note": "to confirm",
+        "new_orders": "New orders",
+        "on_sale": "Beans on sale",
+        "sold_out": "sold out",
+        "subs": "Monthly deliveries",
+        "subs_note": "active",
+        "title": "Overview",
+        "to_collect": "Cash to collect"
+      },
+      "products": {
+        "dark": "Dark",
+        "draft": "Draft",
+        "light": "Light",
+        "live": "On sale",
+        "medium": "Medium",
+        "roast": "Roast",
+        "search": "Search beans",
+        "status": "Status",
+        "title": "Beans"
+      },
+      "reviews": {
+        "title": "Reviews"
+      },
+      "settings": {
+        "districts_hint": "One district a line. Checkout offers exactly these.",
+        "title": "Delivery and terms"
       },
       "signin": {
-        "title": "Welcome back",
-        "description": "Sign in to run the shop.",
-        "note": "Ask the shop's owner for an account."
+        "description": "Sign in to update beans, prices and roast dates, and to see the orders.",
+        "note": "Only the owner and admins have an account.",
+        "title": "Welcome back"
+      },
+      "subscriptions": {
+        "active": "Active",
+        "cancelled": "Cancelled",
+        "paused": "Paused",
+        "status": "Status",
+        "title": "Monthly deliveries"
+      },
+      "team": {
+        "title": "Team"
       }
+    },
+    "bag": {
+      "bags": "bags",
+      "browse": "See all beans",
+      "checkout": "Check out",
+      "delivery": "Delivery",
+      "description": "The beans you have chosen, their sizes and grinds, and what delivery costs.",
+      "drawer_pay": "Check out",
+      "empty": "Here is what came out of the roaster this week.",
+      "empty_title": "Your bag is empty",
+      "free": "Free",
+      "free_reached": "Free delivery on this order",
+      "heading": "Your bag",
+      "keep": "Keep browsing",
+      "line": "Check the sizes and grinds, then check out. You pay the courier in cash when it arrives.",
+      "remove": "Remove",
+      "subtotal": "Beans",
+      "title": "Your bag",
+      "to_free": "more for free delivery",
+      "total": "To pay on delivery"
+    },
+    "checkout": {
+      "address": "Street address",
+      "after": "We call or message you on Zalo to confirm, then pack your order.",
+      "back": "Back to bag",
+      "cancel": "Changed your mind?",
+      "cod_line": "Pay the courier in cash when your bag arrives. Nothing is paid on this page.",
+      "cod_title": "Cash on delivery",
+      "delivers_in": "Delivered in",
+      "description": "Where your beans go and how you pay: cash on delivery across inner HCMC.",
+      "district": "District",
+      "district_pick": "Choose your district",
+      "empty": "Your bag is empty.",
+      "heading": "Check out",
+      "line": "We deliver across inner HCMC and you pay the courier in cash when the bag arrives.",
+      "name": "Your name",
+      "need_district": "Choose your district so we know we can reach you.",
+      "note": "Anything we should know",
+      "note_hint": "A floor, a gate code, a time that suits you.",
+      "pay": "How you pay",
+      "phone": "Phone number",
+      "place": "Place order",
+      "placing": "Placing…",
+      "summary": "Your order",
+      "title": "Check out",
+      "where": "Where it goes",
+      "who": "Who it is for"
+    },
+    "contact": {
+      "address": "Roastery and shop",
+      "band_title": "Find us on Trần Quốc Thảo",
+      "call": "Call us",
+      "description": "Call, message on Zalo, email or visit Hạt Mộc Roastery at 45 Trần Quốc Thảo, District 3.",
+      "directions": "Get directions",
+      "email": "Email",
+      "faq": {
+        "line": "Delivery, payment, grinds and freshness.",
+        "title": "Questions we hear most"
+      },
+      "faq_line": "Delivery, payment, grinds and freshness.",
+      "faq_title": "Questions we hear most",
+      "form_line": "About an order, a bean, or wholesale for your café.",
+      "form_title": "Send us a message",
+      "hours": "Open",
+      "lead": "Ask about an order, a bean or beans for your café. We answer the same day.",
+      "map": {
+        "line": "On Trần Quốc Thảo in District 3. Come for a cup and leave with a bag.",
+        "title": "Where we are"
+      },
+      "map_line": "On Trần Quốc Thảo in District 3. Come for a cup and leave with a bag.",
+      "map_title": "Where we are",
+      "message": "Message on Zalo",
+      "phone": "Phone",
+      "title": "Contact",
+      "ways": {
+        "line": "Call, message on Zalo, write, or come by the roastery.",
+        "title": "Ways to reach us"
+      },
+      "ways_title": "Ways to reach us",
+      "write": "Write to us",
+      "zalo": "Zalo"
+    },
+    "home": {
+      "description": "Fresh-roasted beans from Cầu Đất, Sơn La, Đắk Lắk, Ethiopia and Colombia, ground for your brew and delivered across inner HCMC.",
+      "title": "Coffee roasted in District 3, Saigon"
+    },
+    "order": {
+      "arrives": "Arrives in",
+      "ask_line": "Call or message us on Zalo with your order number.",
+      "ask_title": "Questions about this order?",
+      "call": "Call us",
+      "cancelled": "This order was cancelled. Nothing is owed.",
+      "cod": "Cash on delivery",
+      "delivery": "Delivery",
+      "description": "Your Hạt Mộc Roastery order and where it is now.",
+      "district": "Going to",
+      "free": "Free",
+      "heading": "Order",
+      "heading_after": "is in",
+      "line": "We will call or message you on Zalo to confirm, then pack it.",
+      "missing": "We could not find that order.",
+      "ordered": "What you ordered",
+      "payment": "Payment",
+      "placed": "Placed",
+      "promise_cta": "Start monthly delivery",
+      "promise_title": "A bag every month, without ordering again",
+      "shop": "Back to the beans",
+      "steps": [
+        {
+          "label": "Received",
+          "status": "new"
+        },
+        {
+          "label": "Packing",
+          "status": "roasting"
+        },
+        {
+          "label": "Out for delivery",
+          "status": "out"
+        },
+        {
+          "label": "Delivered",
+          "status": "delivered"
+        }
+      ],
+      "subtotal": "Beans",
+      "title": "Order placed",
+      "total": "To pay the courier",
+      "zalo": "Message on Zalo"
+    },
+    "product": {
+      "add": "Add to bag",
+      "added": "In your bag",
+      "back": "See this week's beans",
+      "buy": "Buy now",
+      "cod": "Pay the courier in cash",
+      "delivery": "Delivered across inner HCMC in",
+      "figures": {
+        "line": "What a cupper asks before buying a bag.",
+        "title": "The figures"
+      },
+      "figures_line": "What a cupper asks before buying a bag.",
+      "figures_title": "The figures",
+      "free_from": "Free delivery from",
+      "grind": "Grind for",
+      "grinds": {
+        "espresso": "Espresso",
+        "phin": "Phin",
+        "pour-over": "Pour-over",
+        "whole": "Whole bean"
+      },
+      "in_stock": "Fresh from this week's roast",
+      "keep": "Keep the bag sealed, out of the sun and out of the fridge. Whole beans are at their best from day 4 to day 30 after roasting; ground coffee within two weeks of opening.",
+      "low": "Only a few bags left",
+      "missing": "That bean is not on the shelf any more.",
+      "next_roast": "We roast on",
+      "no_reviews": "No one has reviewed this bean yet.",
+      "out": "Sold out — back after the next roast",
+      "quantity": "How many",
+      "related": {
+        "line": "Other beans out of the roaster on Tuesday and Friday.",
+        "title": "More from this week's roast"
+      },
+      "related_line": "Other beans grown in the same hills, roasted this week.",
+      "related_title": "From the same origin",
+      "review": "review",
+      "reviews": "reviews",
+      "roasted": "Roasted on",
+      "size": "Bag size",
+      "sizes": {
+        "250g": "250 g",
+        "500g": "500 g"
+      },
+      "spec_altitude": "Altitude",
+      "spec_best": "Best for",
+      "spec_origin": "Origin",
+      "spec_process": "Process",
+      "spec_producer": "Grown by",
+      "spec_region": "Region",
+      "spec_roast": "Roast",
+      "spec_roast_date": "Roasted on",
+      "spec_variety": "Variety",
+      "tab_about": "About this bean",
+      "tab_brew": "How we brew it",
+      "tab_delivery": "Delivery and payment",
+      "tab_keep": "Keeping it fresh",
+      "tab_reviews": "Reviews"
+    },
+    "shop": {
+      "clear": "Show every bean",
+      "count": "beans",
+      "crumb": "Beans",
+      "description": "This week's beans from Hạt Mộc Roastery, in 250 g and 500 g bags, by origin, roast and price.",
+      "empty": "Try another roast or origin, or clear the filters to see every bean.",
+      "empty_title": "No bean matches that",
+      "filter_origin": "Origin",
+      "filter_price": "Price of a 250 g bag",
+      "filter_process": "Process",
+      "filter_roast": "Roast",
+      "filters": "Filters",
+      "heading": "This week's beans",
+      "home": "Home",
+      "line": "Roasted on Tuesday and Friday. Every bean comes in 250 g and 500 g bags, ground the way you brew.",
+      "more": "Show more beans",
+      "price_between": "to",
+      "price_over": "From",
+      "price_under": "Under",
+      "processes": {
+        "honey": "Honey",
+        "natural": "Natural",
+        "washed": "Washed"
+      },
+      "roast_scale": "roast",
+      "roasts": {
+        "dark": "Dark",
+        "light": "Light",
+        "medium": "Medium"
+      },
+      "search": "Search beans or flavours",
+      "search_go": "Search",
+      "searching": "Results for",
+      "sort": "Sort",
+      "sort_options": [
+        {
+          "label": "Freshest roast",
+          "value": "-roast_date"
+        },
+        {
+          "label": "Price, low to high",
+          "value": "price"
+        },
+        {
+          "label": "Price, high to low",
+          "value": "-price"
+        }
+      ],
+      "title": "Beans"
+    },
+    "subscribe": {
+      "address": "Street address",
+      "bags": "Bags a month",
+      "band_cta": "Build your delivery",
+      "band_title": "The same good coffee, every month",
+      "bean": "Bean",
+      "before": "instead of",
+      "builder": {
+        "line": "Choose a bean or let us choose, then the size, the grind and how many bags.",
+        "title": "Build your monthly bag"
+      },
+      "builder_line": "Choose a bean or let us choose, then the size, the grind and how many bags.",
+      "builder_title": "Build your monthly bag",
+      "choice": "Roaster's choice",
+      "choice_line": "A different bean each month, picked by our head roaster.",
+      "confirmed_line": "We will call to confirm before the first bag leaves the roastery.",
+      "confirmed_more": "Back to the beans",
+      "confirmed_title": "Your monthly delivery is set",
+      "description": "The same good coffee every month from Hạt Mộc Roastery: choose a bean, size and grind, paid in cash on delivery.",
+      "district": "District",
+      "district_pick": "Choose your district",
+      "grind": "Grind for",
+      "name": "Your name",
+      "need_district": "Choose your district so we know we can reach you.",
+      "of_month": "of each month",
+      "off": "off every bag",
+      "phone": "Phone number",
+      "price_label": "A month",
+      "rules": {
+        "line": "No account and no card — just your phone number.",
+        "title": "How it works"
+      },
+      "rules_line": "No account and no card — just your phone number.",
+      "rules_title": "How it works",
+      "sending": "Starting…",
+      "ships": "Leaves the roastery on day",
+      "size": "Bag size",
+      "steps": [
+        {
+          "icon": "check",
+          "text": "A bean or the roaster's choice, a size, a grind and how many bags.",
+          "title": "Choose once"
+        },
+        {
+          "icon": "shipping",
+          "text": "Your bags are roasted that week and leave the roastery on the same day each month.",
+          "title": "We roast and deliver"
+        },
+        {
+          "icon": "cash",
+          "text": "Cash to the courier each month, with the discount already taken off.",
+          "title": "Pay at the door"
+        },
+        {
+          "icon": "chat",
+          "text": "Call or message us on Zalo to pause, skip, change or stop.",
+          "title": "Pause any time"
+        }
+      ],
+      "submit": "Start my delivery",
+      "title": "Monthly delivery",
+      "who": "Where it goes",
+      "zalo": "Ask on Zalo"
     }
+  },
+  "site": {
+    "description": "A small coffee roastery in District 3, Saigon, roasting beans from Cầu Đất, Sơn La, Đắk Lắk, Ethiopia and Colombia every Tuesday and Friday, ground for your brew and delivered across inner HCMC with cash on delivery.",
+    "locale": "vi-VN",
+    "logo": "",
+    "name": "Hạt Mộc Roastery"
   }
 }

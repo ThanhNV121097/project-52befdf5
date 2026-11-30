@@ -1,0 +1,19 @@
+[
+  {
+    "id": "hat-moc",
+    "delivery_fee": 25000,
+    "free_over": 500000,
+    "delivery_days": "1–2 days",
+    "cutoff": "Orders placed before 14:00 leave the next morning.",
+    "districts": ["Quận 1", "Quận 3", "Quận 4", "Quận 5", "Quận 6", "Quận 7", "Quận 8", "Quận 10", "Quận 11", "Quận 12", "Bình Thạnh", "Phú Nhuận", "Tân Bình", "Tân Phú", "Gò Vấp", "Bình Tân", "Thủ Đức"],
+    "cancel_window": "Call or message us on Zalo within 2 hours of ordering, or any time before your bag is packed, and we cancel it. Nothing has been paid, so there is nothing to refund.",
+    "sold_out": "A bean that sells out shows as sold out with its next roast day. Each order takes up to 10 bags of one bean; for more, message us.",
+    "roast_days": "Tuesday and Friday",
+    "sub_discount": 10,
+    "sub_ship_day": 5,
+    "sub_rules": "Your bags go out on the 5th of every month, roasted that week. Pause, skip a month, change the bean or stop by calling or messaging us on Zalo before the 1st. You pay the courier in cash each month.",
+    "founded": 2019,
+    "kg_per_week": 180,
+    "_source": "assumed"
+  }
+]

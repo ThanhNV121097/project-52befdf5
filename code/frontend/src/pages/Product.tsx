@@ -1,126 +1,256 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { T } from "../editable";
+import { T, useContent } from "../editable";
+import { usePageMeta } from "../seo";
 import { useCollection, useRecord } from "../data";
 import { addToCart } from "../lib/cart";
-import { formatPrice } from "../lib/format";
-import { picturesOf, type Department, type Product as Item } from "../lib/shop";
+import { formatDate, formatPrice } from "../lib/format";
+import { GRINDS, SIZES, picturesOf, priceFor, useReviewStats, useTerms, type Department, type Grind, type Product as Bean, type Review, type Size } from "../lib/shop";
+import Chips from "../components/Chips";
+import Grid from "../components/Grid";
 import Icon from "../components/Icon";
-import ProductCard from "../components/ProductCard";
+import ProductCard, { brown, cream } from "../components/ProductCard";
 import ProductGallery from "../components/ProductGallery";
 import ProductTabs from "../components/ProductTabs";
 import QuantityStepper from "../components/QuantityStepper";
-import RelatedRow from "../components/RelatedRow";
-import SaveButton from "../components/SaveButton";
-import SpecList from "../components/SpecList";
-import VariantPicker from "../components/VariantPicker";
+import Rating from "../components/Rating";
+import RoastScale from "../components/RoastScale";
+import SectionHead from "../components/SectionHead";
+
+/** The words for each grind and size, from content.json. */
+function useWords() {
+  return {
+    sizes: { "250g": useContent("pages.product.sizes.250g"), "500g": useContent("pages.product.sizes.500g") } as Record<Size, string>,
+    grinds: {
+      whole: useContent("pages.product.grinds.whole"),
+      phin: useContent("pages.product.grinds.phin"),
+      "pour-over": useContent("pages.product.grinds.pour-over"),
+      espresso: useContent("pages.product.grinds.espresso"),
+    } as Record<Grind, string>,
+  };
+}
 
 /**
- * ONE PRODUCT, and everything somebody deciding about it asks: the pictures
- * at the left on the same pale tile as the cards, and at the right the name,
- * the one fact, the price with what it was, what is left, the choice, how
- * many, and the button. Under both, the longer answers on tabs, and a row of
- * five more from the same department.
- *
- * Each part draws nothing when the record gives it nothing — a product with
- * no options has no chooser, one with no care note has no Care tab — so what
- * is on this page is decided in src/data and never left as an empty frame.
+ * ONE BEAN, and everything somebody deciding on it asks. Left, its pictures
+ * on the cream tile, looked into under the pointer. Right, in the order a
+ * coffee buyer reads: where it is from, THE PRICE ABOVE THE NAME (changing
+ * with the bag size), the roast date and the roast scale, the tasting notes,
+ * the size and the grind as chips, how many, and the pair. Under both, the
+ * figures a cupper compares by as one row, the longer answers on tabs, and
+ * more from this week's roast.
  */
 export default function Product() {
+  usePageMeta("pages.shop.title", "pages.shop.description");
   const { id } = useParams();
-  const navigate = useNavigate();
-  const { item } = useRecord<Item>("products", id);
-  const departments = useCollection<Department>("categories", { pageSize: 24 }).items;
-  const [option, setOption] = useState("");
-  const [qty, setQty] = useState(1);
-  const [added, setAdded] = useState(false);
+  const { item } = useRecord<Bean>("products", id);
+  const origins = useCollection<Department>("categories", { pageSize: 24 }).items;
   if (!item) {
     return (
-      <div className="flex flex-col items-start gap-6 py-24">
-        <T k="pages.product.missing" as="h1" className="text-[length:var(--size-h1)] text-ink" />
-        <Link to="/shop" className="rounded-full bg-accent px-6 py-2.5 text-sm font-medium text-accent-ink"><T k="pages.product.back" /></Link>
+      <div className="flex flex-col items-center gap-6 py-24 text-center">
+        <T k="pages.product.missing" as="h1" className="text-[length:var(--size-h1)] leading-tight text-ink" />
+        <Link to="/shop" className={brown}><T k="pages.product.back" /></Link>
       </div>
     );
   }
-  const department = departments.find((d) => d.id === item.category);
-  const options = item.options ?? [];
-  const stock = item.stock ?? 0;
-  const saving = item.was !== undefined && item.was > item.price ? item.was - item.price : 0;
-  const choice = option || options[0] || "";
-  const buy = () => {
-    addToCart({ id: item.id, name: item.name, price: item.price, image: item.image, variant: choice || undefined }, qty);
-    setAdded(true);
-  };
+  const origin = origins.find((d) => d.id === item.category);
   return (
-    <div className="py-8">
+    <div className="pt-8">
       <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-sm text-ink-soft">
         <Link to="/shop" className="hover:text-ink"><T k="pages.shop.crumb" /></Link>
-        {department && (<><Icon name="next" size={14} /><Link to={`/shop?category=${department.id}`} className="hover:text-ink">{department.name}</Link></>)}
+        {origin && (<><Icon name="next" size={14} /><Link to={`/shop?category=${origin.id}`} className="hover:text-ink">{origin.name}</Link></>)}
+        <Icon name="next" size={14} /><span className="text-ink">{item.name}</span>
       </nav>
 
       <section className="flex flex-col gap-10 lg:flex-row lg:gap-14">
-        <div className="lg:w-7/12">
-          <ProductGallery images={picturesOf(item)} alt={item.name} aspect="1/1" />
+        <div className="lg:w-1/2">
+          <ProductGallery images={picturesOf(item)} alt={item.name} aspect="1/1" className="h-full" />
         </div>
-        <div data-record={`products:${item.id}`} className="flex flex-col gap-6 lg:w-5/12">
-          <div className="flex items-start justify-between gap-4">
-            <h1 data-testid="product-name" className="text-[length:var(--size-h1)] leading-[1.1] text-ink">{item.name}</h1>
-            <SaveButton id={item.id} name={item.name} className="mt-1 shrink-0 bg-surface" />
-          </div>
-          {item.fact && <p className="-mt-3 text-sm text-ink-soft">{item.fact}</p>}
-          <div>
-            <p className="flex items-baseline gap-3">
-              <span className="text-3xl font-bold tabular-nums text-ink">{formatPrice(item.price)}</span>
-              {saving > 0 && <span className="text-base tabular-nums text-ink-soft line-through">{formatPrice(item.was)}</span>}
-            </p>
-            {saving > 0 && (
-              <p className="mt-2 inline-flex gap-1 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-medium text-accent">
-                <T k="pages.product.saved" /><span className="tabular-nums">{formatPrice(saving)}</span>
-              </p>
-            )}
-          </div>
-          <p className="flex items-center gap-2 text-sm text-ink">
-            <Icon name={stock > 0 ? "done" : "alert"} size={18} className={stock > 0 ? "text-accent" : "text-danger"} />
-            <T k={stock === 0 ? "pages.product.out" : stock < 10 ? "pages.product.low" : "pages.product.in_stock"} />
-          </p>
-          <VariantPicker label={<T k="pages.product.option" />} options={options} value={choice} onChange={setOption} />
-          <div className="flex flex-wrap items-center gap-4">
-            <QuantityStepper value={qty} onChange={setQty} max={stock > 0 ? stock : undefined} />
-            <button type="button" onClick={buy} disabled={stock === 0} data-testid="product-add"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-surface px-6 py-3.5 font-medium text-ink hover:opacity-90 disabled:opacity-50">
-              <Icon name={added ? "check" : "cart"} size={18} />
-              <T k={added ? "pages.product.added" : "pages.product.add"} />
-            </button>
-            {/* THE PAIR, here as under every card: cream puts it in the bag,
-                brown buys it now. */}
-            <button type="button" onClick={() => { buy(); navigate("/checkout"); }} disabled={stock === 0} data-testid="product-buy"
-              className="inline-flex flex-1 items-center justify-center rounded-[var(--radius-sm)] bg-accent px-6 py-3.5 font-medium text-accent-ink hover:opacity-90 disabled:opacity-50">
-              <T k="pages.product.buy" />
-            </button>
-          </div>
-          <ul className="flex flex-col gap-3 rounded bg-surface p-5 text-sm text-ink">
-            <li className="flex items-center gap-3"><Icon name="shipping" size={18} className="text-ink-soft" /><T k="pages.product.delivery" /></li>
-            <li className="flex items-center gap-3"><Icon name="returns" size={18} className="text-ink-soft" /><T k="pages.product.returns" /></li>
-          </ul>
-        </div>
+        <BuyPanel item={item} origin={origin} />
       </section>
 
-      <ProductTabs className="mt-14" tabs={[
-        { label: <T k="pages.product.tab_about" />, content: item.description },
-        { label: <T k="pages.product.tab_details" />, content: (
-          <SpecList items={[
-            [<T key="d" k="pages.product.spec_department" />, department?.name],
-            [<T key="m" k="pages.product.spec_material" />, item.material],
-            [<T key="o" k="pages.product.spec_options" />, options.join(", ")],
-          ]} />
-        ) },
-        { label: <T k="pages.product.tab_care" />, content: item.care },
-      ]} />
+      <Figures item={item} />
+      <BeanTabs item={item} />
 
-      <RelatedRow<Item> collection="products" exclude={item.id} where={{ category: item.category, status: "live" }} max={3} className="mt-14"
-        title={<T k="pages.product.related" as="h2" className="mb-6 text-[length:var(--size-h2)] leading-tight text-ink" />}>
-        {(p) => <ProductCard product={p} />}
-      </RelatedRow>
+      <Related exclude={item.id} />
     </div>
+  );
+}
+
+/** Three more beans from this week's roast, the freshest first. */
+function Related({ exclude }: { exclude: string }) {
+  const items = useCollection<Bean>("products", { where: { status: "live" }, sort: "-roast_date", pageSize: 4 }).items
+    .filter((p) => p.id !== exclude).slice(0, 3);
+  if (items.length < 3) return null;
+  return (
+    <section className="pt-24">
+      <SectionHead k="pages.product.related" />
+      <Grid count={items.length} max={3} phone={1}>{items.map((p) => <ProductCard key={p.id} product={p} />)}</Grid>
+    </section>
+  );
+}
+
+/** The right half of the first screen: price above name, the choices, the pair. */
+function BuyPanel({ item, origin }: { item: Bean; origin?: Department }) {
+  const navigate = useNavigate();
+  const words = useWords();
+  const processWord = useContent(`pages.shop.processes.${item.process ?? "washed"}`);
+  const [size, setSize] = useState<Size>("250g");
+  const [grind, setGrind] = useState<Grind>("whole");
+  const [qty, setQty] = useState(1);
+  const [added, setAdded] = useState(false);
+  const stock = item.stock ?? 0;
+  const out = stock <= 0;
+  const price = priceFor(item, size);
+  const buy = () => {
+    addToCart({ id: item.id, name: item.name, price, image: item.image, variant: `${words.sizes[size]} · ${words.grinds[grind]}` }, qty);
+    setAdded(true);
+  };
+  return (
+    <div className="flex flex-col gap-5 lg:w-1/2">
+      <p className="flex flex-wrap items-center gap-2 text-xs">
+        {origin && <Link to={`/shop?category=${origin.id}`} className="rounded-full bg-surface px-3 py-1 text-ink-soft hover:text-ink">{origin.name} · {origin.region}</Link>}
+        <span className="rounded-full bg-surface px-3 py-1 text-ink-soft">{processWord}</span>
+      </p>
+      <div data-record={`products:${item.id}`}>
+        <p data-testid="product-price" className="font-display text-5xl font-semibold tabular-nums tracking-tight text-ink">{formatPrice(price)}</p>
+        <h1 data-testid="product-name" className="mt-2 text-[length:var(--size-h2)] leading-[1.1] text-ink">{item.name}</h1>
+        <p className="mt-2 text-sm text-ink-soft">{item.fact}</p>
+      </div>
+      <Standing item={item} />
+      <p className="border-y border-line py-3 font-display text-xl text-ink">{(item.notes ?? []).join(" · ")}</p>
+      <Chips label={<T k="pages.product.size" />} testid="size" value={size} onChange={(v) => setSize(v as Size)}
+        options={SIZES.map((s) => ({ value: s, label: words.sizes[s], sub: formatPrice(priceFor(item, s)) }))} />
+      <Chips label={<T k="pages.product.grind" />} testid="grind" value={grind} onChange={(v) => setGrind(v as Grind)}
+        options={GRINDS.map((g) => ({ value: g, label: words.grinds[g] }))} />
+      <StockLine stock={stock} />
+      <div className="flex flex-wrap items-center gap-3">
+        <QuantityStepper value={qty} onChange={setQty} max={Math.max(1, Math.min(10, stock))} />
+        <button type="button" onClick={buy} disabled={out} data-testid="product-add" className={`flex-1 gap-2 py-3.5 text-base disabled:opacity-50 ${cream}`}>
+          <Icon name={added ? "check" : "cart"} size={18} />
+          <T k={added ? "pages.product.added" : "pages.product.add"} />
+        </button>
+        <button type="button" onClick={() => { buy(); navigate("/checkout"); }} disabled={out} data-testid="product-buy" className={`flex-1 py-3.5 text-base disabled:opacity-50 ${brown}`}>
+          <T k="pages.product.buy" />
+        </button>
+      </div>
+      <Promises />
+    </div>
+  );
+}
+
+/**
+ * Its rating, its roast and the day it was roasted, on one line. The rating
+ * and its count are the bean's own reviews — the ones its Reviews tab lists —
+ * so the two can never say different things; a bean nobody has reviewed
+ * shows no stars at all.
+ */
+function Standing({ item }: { item: Bean }) {
+  const { average, count } = useReviewStats(item.id);
+  return (
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink">
+      {count > 0 && (
+        <span data-testid="product-rating" className="flex items-center gap-2"><Rating value={average} /><span className="tabular-nums">{average.toFixed(1)}</span>
+          <span className="text-ink-soft">· <span className="tabular-nums">{count}</span> <T k={count === 1 ? "pages.product.review" : "pages.product.reviews"} /></span></span>
+      )}
+      <RoastScale roast={item.roast} />
+      <span className="flex items-center gap-2 text-ink-soft"><Icon name="date" size={16} /><T k="pages.product.roasted" /> <span className="tabular-nums text-ink">{formatDate(item.roast_date)}</span></span>
+    </div>
+  );
+}
+
+/** Fresh, a few left, or sold out until the next roast day. */
+function StockLine({ stock }: { stock: number }) {
+  const terms = useTerms();
+  if (stock <= 0) {
+    return (
+      <p className="flex items-center gap-2 text-sm text-danger">
+        <Icon name="alert" size={18} /><T k="pages.product.out" />
+        {terms && <span className="text-ink-soft">· <T k="pages.product.next_roast" /> {terms.roast_days}</span>}
+      </p>
+    );
+  }
+  return (
+    <p className="flex items-center gap-2 text-sm text-ink">
+      <Icon name="fresh" size={18} className="text-accent" /><T k={stock < 10 ? "pages.product.low" : "pages.product.in_stock"} />
+    </p>
+  );
+}
+
+/** Delivery, cash at the door and the free-delivery threshold, from shop.json. */
+function Promises() {
+  const terms = useTerms();
+  if (!terms) return null;
+  return (
+    <ul data-record="shop:hat-moc" className="flex flex-col gap-2.5 rounded bg-surface p-5 text-sm text-ink">
+      <li className="flex items-center gap-3"><Icon name="shipping" size={18} className="text-ink-soft" /><span><T k="pages.product.delivery" /> {terms.delivery_days}</span></li>
+      <li className="flex items-center gap-3"><Icon name="cash" size={18} className="text-ink-soft" /><T k="pages.product.cod" /></li>
+      <li className="flex items-center gap-3"><Icon name="gift" size={18} className="text-ink-soft" /><span><T k="pages.product.free_from" /> <span className="tabular-nums">{formatPrice(terms.free_over)}</span></span></li>
+    </ul>
+  );
+}
+
+/** What a cupper compares by, as one row of figures under a centred head. */
+function Figures({ item }: { item: Bean }) {
+  const processWord = useContent(`pages.shop.processes.${item.process ?? "washed"}`);
+  const roastWord = useContent(`pages.shop.roasts.${item.roast}`);
+  const figures = ([
+    ["pages.product.spec_altitude", item.altitude],
+    ["pages.product.spec_variety", item.variety],
+    ["pages.product.spec_process", processWord],
+    ["pages.product.spec_roast", roastWord],
+    ["pages.product.spec_roast_date", formatDate(item.roast_date)],
+  ] as const).filter(([, v]) => Boolean(v));
+  return (
+    <section className="pt-24">
+      <SectionHead k="pages.product.figures" />
+      <Grid count={figures.length} max={5} phone={2}>
+        {figures.map(([k, v]) => (
+          <div key={k} className="h-full border-t-2 border-accent pt-4">
+            <T k={k} as="p" className="text-xs uppercase tracking-wider text-ink-soft" />
+            <p className="mt-2 font-display text-2xl font-semibold leading-tight text-ink">{v}</p>
+          </div>
+        ))}
+      </Grid>
+      <p className="mt-8 flex items-center justify-center gap-2 text-sm text-ink-soft"><Icon name="address" size={16} /><T k="pages.product.spec_producer" />: <span className="text-ink">{item.producer}</span></p>
+    </section>
+  );
+}
+
+/** The longer answers: about it, how to brew it, keeping it, delivery, reviews. */
+function BeanTabs({ item }: { item: Bean }) {
+  const terms = useTerms();
+  const { items: reviews, total } = useCollection<Review>("reviews", { where: { product: item.id }, sort: "-date", pageSize: 20 });
+  return (
+    <ProductTabs className="mx-auto mt-16 max-w-3xl" tabs={[
+      { label: <T k="pages.product.tab_about" />, content: <p className="max-w-[65ch] leading-relaxed">{item.description}</p> },
+      { label: <T k="pages.product.tab_brew" />, content: (
+        <div className="flex max-w-[65ch] flex-col gap-3 leading-relaxed">
+          <p className="flex flex-wrap items-center gap-2"><T k="pages.product.spec_best" className="text-ink-soft" />{(item.brew ?? []).map((b) => <span key={b} className="rounded-full bg-surface px-3 py-1 text-sm">{b}</span>)}</p>
+          <p>{item.recipe}</p>
+        </div>
+      ) },
+      { label: <T k="pages.product.tab_keep" />, content: <T k="pages.product.keep" as="p" className="max-w-[65ch] leading-relaxed" /> },
+      { label: <T k="pages.product.tab_delivery" />, content: terms ? (
+        <ul className="flex max-w-[65ch] list-disc flex-col gap-2 pl-5 leading-relaxed">
+          <li>{terms.cutoff}</li><li>{terms.cancel_window}</li><li>{terms.sold_out}</li>
+        </ul>
+      ) : null },
+      { label: <><T k="pages.product.tab_reviews" /> <span data-testid="reviews-tab-count" className="tabular-nums">({total})</span></>, content: <ReviewList reviews={reviews} /> },
+    ]} />
+  );
+}
+
+function ReviewList({ reviews }: { reviews: Review[] }) {
+  if (reviews.length === 0) return <T k="pages.product.no_reviews" as="p" />;
+  return (
+    <ul className="flex flex-col divide-y divide-line">
+      {reviews.map((r) => (
+        <li key={r.id} data-record={`reviews:${r.id}`} className="flex flex-col gap-2 py-4">
+          <span className="flex items-center justify-between gap-4"><Rating value={r.rating} /><span className="text-sm tabular-nums text-ink-soft">{formatDate(r.date)}</span></span>
+          <p className="max-w-[65ch] leading-relaxed">“{r.text}”</p>
+          <p className="text-sm text-ink-soft">{r.name} · {r.district}</p>
+        </li>
+      ))}
+    </ul>
   );
 }

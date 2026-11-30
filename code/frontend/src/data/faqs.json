@@ -1,0 +1,11 @@
+[
+  { "id": "f-delivery", "q": "Where do you deliver, and how fast?", "a": "Across inner HCMC — every district listed at checkout — in 1 to 2 days. Orders placed before 14:00 leave the next morning.", "_source": "assumed" },
+  { "id": "f-fee", "q": "What does delivery cost?", "a": "25.000 ₫ an order, and free from 500.000 ₫ of beans.", "_source": "assumed" },
+  { "id": "f-pay", "q": "How do I pay?", "a": "In cash to the courier when your bag arrives. Nothing is paid on the website.", "_source": "assumed" },
+  { "id": "f-grind", "q": "Which grind should I choose?", "a": "Phin is medium-coarse, pour-over medium-fine, espresso fine. If you grind at home or are not sure, choose whole bean.", "_source": "assumed" },
+  { "id": "f-fresh", "q": "How fresh is the coffee?", "a": "We roast on Tuesday and Friday and print the roast date on every bag. Beans are at their best from day 4 to day 30.", "_source": "assumed" },
+  { "id": "f-cancel", "q": "Can I cancel an order?", "a": "Yes — call or message us on Zalo within 2 hours, or any time before your bag is packed.", "_source": "assumed" },
+  { "id": "f-soldout", "q": "What if a bean sells out?", "a": "It shows as sold out with its next roast day, and comes back after that roast.", "_source": "assumed" },
+  { "id": "f-monthly", "q": "How does the monthly delivery work?", "a": "Choose a bean, size, grind and how many bags. It leaves on the 5th of each month at 10% off; pause or stop by phone or Zalo before the 1st.", "_source": "assumed" },
+  { "id": "f-wholesale", "q": "Do you supply cafés?", "a": "Yes, in 1 kg bags roasted to order. Send us a message with what you brew and how much a week.", "_source": "assumed" }
+]

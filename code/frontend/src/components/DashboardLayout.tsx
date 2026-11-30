@@ -1,6 +1,7 @@
 import { type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { allowed, signOut, useSession } from "../lib/session";
+import { useDemo } from "../lib/demo";
 import { useContent } from "../editable";
 import Icon from "./Icon";
 import { Separator } from "./ui/separator";
@@ -73,6 +74,14 @@ export default function DashboardLayout({ title, nav, actions, children, brand }
 }) {
   const session = useSession();
   const siteName = useContent("site.name");
+  const ownerEmail = useContent("contact.email");
+  // While the design is being looked at (the Studio, the walk) the visitor
+  // signed in is a stand-in, so the menu shows the business's own account —
+  // its name and its email — rather than a stranger's.
+  const demo = useDemo();
+  const who = session && (demo
+    ? { name: siteName || session.name, detail: ownerEmail || session.email }
+    : { name: session.name, detail: session.role || session.email });
   const { pathname } = useLocation();
 
   const groups = nav
@@ -122,15 +131,15 @@ export default function DashboardLayout({ title, nav, actions, children, brand }
             ))}
           </nav>
         </SidebarContent>
-        {session && (
+        {who && (
           <SidebarFooter>
             <div className="flex items-center gap-2 rounded-md px-2 py-1.5">
               <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-ground text-xs font-semibold text-ink">
-                {session.name.slice(0, 1).toUpperCase()}
+                {who.name.slice(0, 1).toUpperCase()}
               </span>
               <span className="grid min-w-0 flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-medium text-ink">{session.name}</span>
-                <span className="truncate text-xs text-ink-soft">{session.role || session.email}</span>
+                <span className="truncate font-medium text-ink">{who.name}</span>
+                <span className="truncate text-xs text-ink-soft">{who.detail}</span>
               </span>
               <button type="button" onClick={signOut} aria-label="Sign out"
                 className="rounded-md p-1.5 text-ink-soft hover:bg-ground hover:text-ink">

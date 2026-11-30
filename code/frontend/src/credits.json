@@ -1,1 +1,338 @@
-[]
+[
+  {
+    "path": "/images/about-hands.jpg",
+    "author": "R-steray",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-beans-scooper-hand-grinder-5712780/",
+    "subject": "coffee beans, scooper, hand, grinder, coffee grinder, cafe, caffeine, roasted coffee beans, coffee beans, coffee beans, coffee beans, coffee beans, coffee beans, coffee grinder, cafe, cafe"
+  },
+  {
+    "path": "/images/about-roastery.jpg",
+    "author": "suhakaralar",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-beans-coffee-roaster-6003341/",
+    "subject": "coffee beans, coffee, roaster, roasting, roasted, aromatic, caffeine, beans, food, organic, coffee beans, roaster, roaster, roaster, roaster, roaster, roasting, food"
+  },
+  {
+    "path": "/images/contact-shop.jpg",
+    "author": "12019",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-shop-business-interior-90604/",
+    "subject": "coffee, shop, business, interior, inside, summit, new jersey, counter, jars, selections, architecture, blends, brown business, brown coffee, brown news, brown shop, brown company, brown interior, brown new, coffee, new jersey, new jersey, new jersey, counter, counter, counter, counter, counter, jars"
+  },
+  {
+    "path": "/images/contact-street.jpg",
+    "author": "phminiat",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/saigon-street-vietnam-asia-1202818/",
+    "subject": "saigon, street, vietnam, asia, vietnamese, traditional, travel, building, urban, people, delicacy, church, green, saigon, saigon, saigon, saigon, saigon, vietnam, Vietnam, Ho Chi Minh City, Ho Chi Minh"
+  },
+  {
+    "path": "/images/hero-phin.jpg",
+    "author": "Tuan86",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/cafe-coffee-coffee-phin-2210205/",
+    "subject": "cafe, coffee, coffee phin, row cafe cup, black white, gray coffee, gray cup"
+  },
+  {
+    "path": "/images/hero-pourover.jpg",
+    "author": "picturexphotobnb",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/barista-coffee-pouring-espresso-5055060/",
+    "subject": "barista, coffee, pouring, espresso, latte, cafe, restaurant, cappuccino, drink, caffeine, waiter, coffee cup, hot, aroma, beverage, cup, breakfast, morning, bar, mocha, cafeteria, fresh, brown, brown coffee, brown restaurant, brown cafe, brown cup, brown breakfast, brown morning"
+  },
+  {
+    "path": "/images/hero-roaster.jpg",
+    "author": "ClaroCafe",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-coffee-roasting-6487100/",
+    "subject": "coffee, coffee roasting, coffee roaster, roasted coffee, coffee beans, coffee roasting machine, process, man, coffee roaster, coffee roaster, coffee roaster, coffee roaster, coffee roaster"
+  },
+  {
+    "path": "/images/monthly-band.jpg",
+    "author": "Couleur",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-coffee-beans-beans-roasted-3392168/",
+    "subject": "coffee, coffee beans, beans, roasted, caffeine, brown, bag, linen bag, coffee sack, aroma, food, enjoyment, coffee, coffee, coffee, coffee, coffee, coffee beans, coffee beans"
+  },
+  {
+    "path": "/images/order-band.jpg",
+    "author": "Engin_Akyurt",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-book-caffeine-cup-espresso-2319107/",
+    "subject": "coffee, book, wallpaper hd, caffeine, mac wallpaper, cup, full hd wallpaper, 4k wallpaper, free background, espresso, coffee cup, hd wallpaper, cappuccino, 4k wallpaper 1920x1080, laptop wallpaper, windows wallpaper, good morning, desktop backgrounds, morning, beverage, background, free wallpaper, wallpaper 4k, beautiful wallpaper, cool backgrounds, food, cafe, read, table"
+  },
+  {
+    "path": "/images/origin-cau-dat.jpg",
+    "author": "Quangpraha",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/da-lat-vietnam-planting-shining-3059531/",
+    "subject": "da lat, vietnam, planting, shining, hill, pine, fog, most, nature, green, country, flower, plant, beautiful flowers, travel, leaves, view, out side, day, traditional, culture, tropical, cold, industrial, forest, flower wallpaper, wild, agriculture, vegetable, sunlight, mountain, farm, road, flower background, the coffee, destination, magic, paradise, rain, cloud, greenhouse, minority, asia, house"
+  },
+  {
+    "path": "/images/origin-colombia.jpg",
+    "author": "USA-Reiseblogger",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/colombia-coffee-zone-mountains-2429461/",
+    "subject": "colombia, coffee zone, mountains, landscape, nature, plants, trees, antioquia, coffee, agriculture, coffee cultivation, colombia, colombia, colombia, colombia, colombia"
+  },
+  {
+    "path": "/images/origin-dak-lak.jpg",
+    "author": "tristantan",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/bean-farm-tree-arabica-red-plant-1512433/",
+    "subject": "bean, farm, tree, arabica, red, plant, green, fresh, thailand, fruit, ecuador, harvest, raw, crop, food, growth, roast, nobody, grow, agriculture, caffeine, coffee, growing, berries, asia, outdoors, java, branch, hot, ripe, unripe, tropical, beverage, organic, drink, leaf, ecology, plantation, farming, bush, bali, north of thailand, industry, nature, cultivate, unpicked, stimulant, green coffee, green industry"
+  },
+  {
+    "path": "/images/origin-ethiopia.jpg",
+    "author": "indraprojects",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/drink-caffeine-espresso-beverage-9743627/",
+    "subject": "drink, caffeine, espresso, mac wallpaper, beverage, 4k wallpaper 1920x1080, windows wallpaper, free background, desktop backgrounds, cafe, coffee, cup, hot, background, laptop wallpaper, aroma, closeup, wallpaper hd, mug, free wallpaper, hd wallpaper, black, full hd wallpaper, 4k wallpaper, wallpaper 4k, bean, roasted, cool backgrounds, arabica, beautiful wallpaper, robusta, sugar, coffee cup, coffee beans"
+  },
+  {
+    "path": "/images/origin-son-la.jpg",
+    "author": "TranDuyet",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/terraces-rice-terraces-rice-paddies-5568679/",
+    "subject": "terraces, rice terraces, rice paddies, plantation, rice plantation, farm, farming, rice farm, agriculture, arable land, nature, rural, rice, mountains, vietnam"
+  },
+  {
+    "path": "/images/products-cau-dat-bourbon-2.jpg",
+    "author": "subarasikiai",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/brewed-coffee-coffee-hot-water-pour-6774915/",
+    "subject": "brewed coffee, coffee, hot water, pour, drink, beverage, caffeine, coffee filter, manual, coffee filter, coffee filter, coffee filter, coffee filter, coffee filter"
+  },
+  {
+    "path": "/images/products-cau-dat-bourbon.jpg",
+    "author": "kerdkanno",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-beans-flat-lay-background-5928036/",
+    "subject": "coffee beans, hd wallpaper, flat lay, windows wallpaper, beautiful wallpaper, background, wood, arabica, beans, mac wallpaper, ground, roasted, drink, beverage, laptop wallpaper, aromatic, 4k wallpaper 1920x1080, caffeine, cinnamon, free wallpaper, cool backgrounds, chocolate, spices, wallpaper hd, desktop backgrounds, wallpaper 4k, free background, 4k wallpaper, coffee, ingredients, full hd wallpaper, scoop, flavor, food, coffee background, copy space"
+  },
+  {
+    "path": "/images/products-cau-dat-honey-2.jpg",
+    "author": "gedsarts",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-coffee-beans-aroma-roasted-4591159/",
+    "subject": "coffee, coffee beans, aroma, roasted, beans, espresso, cappuccino, caffeine, coffee on hand, coffee, coffee, coffee, coffee beans, coffee beans, coffee beans, coffee beans, coffee beans"
+  },
+  {
+    "path": "/images/products-cau-dat-honey.jpg",
+    "author": "acekreations",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-beans-mug-cup-coffee-cup-1117933/",
+    "subject": "coffee, beans, mug, cup, coffee cup, cup of coffee, coffee mug, black coffee, hot coffee, hot drink, drink, beverage, hot beverage, coffee beans, caffeine, aroma, dark roast, roasted, hot, cafe, aromatic, brewed coffee, sack, burlap, coffee, coffee, coffee, coffee, coffee"
+  },
+  {
+    "path": "/images/products-cau-dat-typica-2.jpg",
+    "author": "Momentmal",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-grinder-mill-antiquity-crank-2792882/",
+    "subject": "coffee grinder, mill, antiquity, crank, coffee, old, historical, grind, coffee beans, manually, nostalgia, antique, wood, grinder, old coffee grinder, aroma, luxury items, caffeine, bean, fresh, isolated, coffee grinder, coffee grinder, coffee grinder, coffee grinder, coffee grinder, coffee, coffee, coffee beans, coffee beans"
+  },
+  {
+    "path": "/images/products-cau-dat-typica.jpg",
+    "author": "pixel2013",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-beans-cup-coffee-cup-coffee-2258839/",
+    "subject": "coffee beans, cup, coffee cup, coffee, beans, caffeine, mug, glass cup, glass mug, coffee mug, roasted, cafe, food, stimulant, coffee, coffee, coffee, coffee, coffee, cafe"
+  },
+  {
+    "path": "/images/products-colombia-decaf-2.jpg",
+    "author": "butterflystroke",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-beans-coffee-beans-roasted-5149246/",
+    "subject": "coffee, beans, coffee beans, windows wallpaper, roasted, caffeine, brown, aroma, cool backgrounds, laptop wallpaper, aromatic, enjoyment, yummy, luxury items, seeks, mac wallpaper, free wallpaper, drink, espresso, desktop backgrounds, wallpaper hd, cappuccino, free background, tomorrow, morning ritual, gourmet, close up, 4k wallpaper 1920x1080, full hd wallpaper, food, coffee shop, background, hd wallpaper, 4k wallpaper, wallpaper 4k, wallpaper, beautiful wallpaper, fragrance"
+  },
+  {
+    "path": "/images/products-colombia-decaf.jpg",
+    "author": "Pezibear",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-beans-roasted-aroma-cup-618971/",
+    "subject": "coffee beans, roasted, aroma, cup, saucer, close up"
+  },
+  {
+    "path": "/images/products-colombia-huila-2.jpg",
+    "author": "Engin_Akyurt",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-cup-cappuccino-latte-2608864/",
+    "subject": "coffee, cup, cappuccino, latte, latte art, coffee cup, caffeine, morning coffee, coffee break, drink, beverage, hot, cafe, morning, coffee, coffee, coffee, coffee, coffee, cafe, morning"
+  },
+  {
+    "path": "/images/products-colombia-huila.jpg",
+    "author": "youleks",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-beans-sack-burlap-colombia-1154353/",
+    "subject": "coffee, beans, sack, burlap, colombia, bag, coffee bean, fresh, coffee farm, colombia, colombia, colombia, colombia, colombia, coffee farm"
+  },
+  {
+    "path": "/images/products-dak-lak-fine-robusta-2.jpg",
+    "author": "mgattorna",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/espresso-brewing-coffee-machine-5815750/",
+    "subject": "espresso, brewing, coffee machine, coffee, brew, freshly brewed, fresh coffee, espresso shots, espresso machine, espresso coffee, caffeine, cafe, beverage, drink, coffee machine, espresso machine, espresso machine, espresso machine, espresso machine, espresso machine"
+  },
+  {
+    "path": "/images/products-dak-lak-fine-robusta.jpg",
+    "author": "LoboStudioHamburg",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-coffee-beans-scoop-66850/",
+    "subject": "coffee, coffee beans, scoop, roasted coffee beans, coffee seeds, caffeine, close up, coffee, coffee, coffee, coffee, coffee, coffee beans, Hamburg, Germany"
+  },
+  {
+    "path": "/images/products-dak-lak-phin-blend-2.jpg",
+    "author": "eliasfalla",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-coffee-grinds-cafe-206142/",
+    "subject": "coffee, coffee grinds, cafe, coffee powder, ground coffee, grounded, aroma, fresh, brown coffee, coffee, coffee, coffee, coffee, coffee"
+  },
+  {
+    "path": "/images/products-dak-lak-phin-blend.jpg",
+    "author": "shixugang",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-milk-sugar-cup-of-coffee-563797/",
+    "subject": "coffee, milk, sugar, cup of coffee, coffee cup, coffee beans, aroma, black coffee, caffeine, cafe, coffee break, coffee, coffee, coffee, coffee, coffee, sugar, sugar"
+  },
+  {
+    "path": "/images/products-dak-lak-robusta-honey-2.jpg",
+    "author": "Alexas_Fotos",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-beans-coffee-roasted-1291656/",
+    "subject": "coffee beans, coffee, roasted, caffeine, beans, brown coffee beans, aromatic, food, coffee, coffee, coffee, coffee, coffee"
+  },
+  {
+    "path": "/images/products-dak-lak-robusta-honey.jpg",
+    "author": "undulatus",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-beans-coffee-caffeine-230022/",
+    "subject": "coffee beans, coffee, caffeine, coffee seeds, roasted coffee beans, closeup, coffee beans, coffee beans, coffee beans, coffee beans, coffee beans, coffee, coffee, coffee"
+  },
+  {
+    "path": "/images/products-ethiopia-guji-natural-2.jpg",
+    "author": "_magdita",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-cafe-lovers-focus-ethiopia-7574762/",
+    "subject": "coffee, cafe, lovers, focus, ethiopia, filter, cold, brew, nikon, camera, photography, travel, coffee, coffee, coffee, coffee, coffee, ethiopia, ethiopia, nikon, camera"
+  },
+  {
+    "path": "/images/products-ethiopia-guji-natural.jpg",
+    "author": "Ri_Ya",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-beans-seed-caffeine-cafe-6632524/",
+    "subject": "coffee, beans, seed, caffeine, cafe, aroma, roasted, brown, aromatic, food photography, coffee seeds, roasted coffee, product, arabica, lavazza, coffee beans, in the store, cafe shop, black coffee, taste of coffee, brewed coffee, roasted coffee beans, bitter taste, fried, gourmet, coffee, coffee, coffee, coffee, coffee, cafe, coffee beans"
+  },
+  {
+    "path": "/images/products-ethiopia-yirgacheffe-2.jpg",
+    "author": "CUN_CUN",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/cup-coffee-table-drinks-beverage-6878196/",
+    "subject": "cup, coffee, table, coffee cup, drinks, beverage"
+  },
+  {
+    "path": "/images/products-ethiopia-yirgacheffe.jpg",
+    "author": "StockSnap",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-beans-seed-powder-wooden-2560260/",
+    "subject": "coffee, beans, seed, powder, wooden, chopping, board, table, cafe, coffeehouse, foam, milk, latte, brown coffee, brown table, brown cafe, brown board, coffee, coffee, coffee, cafe, cafe, cafe, cafe, cafe"
+  },
+  {
+    "path": "/images/products-son-la-catimor-2.jpg",
+    "author": "sawangthongdee",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-brew-beverage-caffeine-5441044/",
+    "subject": "coffee, brew, beverage, caffeine, coffee maker, drink, brewing, french press, french press, french press, french press, french press, french press"
+  },
+  {
+    "path": "/images/products-son-la-catimor.jpg",
+    "author": "NickyPe",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-beans-coffee-6603499/",
+    "subject": "coffee beans, coffee, roasted coffee beans, macro, coffee, coffee, coffee, coffee, coffee"
+  },
+  {
+    "path": "/images/products-son-la-natural-2.jpg",
+    "author": "FranciscoJavierCoradoR",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/plant-bush-branch-grain-maturation-7599090/",
+    "subject": "plant, bush, branch, grain, maturation, coffee, coffee tree, plantation, nature, guatemala"
+  },
+  {
+    "path": "/images/products-son-la-natural.jpg",
+    "author": "mufidpwt",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-beans-coffee-young-coffee-507411/",
+    "subject": "coffee beans, coffee, young coffee, coffee fruit, coffee beans, coffee beans, coffee beans, coffee, coffee, coffee, coffee, coffee, coffee fruit, coffee fruit, coffee fruit, coffee fruit"
+  },
+  {
+    "path": "/images/promise-grind.jpg",
+    "author": "teerkrizkova",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-still-life-coffee-beans-cup-546013/",
+    "subject": "coffee, still life, coffee beans, cup, grains, mill, coffee cup, brown, atelier, coffee grinder, retro, wavelet"
+  },
+  {
+    "path": "/images/promise-monthly.jpg",
+    "author": "tehzeebkazmii",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/chocolate-cookies-chocolate-chips-10320194/",
+    "subject": "chocolate cookies, chocolate chips, freshly baked, baking sheet, parchment paper, ceramic plate, blue wrinkled cloth, coffee mug, hot beverage, coffee beans, small bowl, dark food photography, rustic wooden table, cozy afternoon, sweet treats, homemade baking, comfort food, winter aesthetic, cozy lighting, textures"
+  },
+  {
+    "path": "/images/promise-roast.jpg",
+    "author": "Stickology28",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-jar-coffee-beans-roasted-10539506/",
+    "subject": "coffee, jar, coffee beans, roasted, aroma, barista, arabica, robusta, brown, glass jar, freshly ground, caffeine, harvest, craft, aromatic, tasting, brew, flavor, texture"
+  },
+  {
+    "path": "/images/subscribe-band.jpg",
+    "author": "April-Rodmyre",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/coffee-beans-espresso-raw-uncooked-625693/",
+    "subject": "coffee, beans, espresso, raw, uncooked, burlap, bag, roaster, roast, caffeine, cafe, aroma, brew, natural, texture, fresh, java, mocha, blend, company, flavor, brown cafe, brown company, coffee, coffee, coffee, coffee, coffee, espresso, burlap, burlap, burlap, roaster, roaster, roaster, cafe"
+  }
+]
