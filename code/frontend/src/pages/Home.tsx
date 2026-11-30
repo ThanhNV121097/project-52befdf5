@@ -40,7 +40,7 @@ export default function Home() {
       {promises.length > 0 && (
         <section className="flex flex-col gap-4 pt-16 md:flex-row lg:gap-5">
           {promises.slice(0, 3).map((p, i) => (
-            <PhotoCard key={p.href} to={p.href} image={p.image} alt="" className={`aspect-[4/5] md:aspect-[7/10] md:flex-1 ${i === 2 ? "justify-center! items-center text-center" : ""}`}>
+            <PhotoCard key={p.href} to={p.href} image={p.image} alt="" shade={i === 2} className={`aspect-[4/5] md:aspect-[7/10] md:flex-1 ${i === 2 ? "justify-center! items-center text-center" : ""}`}>
               {i === 2 ? (
                 <>
                   <T k={`home.promises.${i}.title`} as="span" className="font-display text-3xl font-semibold leading-tight lg:text-4xl" />
@@ -89,7 +89,7 @@ function Hero() {
   const i = Math.min(at, Math.max(slides.length - 1, 0));
   const slide = slides[i];
   return (
-    <section className="relative mx-[calc(var(--gutter)*-1)] flex min-h-[34rem] flex-col justify-center overflow-hidden bg-[var(--photo-deep)] text-[var(--on-photo)] lg:h-[min(44rem,calc(100svh-1rem))]">
+    <section className="relative mx-[calc(50%-50vw)] flex min-h-[34rem] flex-col justify-center overflow-hidden bg-[var(--photo-deep)] text-[var(--on-photo)] lg:h-[min(44rem,calc(100svh-1rem))]">
       {slide?.image && <Picture key={slide.image} src={slide.image} alt="" loading="eager" motion="parallax" width={1600} height={900} className="absolute inset-0 h-full w-full object-cover" />}
       <span className="absolute inset-0 bg-[linear-gradient(180deg,var(--scrim),transparent_11rem),linear-gradient(0deg,var(--scrim),transparent_90%)] lg:bg-[linear-gradient(180deg,var(--scrim),transparent_11rem),linear-gradient(90deg,var(--scrim),transparent_62%)]" />
       <SiteHeader over />
