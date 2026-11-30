@@ -1,51 +1,7 @@
 [
-  {
-    "id": "kitchen",
-    "name": "Kitchen",
-    "image": "",
-    "_source": "assumed",
-    "_sample": true
-  },
-  {
-    "id": "home",
-    "name": "Home",
-    "image": "",
-    "_source": "assumed",
-    "_sample": true
-  },
-  {
-    "id": "audio",
-    "name": "Audio",
-    "image": "",
-    "_source": "assumed",
-    "_sample": true
-  },
-  {
-    "id": "bags",
-    "name": "Bags",
-    "image": "",
-    "_source": "assumed",
-    "_sample": true
-  },
-  {
-    "id": "desk",
-    "name": "Desk",
-    "image": "",
-    "_source": "assumed",
-    "_sample": true
-  },
-  {
-    "id": "garden",
-    "name": "Garden",
-    "image": "",
-    "_source": "assumed",
-    "_sample": true
-  },
-  {
-    "id": "wellness",
-    "name": "Wellness",
-    "image": "",
-    "_source": "assumed",
-    "_sample": true
-  }
+  { "id": "cau-dat", "name": "Cầu Đất", "region": "Lâm Đồng, Vietnam", "line": "Arabica from the hills above Đà Lạt, 1,500–1,700 m.", "image": "/images/origin-cau-dat.jpg", "_source": "web:https://coffeeconcept.vn/products/ca-phe-rang-xay-arabica" },
+  { "id": "son-la", "name": "Sơn La", "region": "Northwest Vietnam", "line": "Catimor from the northern mountains, sweet and nutty.", "image": "/images/origin-son-la.jpg", "_source": "assumed" },
+  { "id": "dak-lak", "name": "Đắk Lắk", "region": "Central Highlands, Vietnam", "line": "Robusta country — our honey and fine robustas for the phin.", "image": "/images/origin-dak-lak.jpg", "_source": "assumed" },
+  { "id": "ethiopia", "name": "Ethiopia", "region": "Yirgacheffe and Guji", "line": "Heirloom varieties, bright and floral, for the pour-over.", "image": "/images/origin-ethiopia.jpg", "_source": "web:https://epicroastery.coffee/en" },
+  { "id": "colombia", "name": "Colombia", "region": "Huila", "line": "Caramel and red apple, an easy espresso.", "image": "/images/origin-colombia.jpg", "_source": "assumed" }
 ]
