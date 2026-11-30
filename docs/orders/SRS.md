@@ -428,7 +428,7 @@ Behaviour:
 | AC-4 | 2 monthly deliveries are Active, 1 Paused | `/admin` shows | "Monthly deliveries" reads 2 with "active" |
 | AC-5 | A new order is placed on the public site | The owner reloads `/admin` | "New orders" is 1 higher |
 | AC-6 | The order is moved to Packing | The owner reloads | "New orders" is 1 lower |
-| AC-7 | The order is cancelled | The owner reloads | The stock-based figures change with the returned bags |
+| AC-7 | A bean sits at 0 bags only because of one order | The order is cancelled and the owner reloads | That bean's "(0 bags left)" entry in "Running low" is replaced by its returned count and "Beans on sale" shows one fewer "sold out" |
 | AC-8 | Beans have 3, 0 and 20 bags | `/admin` shows | "Running low" lists the 0-bag bean then the 3-bag bean with "(0 bags left)" and "(3 bags left)" and not the 20-bag one |
 | AC-9 | A draft bean has 2 bags | `/admin` shows | It is not in "Running low" |
 | AC-10 | Every On-sale bean has 15 or more | `/admin` shows | "Nothing is running low." |
