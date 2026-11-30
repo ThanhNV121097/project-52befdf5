@@ -21,7 +21,7 @@ export default function AdminSignIn() {
         </div>
         <div className="w-full max-w-sm"><SignInForm to="/admin" note={note} /></div>
       </div>
-      <div className="relative hidden lg:block">
+      <div className="relative order-first h-56 sm:h-72 lg:order-none lg:h-auto">
         <Picture src="/images/hero-roaster.jpg" alt="" loading="eager" width={1200} height={1600} className="absolute inset-0 h-full w-full object-cover" />
       </div>
     </div>
