@@ -297,6 +297,7 @@
         "title": "Reviews"
       },
       "settings": {
+        "districts_hint": "One district a line. Checkout offers exactly these.",
         "title": "Delivery and terms"
       },
       "signin": {
