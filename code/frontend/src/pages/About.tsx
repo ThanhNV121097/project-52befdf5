@@ -30,7 +30,9 @@ export default function About() {
   const figure = "font-display text-5xl font-semibold tabular-nums tracking-tight text-ink lg:text-6xl";
   return (
     <div className="pt-8">
-      <PhotoBand image="/images/about-roastery.jpg" className="lg:min-h-[30rem]">
+      <PhotoBand image="/images/about-roastery.jpg" aside={terms && (
+        <p data-record="shop:hat-moc" className="rounded-[var(--radius-sm)] bg-[var(--pill-dark)] px-5 py-3 text-sm"><T k="pages.about.fig_founded" /> <span className="font-display text-3xl font-semibold tabular-nums">{terms.founded}</span></p>
+      )}>
         <T k="pages.about.band_title" as="h1" className="max-w-[16ch] font-display text-[length:var(--size-h1)] font-semibold leading-[1.08]" />
         <Link to="/shop" className={cream}><T k="pages.about.band_cta" /></Link>
       </PhotoBand>
@@ -52,12 +54,12 @@ export default function About() {
       {terms && (
         <section className="pt-24" data-record="shop:hat-moc">
           <SectionHead k="pages.about.figures_head" />
-          <dl className="grid grid-cols-2 border-y border-line lg:grid-cols-4">
-            <div className="border-b border-r border-line p-6 lg:border-b-0 lg:p-8"><dd className={figure}><span data-count="">{terms.founded}</span></dd><dt className="mt-2 text-sm text-ink-soft"><T k="pages.about.fig_founded" /></dt></div>
-            <div className="border-b border-line p-6 lg:border-b-0 lg:border-r lg:p-8"><dd className={figure}><span data-count="">{terms.beans_per_week}</span></dd><dt className="mt-2 text-sm text-ink-soft"><T k="pages.about.fig_beans" /></dt></div>
-            <div className="border-r border-line p-6 lg:p-8"><dd className={figure}><span data-count="">{terms.kg_per_week}</span></dd><dt className="mt-2 text-sm text-ink-soft"><T k="pages.about.fig_kg" /></dt></div>
-            <div className="p-6 lg:p-8"><dd className={figure}><span data-count="">{terms.rating.toFixed(1)}</span></dd><dt className="mt-2 text-sm text-ink-soft"><T k="pages.about.fig_rating" /></dt></div>
-          </dl>
+          <div className="grid grid-cols-2 border-y border-line lg:grid-cols-4">
+            <div className="border-b border-r border-line p-6 lg:border-b-0 lg:p-8"><p className={figure}><span data-count="">{terms.founded}</span></p><p className="mt-2 text-sm text-ink-soft"><T k="pages.about.fig_founded" /></p></div>
+            <div className="border-b border-line p-6 lg:border-b-0 lg:border-r lg:p-8"><p className={figure}><span data-count="">{terms.beans_per_week}</span></p><p className="mt-2 text-sm text-ink-soft"><T k="pages.about.fig_beans" /></p></div>
+            <div className="border-r border-line p-6 lg:p-8"><p className={figure}><span data-count="">{terms.kg_per_week}</span></p><p className="mt-2 text-sm text-ink-soft"><T k="pages.about.fig_kg" /></p></div>
+            <div className="p-6 lg:p-8"><p className={figure}><span data-count="">{terms.rating.toFixed(1)}</span></p><p className="mt-2 text-sm text-ink-soft"><T k="pages.about.fig_rating" /></p></div>
+          </div>
         </section>
       )}
 
