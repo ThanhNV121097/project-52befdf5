@@ -161,6 +161,10 @@
       "fig_founded": "Roasting since",
       "fig_kg": "Kilos roasted a week",
       "fig_rating": "Average rating from our customers",
+      "figures_head": {
+        "line": "Small on purpose, and busy twice a week.",
+        "title": "The roastery in figures"
+      },
       "figures_line": "Small on purpose.",
       "figures_title": "The roastery in figures",
       "process": [
@@ -190,8 +194,16 @@
           "title": "Deliver"
         }
       ],
+      "process_head": {
+        "line": "Five steps, all of them in District 3.",
+        "title": "From green bean to your door"
+      },
       "process_line": "Five steps, all of them in District 3.",
       "process_title": "From green bean to your door",
+      "reviews_head": {
+        "line": "From regulars across the city.",
+        "title": "What customers say"
+      },
       "reviews_line": "From regulars across the city.",
       "reviews_title": "What customers say",
       "since": "With us since",
@@ -199,8 +211,16 @@
         "Hạt Mộc began as one small drum roaster at the back of a shop front on Trần Quốc Thảo. We wanted the coffee we drank every morning to be as fresh as the bread from the bakery down the street.",
         "We still roast in small batches on Tuesdays and Fridays, taste every batch the next day, and print the roast date on the bag. Vietnamese beans from Cầu Đất, Sơn La and Đắk Lắk sit beside a few from Ethiopia and Colombia, so you can taste what each hill does."
       ],
+      "story_head": {
+        "line": "Small batches, roasted close to the people who drink them.",
+        "title": "Why we roast"
+      },
       "story_line": "Small batches, roasted close to the people who drink them.",
       "story_title": "Why we roast",
+      "team_head": {
+        "line": "Four of us, between the roaster, the grinder and the phone.",
+        "title": "Who roasts your coffee"
+      },
       "team_line": "Four of us, between the roaster, the grinder and the phone.",
       "team_title": "Who roasts your coffee",
       "title": "Our story"
@@ -346,17 +366,29 @@
       "description": "Call, message on Zalo, email or visit Hạt Mộc Roastery at 45 Trần Quốc Thảo, District 3.",
       "directions": "Get directions",
       "email": "Email",
+      "faq": {
+        "line": "Delivery, payment, grinds and freshness.",
+        "title": "Questions we hear most"
+      },
       "faq_line": "Delivery, payment, grinds and freshness.",
       "faq_title": "Questions we hear most",
       "form_line": "About an order, a bean, or wholesale for your café.",
       "form_title": "Send us a message",
       "hours": "Open",
       "lead": "Ask about an order, a bean or beans for your café. We answer the same day.",
+      "map": {
+        "line": "On Trần Quốc Thảo in District 3. Come for a cup and leave with a bag.",
+        "title": "Where we are"
+      },
       "map_line": "On Trần Quốc Thảo in District 3. Come for a cup and leave with a bag.",
       "map_title": "Where we are",
       "message": "Message on Zalo",
       "phone": "Phone",
       "title": "Contact",
+      "ways": {
+        "line": "Call, message on Zalo, write, or come by the roastery.",
+        "title": "Ways to reach us"
+      },
       "ways_title": "Ways to reach us",
       "write": "Write to us",
       "zalo": "Zalo"
@@ -416,6 +448,10 @@
       "buy": "Buy now",
       "cod": "Pay the courier in cash",
       "delivery": "Delivered across inner HCMC in",
+      "figures": {
+        "line": "What a cupper asks before buying a bag.",
+        "title": "The figures"
+      },
       "figures_line": "What a cupper asks before buying a bag.",
       "figures_title": "The figures",
       "free_from": "Free delivery from",
@@ -434,6 +470,10 @@
       "no_reviews": "No one has reviewed this bean yet.",
       "out": "Sold out — back after the next roast",
       "quantity": "How many",
+      "related": {
+        "line": "Other beans out of the roaster on Tuesday and Friday.",
+        "title": "More from this week's roast"
+      },
       "related_line": "Other beans grown in the same hills, roasted this week.",
       "related_title": "From the same origin",
       "reviews": "reviews",
@@ -518,6 +558,10 @@
       "band_title": "The same good coffee, every month",
       "bean": "Bean",
       "before": "instead of",
+      "builder": {
+        "line": "Choose a bean or let us choose, then the size, the grind and how many bags.",
+        "title": "Build your monthly bag"
+      },
       "builder_line": "Choose a bean or let us choose, then the size, the grind and how many bags.",
       "builder_title": "Build your monthly bag",
       "choice": "Roaster's choice",
@@ -535,6 +579,10 @@
       "off": "off every bag",
       "phone": "Phone number",
       "price_label": "A month",
+      "rules": {
+        "line": "No account and no card — just your phone number.",
+        "title": "How it works"
+      },
       "rules_line": "No account and no card — just your phone number.",
       "rules_title": "How it works",
       "sending": "Starting…",
