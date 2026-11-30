@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
 import { T, useContent, useList } from "../editable";
 import { useCart } from "../lib/cart";
@@ -40,7 +41,7 @@ export default function SiteHeader({ over = false }: { over?: boolean }) {
   };
   const icon = "grid h-10 w-10 place-items-center rounded-full hover:opacity-80";
   return (
-    <header className={over ? "absolute inset-x-0 top-0 z-20 text-[var(--on-photo)]" : "relative z-20 border-b border-line bg-ground text-ink"}>
+    <header className={over ? "absolute inset-x-0 top-0 z-20 text-[var(--on-photo)] [text-shadow:0_1px_12px_var(--scrim)]" : "relative z-20 border-b border-line bg-ground text-ink"}>
       <div className="mx-auto flex h-[var(--header-h)] max-w-page items-center gap-8 px-[var(--gutter)]">
         <Link to="/" aria-label={name} className="flex shrink-0 items-center gap-2 font-display text-xl font-semibold tracking-tight lg:text-2xl">
           <LogoMark className="h-7 w-7" />
@@ -66,16 +67,17 @@ export default function SiteHeader({ over = false }: { over?: boolean }) {
         </div>
       </div>
 
-      {searching && (
-        <form role="search" onSubmit={go} className="absolute inset-x-0 top-full z-30 border-y border-line bg-ground text-ink shadow-[var(--shadow-md)]">
-          <div className="mx-auto flex max-w-page items-center gap-3 px-[var(--gutter)] py-4">
+      {searching && createPortal(
+        <form role="search" onSubmit={go} className="fixed inset-0 z-[60] bg-ground text-ink lg:bottom-auto lg:border-b lg:border-line lg:shadow-[var(--shadow-md)]">
+          <div className="mx-auto flex max-w-page items-center gap-3 px-[var(--gutter)] py-5">
             <Icon name="search" size={20} className="text-ink-soft" />
             <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder} aria-label={searchLabel}
               data-testid="search-input" className="min-w-0 flex-1 appearance-none bg-transparent py-2 text-lg text-ink outline-none placeholder:text-ink-soft" />
             <button type="submit" className="whitespace-nowrap rounded-[var(--radius-sm)] bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink"><T k="header.search_go" /></button>
             <button type="button" aria-label={closeSearch} onClick={() => setSearching(false)} className="grid h-10 w-10 place-items-center text-ink-soft hover:text-ink"><Icon name="close" size={20} /></button>
           </div>
-        </form>
+        </form>,
+        document.body,
       )}
 
       <MobileMenu open={menu} onClose={() => setMenu(false)}>
