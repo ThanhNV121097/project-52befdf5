@@ -31,13 +31,13 @@ export default function ContactDock() {
       {chat && (
         <a href={`https://zalo.me/${chat}`} target="_blank" rel="noreferrer" aria-label={zaloLabel}
           className="pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full bg-surface text-ink shadow-lg ring-1 ring-line text-sm font-semibold">
-          <SocialIcon network="zalo" size={26} />
+          <SocialIcon network="zalo" size={24} className="shrink-0" />
         </a>
       )}
       {tel && (
         <a href={`tel:${tel}`} aria-label={callLabel}
           className="pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-ink shadow-lg">
-          <Icon name="phone" />
+          <Icon name="phone" size={24} className="shrink-0" />
         </a>
       )}
     </div>
