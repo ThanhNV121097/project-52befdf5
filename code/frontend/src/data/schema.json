@@ -21,8 +21,6 @@
         { "key": "altitude", "label": "Altitude", "type": "text", "section": "Details" },
         { "key": "variety", "label": "Variety", "type": "text", "section": "Details" },
         { "key": "producer", "label": "Grown by", "type": "text", "section": "Details" },
-        { "key": "rating", "label": "Rating", "type": "number", "section": "Details" },
-        { "key": "review_count", "label": "Number of reviews", "type": "number", "section": "Details" },
         { "key": "image_back", "label": "A second picture", "type": "image", "section": "Pictures" },
         { "key": "image_detail", "label": "A third picture", "type": "image", "section": "Pictures" },
         { "key": "_invented", "label": "Invented fields", "type": "list", "hidden": true }
@@ -52,10 +50,7 @@
         { "key": "sub_ship_day", "label": "Monthly delivery goes out on day", "type": "number", "section": "Monthly" },
         { "key": "sub_rules", "label": "Pausing and cancelling", "type": "longtext", "section": "Monthly" },
         { "key": "founded", "label": "Roasting since", "type": "number", "section": "Figures" },
-        { "key": "beans_per_week", "label": "Beans roasted a week", "type": "number", "section": "Figures" },
-        { "key": "kg_per_week", "label": "Kilos roasted a week", "type": "number", "section": "Figures" },
-        { "key": "rating", "label": "Average rating", "type": "number", "section": "Figures" },
-        { "key": "review_count", "label": "Number of reviews", "type": "number", "section": "Figures" }
+        { "key": "kg_per_week", "label": "Kilos roasted a week", "type": "number", "section": "Figures" }
       ]
     },
     "reviews": {
