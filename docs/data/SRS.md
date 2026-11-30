@@ -266,7 +266,7 @@ Behaviour:
 | AC-9 | A hook asks for a page size of 250 | The requests are made | Three requests of at most 100 are made and the items are joined |
 | AC-10 | The build is made | The files in `src/data/` are listed | Only `schema.json` and `index.ts` remain |
 | AC-11 | An admin list is on page 7 and a filter leaves 2 pages | The list loads | Page 2 shows |
-| AC-12 | The page `VITE_API_URL` is not set | A request is made | It goes to `/api/v1/...` |
+| AC-12 | `VITE_API_URL` is not set | A request is made | It goes to `/api/v1/...` |
 | AC-13 | The site is built | Any component is compared with the approved design | No component file other than the data layer has changed |
 
 **Failure, boundary and permission behaviour**
