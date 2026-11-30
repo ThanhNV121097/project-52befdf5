@@ -108,7 +108,7 @@ Stories add their routes in `internal/{feature}` and register them in `main.go`'
 
 ## 10. Risks and unknowns
 
-- Seeding must copy the JSON verbatim, including `_source` and hidden fields (`_invented`, `items`); an order's `items` are stored as `jsonb`.
+- Seeding must copy the JSON verbatim, including `_source` and hidden fields (`_invented`, `items`); an order's `items` come back from rows of `order_lines` (see `erd.md` §1, which replaces the earlier `jsonb` idea).
 - `schema.json` is the field source of truth for the generic read API; adding a field means editing both it and a migration.
 - The design system may name tokens `src/theme.css` lacks (or the reverse); this task did not edit the token file. CI's token job only warns on drift.
 - Uploads in Postgres cost database size; 5 MB per picture and a handful of beans is acceptable, revisit if the owner uploads hundreds.
