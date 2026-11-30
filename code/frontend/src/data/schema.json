@@ -96,6 +96,13 @@
         { "key": "items", "label": "Lines", "type": "list", "hidden": true }
       ]
     },
+    "faqs": {
+      "label": "Questions",
+      "fields": [
+        { "key": "q", "label": "Question", "type": "text", "required": true },
+        { "key": "a", "label": "Answer", "type": "longtext", "required": true }
+      ]
+    },
     "subscriptions": {
       "label": "Monthly deliveries",
       "fields": [
