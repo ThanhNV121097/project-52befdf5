@@ -205,6 +205,93 @@
       "team_title": "Who roasts your coffee",
       "title": "Our story"
     },
+    "admin": {
+      "faqs": {
+        "title": "Questions"
+      },
+      "kinds": {
+        "title": "Origins"
+      },
+      "nav": {
+        "catalogue": "Catalogue",
+        "content": "Site",
+        "faqs": "Questions",
+        "kinds": "Origins",
+        "orders": "Orders",
+        "overview": "Overview",
+        "products": "Beans",
+        "reviews": "Reviews",
+        "sales": "Sales",
+        "settings": "Delivery and terms",
+        "subscriptions": "Monthly deliveries",
+        "team": "Team"
+      },
+      "orders": {
+        "cancelled": "Cancelled",
+        "delivered": "Delivered",
+        "new": "New",
+        "out": "Out for delivery",
+        "roasting": "Packing",
+        "search": "Search orders",
+        "status": "Status",
+        "title": "Orders"
+      },
+      "overview": {
+        "col_district": "District",
+        "col_kind": "Origin",
+        "col_order": "Order",
+        "col_placed": "Placed",
+        "col_product": "Bean",
+        "col_roast": "Roasted on",
+        "col_status": "Status",
+        "col_stock": "Bags left",
+        "col_total": "Total",
+        "collect_note": "on orders out for delivery",
+        "latest_title": "Latest orders",
+        "low_none": "Nothing is running low.",
+        "low_title": "Running low",
+        "new_note": "placed and not yet confirmed",
+        "new_orders": "Orders to confirm",
+        "on_sale": "Beans on sale",
+        "sold_out": "sold out",
+        "subs": "Monthly deliveries",
+        "subs_note": "active",
+        "title": "Overview",
+        "to_collect": "Cash to collect"
+      },
+      "products": {
+        "dark": "Dark",
+        "draft": "Draft",
+        "light": "Light",
+        "live": "On sale",
+        "medium": "Medium",
+        "roast": "Roast",
+        "search": "Search beans",
+        "status": "Status",
+        "title": "Beans"
+      },
+      "reviews": {
+        "title": "Reviews"
+      },
+      "settings": {
+        "title": "Delivery and terms"
+      },
+      "signin": {
+        "description": "Sign in to update beans, prices and roast dates, and to see the orders.",
+        "note": "Only the owner and admins have an account.",
+        "title": "Welcome back"
+      },
+      "subscriptions": {
+        "active": "Active",
+        "cancelled": "Cancelled",
+        "paused": "Paused",
+        "status": "Status",
+        "title": "Monthly deliveries"
+      },
+      "team": {
+        "title": "Team"
+      }
+    },
     "bag": {
       "bags": "bags",
       "browse": "See all beans",
