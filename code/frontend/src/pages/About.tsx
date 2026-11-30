@@ -58,7 +58,7 @@ export default function About() {
             <div className="border-b border-r border-line p-6 lg:border-b-0 lg:p-8"><p className={figure}><span data-count="">{terms.founded}</span></p><p className="mt-2 text-sm text-ink-soft"><T k="pages.about.fig_founded" /></p></div>
             <div className="border-b border-line p-6 lg:border-b-0 lg:border-r lg:p-8"><p className={figure}><span data-count="">{terms.beans_per_week}</span></p><p className="mt-2 text-sm text-ink-soft"><T k="pages.about.fig_beans" /></p></div>
             <div className="border-r border-line p-6 lg:p-8"><p className={figure}><span data-count="">{terms.kg_per_week}</span></p><p className="mt-2 text-sm text-ink-soft"><T k="pages.about.fig_kg" /></p></div>
-            <div className="p-6 lg:p-8"><p className={figure}><span data-count="">{terms.rating.toFixed(1)}</span></p><p className="mt-2 text-sm text-ink-soft"><T k="pages.about.fig_rating" /></p></div>
+            <div className="p-6 lg:p-8"><p className={figure}><span>{terms.rating.toFixed(1)}</span></p><p className="mt-2 text-sm text-ink-soft"><T k="pages.about.fig_rating" /></p></div>
           </div>
         </section>
       )}
