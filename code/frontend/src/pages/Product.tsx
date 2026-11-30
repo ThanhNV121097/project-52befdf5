@@ -14,7 +14,6 @@ import ProductGallery from "../components/ProductGallery";
 import ProductTabs from "../components/ProductTabs";
 import QuantityStepper from "../components/QuantityStepper";
 import Rating from "../components/Rating";
-import RelatedRow from "../components/RelatedRow";
 import RoastScale from "../components/RoastScale";
 import SectionHead from "../components/SectionHead";
 
@@ -64,7 +63,7 @@ export default function Product() {
 
       <section className="flex flex-col gap-10 lg:flex-row lg:gap-14">
         <div className="lg:w-1/2">
-          <ProductGallery images={picturesOf(item)} alt={item.name} aspect="1/1" />
+          <ProductGallery images={picturesOf(item)} alt={item.name} aspect="1/1" className="h-full" />
         </div>
         <BuyPanel item={item} origin={origin} />
       </section>
@@ -72,11 +71,21 @@ export default function Product() {
       <Figures item={item} />
       <BeanTabs item={item} />
 
-      <RelatedRow<Bean> collection="products" exclude={item.id} where={{ status: "live" }} max={3} className="pt-24"
-        title={<SectionHead k="pages.product.related" />}>
-        {(p) => <ProductCard product={p} />}
-      </RelatedRow>
+      <Related exclude={item.id} />
     </div>
+  );
+}
+
+/** Three more beans from this week's roast, the best rated first. */
+function Related({ exclude }: { exclude: string }) {
+  const items = useCollection<Bean>("products", { where: { status: "live" }, sort: "-rating", pageSize: 4 }).items
+    .filter((p) => p.id !== exclude).slice(0, 3);
+  if (items.length < 3) return null;
+  return (
+    <section className="pt-24">
+      <SectionHead k="pages.product.related" />
+      <Grid count={items.length} max={3} phone={1}>{items.map((p) => <ProductCard key={p.id} product={p} />)}</Grid>
+    </section>
   );
 }
 
@@ -97,12 +106,12 @@ function BuyPanel({ item, origin }: { item: Bean; origin?: Department }) {
     setAdded(true);
   };
   return (
-    <div data-record={`products:${item.id}`} className="flex flex-col gap-5 lg:w-1/2">
+    <div className="flex flex-col gap-5 lg:w-1/2">
       <p className="flex flex-wrap items-center gap-2 text-xs">
         {origin && <Link to={`/shop?category=${origin.id}`} className="rounded-full bg-surface px-3 py-1 text-ink-soft hover:text-ink">{origin.name} · {origin.region}</Link>}
         <span className="rounded-full bg-surface px-3 py-1 text-ink-soft">{processWord}</span>
       </p>
-      <div>
+      <div data-record={`products:${item.id}`}>
         <p data-testid="product-price" className="font-display text-5xl font-semibold tabular-nums tracking-tight text-ink">{formatPrice(price)}</p>
         <h1 data-testid="product-name" className="mt-2 text-[length:var(--size-h2)] leading-[1.1] text-ink">{item.name}</h1>
         <p className="mt-2 text-sm text-ink-soft">{item.fact}</p>
