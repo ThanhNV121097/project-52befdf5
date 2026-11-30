@@ -37,7 +37,7 @@ export default function Bag() {
           <T k={lines.length === 0 ? "pages.bag.empty_title" : "pages.bag.heading"} />
           {lines.length > 0 && <span className="ml-3 align-middle font-body text-base tabular-nums text-ink-soft">{count} <T k="pages.bag.bags" /></span>}
         </h1>
-        <T k={lines.length === 0 ? "pages.bag.empty" : "pages.bag.line"} as="p" className="mx-auto mt-3 max-w-[30rem] text-sm leading-relaxed text-ink-soft" />
+        <T k={lines.length === 0 ? "pages.bag.empty" : "pages.bag.line"} as="p" className="mx-auto mt-5 max-w-[30rem] text-sm leading-relaxed text-ink-soft" />
       </header>
 
       {lines.length === 0 ? (
