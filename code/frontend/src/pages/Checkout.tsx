@@ -28,7 +28,7 @@ export default function Checkout() {
     <div className="pt-12">
       <header className="mx-auto mb-12 max-w-[36rem] text-center">
         <T k="pages.checkout.heading" as="h1" className="text-[length:var(--size-h1)] leading-[1.1] text-ink" />
-        <T k="pages.checkout.line" as="p" className="mx-auto mt-3 max-w-[30rem] text-sm leading-relaxed text-ink-soft" />
+        <T k="pages.checkout.line" as="p" className="mx-auto mt-5 max-w-[30rem] text-sm leading-relaxed text-ink-soft" />
       </header>
       <div className="flex flex-col-reverse gap-12 lg:flex-row lg:items-start lg:gap-16">
         <OrderForm lines={lines} className="min-w-0 flex-1" />
