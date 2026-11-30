@@ -290,7 +290,7 @@ Behaviour:
 | Area | Requirement |
 |---|---|
 | Performance | A read of one page with filters over a collection of 1,000 records answers within 500 ms at p95 with 20 requests at a time |
-| Integrity | A prices column never holds a fraction of a đồng; stock is never below 0 |
+| Integrity | A price never holds a fraction of a đồng; stock is never below 0 |
 | Privacy | A signed-out caller's answer never contains customer, phone, address or note of an order or monthly delivery |
 | Localisation | Search ignores case and Vietnamese accents |
 
