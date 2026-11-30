@@ -6,11 +6,11 @@ import { formatDateTime, formatPrice } from "../lib/format";
 import { useTerms, type Order as Placed } from "../lib/shop";
 import { digits } from "../components/ContactDock";
 import Icon, { type IconName } from "../components/Icon";
-
-const STEP_ICONS: IconName[] = ["check", "package", "shipping", "home"];
 import PhotoBand from "../components/PhotoBand";
 import ProductImage from "../components/ProductImage";
 import { brown, cream } from "../components/ProductCard";
+
+const STEP_ICONS: IconName[] = ["check", "package", "shipping", "home"];
 
 /**
  * AFTER THE ORDER. The answer first and largest — a check and "Order HM-1048
