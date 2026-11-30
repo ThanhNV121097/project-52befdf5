@@ -72,7 +72,7 @@ Behaviour:
 | AC-4 | A bean has 12 bags | The owner sets Bags left to 0 and saves | After a reload its card shows "Sold out" and its page shows "Sold out — back after the next roast" |
 | AC-5 | A bean is On sale | The owner sets Status to Draft and saves | After a reload the bean is absent from `/shop`, from the home page, from search results, and `/shop/<id>` shows "That bean is not on the shelf any more." |
 | AC-6 | A draft bean | The owner sets Status to On sale and saves | After a reload it is on `/shop` |
-| AC-7 | The Add dialog is open | The owner saves with Name empty | The message "This field is required" shows on Name and nothing is saved |
+| AC-7 | The Add dialog is open | The owner saves with Name empty | The message "Name is needed" (the design's "<label> is needed") shows on Name and nothing is saved |
 | AC-8 | The Add dialog is open | The owner enters Price 250 g of -1 | A message shows on Price 250 g and nothing is saved |
 | AC-9 | The Add dialog is open | The owner enters Price 250 g of 0 | The bean is saved |
 | AC-10 | The Add dialog is open | The owner enters Bags left 2.5 | A message shows on Bags left and nothing is saved |
