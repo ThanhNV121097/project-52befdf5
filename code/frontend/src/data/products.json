@@ -8,10 +8,9 @@
     "brew": ["Pour-over", "Phin"],
     "recipe": "Pour-over: 15 g to 250 ml at 92 °C, medium-fine, about 2:45 in all. Phin: 20 g, medium-coarse, bloom with 30 ml for 45 seconds, then fill; 4 to 5 minutes.",
     "altitude": "1,550–1,650 m", "variety": "Bourbon", "producer": "Smallholder farms around Cầu Đất, Đà Lạt",
-    "rating": 4.9, "review_count": 64,
     "image": "/images/products-cau-dat-bourbon.jpg", "image_back": "/images/products-cau-dat-bourbon-2.jpg", "image_detail": "",
     "_source": "web:https://coffeeconcept.vn/products/ca-phe-rang-xay-arabica",
-    "_invented": ["price", "price_500", "roast_date", "stock", "notes", "variety", "recipe", "rating", "review_count"],
+    "_invented": ["price", "price_500", "roast_date", "stock", "notes", "variety", "recipe"],
     "_picture": "stand-in"
   },
   {
@@ -23,10 +22,9 @@
     "brew": ["Pour-over"],
     "recipe": "Pour-over: 15 g to 240 ml at 93 °C, medium-fine, three slow pours, about 3 minutes. Good iced: brew 15 g onto 100 g of ice with 150 ml water.",
     "altitude": "1,600 m", "variety": "Typica", "producer": "Three family farms in Cầu Đất",
-    "rating": 4.8, "review_count": 41,
     "image": "/images/products-cau-dat-typica.jpg", "image_back": "/images/products-cau-dat-typica-2.jpg", "image_detail": "",
     "_source": "web:https://coffeeconcept.vn/products/ca-phe-rang-xay-arabica",
-    "_invented": ["price", "price_500", "roast_date", "stock", "notes", "variety", "producer", "recipe", "rating", "review_count"],
+    "_invented": ["price", "price_500", "roast_date", "stock", "notes", "variety", "producer", "recipe"],
     "_picture": "stand-in"
   },
   {
@@ -38,7 +36,6 @@
     "brew": ["Phin", "Espresso", "Pour-over"],
     "recipe": "Espresso: 18 g in, 36 g out, 27 to 30 seconds. Phin: 22 g, medium-coarse, 4 to 5 minutes; lovely with a spoon of condensed milk.",
     "altitude": "1,500 m", "variety": "Catimor", "producer": "Smallholder farms around Cầu Đất, Đà Lạt",
-    "rating": 4.8, "review_count": 57,
     "image": "/images/products-cau-dat-honey.jpg", "image_back": "/images/products-cau-dat-honey-2.jpg", "image_detail": "",
     "_source": "assumed",
     "_picture": "stand-in"
@@ -52,7 +49,6 @@
     "brew": ["Phin", "Espresso"],
     "recipe": "Phin: 20 g, medium-coarse, 4 to 5 minutes. Espresso: 18 g in, 38 g out, 28 seconds.",
     "altitude": "700–1,000 m", "variety": "Catimor", "producer": "Co-operatives around Mai Sơn and Thuận Châu",
-    "rating": 4.7, "review_count": 38,
     "image": "/images/products-son-la-catimor.jpg", "image_back": "/images/products-son-la-catimor-2.jpg", "image_detail": "",
     "_source": "assumed",
     "_picture": "stand-in"
@@ -66,7 +62,6 @@
     "brew": ["Phin", "Pour-over"],
     "recipe": "Phin: 20 g, medium-coarse, 5 minutes. Pour-over: 15 g to 250 ml at 90 °C, a little coarser than usual.",
     "altitude": "900 m", "variety": "Catimor", "producer": "One farm near Chiềng Ban",
-    "rating": 4.7, "review_count": 22,
     "image": "/images/products-son-la-natural.jpg", "image_back": "/images/products-son-la-natural-2.jpg", "image_detail": "",
     "_source": "assumed",
     "_picture": "stand-in"
@@ -80,7 +75,6 @@
     "brew": ["Phin", "Espresso"],
     "recipe": "Phin: 25 g, medium-coarse, a 30 ml bloom, then fill; 5 to 6 minutes. Pour over ice with condensed milk for cà phê sữa đá.",
     "altitude": "500–700 m", "variety": "Robusta", "producer": "Family farms in Buôn Ma Thuột and Ea Tân",
-    "rating": 4.9, "review_count": 112,
     "image": "/images/products-dak-lak-robusta-honey.jpg", "image_back": "/images/products-dak-lak-robusta-honey-2.jpg", "image_detail": "",
     "_source": "assumed",
     "_picture": "stand-in"
@@ -94,7 +88,6 @@
     "brew": ["Espresso", "Phin"],
     "recipe": "Espresso: 18 g in, 34 g out, 26 seconds. Phin: 22 g, medium-coarse, 5 minutes.",
     "altitude": "700 m", "variety": "Robusta", "producer": "One family farm in Ea Tân, Krông Năng",
-    "rating": 4.8, "review_count": 46,
     "image": "/images/products-dak-lak-fine-robusta-2.jpg", "image_back": "/images/products-dak-lak-fine-robusta.jpg", "image_detail": "",
     "_source": "assumed",
     "_picture": "stand-in"
@@ -108,7 +101,6 @@
     "brew": ["Phin"],
     "recipe": "Phin: 25 g, medium-coarse, 5 to 6 minutes. Two spoons of condensed milk in the glass, stir, then pour over a full glass of ice.",
     "altitude": "500–1,500 m", "variety": "80% Robusta Honey, 20% Cầu Đất Arabica", "producer": "Đắk Lắk and Cầu Đất farms we buy from",
-    "rating": 4.9, "review_count": 138,
     "image": "/images/products-dak-lak-phin-blend.jpg", "image_back": "/images/products-dak-lak-phin-blend-2.jpg", "image_detail": "",
     "_source": "assumed",
     "_picture": "stand-in"
@@ -122,10 +114,9 @@
     "brew": ["Pour-over"],
     "recipe": "Pour-over: 15 g to 250 ml at 94 °C, medium-fine, about 3 minutes. Let it cool a little: the apricot comes out at 60 °C.",
     "altitude": "1,800–2,200 m", "variety": "Ethiopian heirloom", "producer": "Washing stations around Yirgacheffe, Gedeo zone",
-    "rating": 4.9, "review_count": 37,
     "image": "/images/products-ethiopia-yirgacheffe.jpg", "image_back": "/images/products-ethiopia-yirgacheffe-2.jpg", "image_detail": "",
     "_source": "web:https://epicroastery.coffee/en",
-    "_invented": ["price_500", "roast_date", "stock", "producer", "recipe", "rating", "review_count"],
+    "_invented": ["price_500", "roast_date", "stock", "producer", "recipe"],
     "_picture": "stand-in"
   },
   {
@@ -137,7 +128,6 @@
     "brew": ["Pour-over"],
     "recipe": "Pour-over: 15 g to 250 ml at 92 °C, medium, about 2:45. Also excellent as a cold brew: 80 g coarse to 1 litre, 14 hours in the fridge.",
     "altitude": "1,900–2,100 m", "variety": "Ethiopian heirloom", "producer": "Smallholders in Hambela, Guji zone",
-    "rating": 4.8, "review_count": 29,
     "image": "/images/products-ethiopia-guji-natural.jpg", "image_back": "/images/products-ethiopia-guji-natural-2.jpg", "image_detail": "",
     "_source": "assumed",
     "_picture": "stand-in"
@@ -151,7 +141,6 @@
     "brew": ["Espresso", "Pour-over"],
     "recipe": "Espresso: 18 g in, 38 g out, 28 to 30 seconds. Pour-over: 15 g to 250 ml at 92 °C, medium, 3 minutes.",
     "altitude": "1,500–2,000 m", "variety": "Caturra, Castillo", "producer": "Smallholders around Pitalito, Huila",
-    "rating": 4.8, "review_count": 33,
     "image": "/images/products-colombia-huila.jpg", "image_back": "/images/products-colombia-huila-2.jpg", "image_detail": "",
     "_source": "assumed",
     "_picture": "stand-in"
@@ -165,7 +154,6 @@
     "brew": ["Espresso", "Phin"],
     "recipe": "Espresso: 18 g in, 36 g out, 28 seconds. Phin: 20 g, medium-coarse, 4 to 5 minutes.",
     "altitude": "1,600 m", "variety": "Caturra", "producer": "Smallholders in Huila, decaffeinated in Manizales",
-    "rating": 4.6, "review_count": 18,
     "image": "/images/products-colombia-decaf.jpg", "image_back": "/images/products-colombia-decaf-2.jpg", "image_detail": "",
     "_source": "assumed",
     "_picture": "stand-in"
