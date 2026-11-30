@@ -5,7 +5,9 @@ import { useRecord } from "../data";
 import { formatDateTime, formatPrice } from "../lib/format";
 import { useTerms, type Order as Placed } from "../lib/shop";
 import { digits } from "../components/ContactDock";
-import Icon from "../components/Icon";
+import Icon, { type IconName } from "../components/Icon";
+
+const STEP_ICONS: IconName[] = ["check", "package", "shipping", "home"];
 import PhotoBand from "../components/PhotoBand";
 import ProductImage from "../components/ProductImage";
 import { brown, cream } from "../components/ProductCard";
@@ -39,23 +41,22 @@ export default function Order() {
   const at = Math.max(0, steps.findIndex((s) => s.status === item.status));
   const number = item.id.toUpperCase();
   return (
-    <div className="pt-12" data-record={`orders:${item.id}`}>
-      <header data-testid="order-placed" className="mx-auto max-w-[40rem] text-center">
+    <div className="pt-12">
+      <header data-testid="order-placed" data-record={`orders:${item.id}`} className="mx-auto max-w-[40rem] text-center">
         <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-accent text-accent-ink"><Icon name={cancelled ? "info" : "done"} size={30} /></span>
         <h1 className="mt-6 text-[length:var(--size-h1)] leading-[1.1] text-ink">
           <T k="pages.order.heading" /> <span className="tabular-nums">{number}</span> {!cancelled && <T k="pages.order.heading_after" />}
         </h1>
-        <T k={cancelled ? "pages.order.cancelled" : "pages.order.line"} as="p" className="mx-auto mt-3 max-w-[30rem] text-sm leading-relaxed text-ink-soft" />
+        <T k={cancelled ? "pages.order.cancelled" : "pages.order.line"} as="p" className="mx-auto mt-5 max-w-[30rem] text-sm leading-relaxed text-ink-soft" />
       </header>
 
       {!cancelled && (
-        <ol className="mx-auto mt-12 grid max-w-4xl grid-cols-4 gap-2" aria-label="Progress">
+        <ol className="mx-auto mt-12 grid max-w-5xl grid-cols-4 gap-2 lg:gap-3" aria-label={steps.map((s) => s.label).join(", ")}>
           {steps.map((s, i) => (
-            <li key={s.status} aria-current={i === at ? "step" : undefined} className="flex flex-col gap-3">
-              <span className={`h-1.5 rounded-full ${i <= at ? "bg-accent" : "bg-surface"}`} />
-              <span className={`flex items-center gap-1.5 text-xs sm:text-sm ${i <= at ? "font-medium text-ink" : "text-ink-soft"}`}>
-                {i < at && <Icon name="check" size={14} />}{s.label}
-              </span>
+            <li key={s.status} aria-current={i === at ? "step" : undefined}
+              className={`flex flex-col items-center gap-2 rounded border p-3 text-center lg:flex-row lg:gap-3 lg:p-5 lg:text-left ${i <= at ? "border-accent bg-surface" : "border-line"}`}>
+              <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ${i <= at ? "bg-accent text-accent-ink" : "bg-surface text-ink-soft"}`}><Icon name={STEP_ICONS[i] ?? "check"} size={18} /></span>
+              <span className={`text-xs sm:text-sm ${i <= at ? "font-medium text-ink" : "text-ink-soft"}`}>{s.label}</span>
             </li>
           ))}
         </ol>
@@ -98,7 +99,7 @@ export default function Order() {
       </section>
 
       <div className="pt-24">
-        <PhotoBand image="/images/promise-monthly.jpg">
+        <PhotoBand image="/images/subscribe-band.jpg">
           <T k="pages.order.promise_title" as="h2" className="max-w-[18ch] font-display text-[length:var(--size-h2)] font-semibold leading-[1.1]" />
           <Link to="/subscribe" className={cream}><T k="pages.order.promise_cta" /></Link>
         </PhotoBand>
