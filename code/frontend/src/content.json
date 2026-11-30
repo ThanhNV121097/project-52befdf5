@@ -1,238 +1,268 @@
 {
-  "site": {
-    "name": "Sample & Co.",
-    "logo": "",
-    "description": "A short range of things for the kitchen, the house and the desk, sent the next working day.",
-    "locale": "vi-VN"
-  },
-  "nav": {
-    "links": [
-      {
-        "label": "Shop",
-        "href": "/shop"
-      },
-      {
-        "label": "Kitchen",
-        "href": "/shop?category=kitchen"
-      },
-      {
-        "label": "Home",
-        "href": "/shop?category=home"
-      },
-      {
-        "label": "Bags",
-        "href": "/shop?category=bags"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact"
-      }
-    ],
-    "cta": {
-      "label": "Shop",
-      "href": "/shop"
-    },
-    "menu": {
-      "open": "Open menu",
-      "close": "Close menu"
-    }
-  },
-  "header": {
-    "search": "Search the shop",
-    "account": "Shop sign-in",
-    "bag": "Bag"
-  },
-  "hero": {
-    "slides": [
-      {
-        "headline": "Things that earn their place every day",
-        "cta": "Shop now",
-        "href": "/shop",
-        "image": ""
-      },
-      {
-        "headline": "A kitchen that works as hard as you do",
-        "cta": "Shop the kitchen",
-        "href": "/shop?category=kitchen",
-        "image": ""
-      }
-    ]
-  },
-  "home": {
-    "promises": [
-      {
-        "title": "Made to be used, comfortable to live with, and always in stock.",
-        "cta": "Find yours",
-        "href": "/shop",
-        "image": ""
-      },
-      {
-        "title": "New this month. A short list, each one chosen by hand.",
-        "cta": "See what is new",
-        "href": "/shop",
-        "image": ""
-      },
-      {
-        "title": "For the desk",
-        "cta": "Shop audio",
-        "href": "/shop?category=audio",
-        "image": ""
-      }
-    ],
-    "goods": {
-      "title": "Newly arrived in the shop",
-      "line": "From the kitchen to the desk — a short range, each thing chosen to be used every day.",
-      "more": "See everything"
-    },
-    "collections": {
-      "title": "Find it by collection",
-      "line": "Four parts of the house, and what we keep for each of them.",
-      "cta": "View all"
-    },
-    "add": "Add to cart",
-    "buy": "Buy now"
-  },
-  "footer": {
-    "line": "Sample & Co. — things for the kitchen, the house and the desk.",
-    "departments": "Collections",
-    "help": "Help",
-    "contact": "Contact us",
-    "bag": "Your bag",
-    "admin": "Shop sign-in"
-  },
-  "credits": {
-    "label": "Photos"
-  },
   "contact": {
-    "heading": "Ask us anything",
-    "phone": "",
-    "zalo": "",
-    "email": "",
-    "address": "",
-    "hours": "",
+    "address": "45 Trần Quốc Thảo, Phường 7, Quận 3, TP.HCM",
     "dock": {
       "call": "Call us",
       "zalo": "Message us on Zalo"
     },
+    "email": "hello@hatmoc.vn",
     "form": {
-      "name": "Your name",
-      "reply_to": "Phone or email",
-      "message": "Your message",
-      "send": "Send",
-      "sending": "Sending…",
-      "sent": "Thank you — we have your message and will answer soon.",
-      "offline": "This form is not connected yet — call or message us instead.",
       "fields": {
         "address": "Where to deliver"
+      },
+      "message": "Your message",
+      "name": "Your name",
+      "offline": "This form is not connected yet — call or message us on Zalo instead.",
+      "reply_to": "Phone or email",
+      "send": "Send message",
+      "sending": "Sending…",
+      "sent": "Thank you — we have your message and will answer the same day."
+    },
+    "heading": "Come by, call, or message us",
+    "hours": "7:00–19:00, thứ Hai đến thứ Bảy",
+    "phone": "0912345678",
+    "zalo": "0912345678"
+  },
+  "credits": {
+    "label": "Photos"
+  },
+  "footer": {
+    "admin": "Owner sign-in",
+    "bag": "Your bag",
+    "contact": "Contact us",
+    "departments": "Origins",
+    "help": "Help",
+    "line": "A small coffee roastery in District 3, Saigon. Roasted twice a week, delivered across inner HCMC in 1–2 days.",
+    "monthly": "Monthly delivery",
+    "story": "Our story",
+    "visit": "Visit"
+  },
+  "header": {
+    "account": "Owner sign-in",
+    "bag": "Bag",
+    "search": "Search the beans",
+    "search_close": "Close search",
+    "search_go": "Search",
+    "search_placeholder": "Search by bean, origin or flavour"
+  },
+  "hero": {
+    "next": "Next photograph",
+    "prev": "Previous photograph",
+    "slides": [
+      {
+        "cta": "Shop the beans",
+        "headline": "Roasted on Trần Quốc Thảo, twice a week",
+        "href": "/shop",
+        "image": "/images/hero-roaster.jpg"
+      },
+      {
+        "cta": "Light roasts",
+        "headline": "Ground for your pour-over the day it ships",
+        "href": "/shop?roast=light",
+        "image": "/images/hero-pourover.jpg"
+      },
+      {
+        "cta": "Dark roasts",
+        "headline": "A phin as strong as you like it",
+        "href": "/shop?roast=dark",
+        "image": "/images/hero-phin.jpg"
       }
+    ]
+  },
+  "home": {
+    "add": "Add to bag",
+    "buy": "Buy now",
+    "collections": {
+      "cta": "View beans",
+      "line": "Three Vietnamese hills and two imports, each roasted for the way it is best drunk.",
+      "title": "Beans by origin"
+    },
+    "goods": {
+      "line": "Out of the roaster on Tuesday and Friday, each with its roast date, its tasting notes and two bag sizes.",
+      "more": "See all beans",
+      "title": "Roasted this week"
+    },
+    "monthly": {
+      "ask": "Ask on Zalo",
+      "cash": "Paid in cash to the courier",
+      "cta": "Start monthly delivery",
+      "day": "Leaves the roastery on day",
+      "line": "Choose a bean, a grind and how many bags. We roast it and bring it to your door every month.",
+      "of_month": "of each month",
+      "off": "off every bag",
+      "title": "Never run out of coffee"
+    },
+    "promises": [
+      {
+        "cta": "This week's roast",
+        "href": "/shop",
+        "image": "/images/promise-roast.jpg",
+        "title": "Roasted every Tuesday and Friday, with the date on every bag."
+      },
+      {
+        "cta": "Choose a bean",
+        "href": "/shop/dak-lak-phin-blend",
+        "image": "/images/promise-grind.jpg",
+        "title": "Ground for your phin, pour-over or espresso — or left whole."
+      },
+      {
+        "cta": "Start monthly delivery",
+        "href": "/subscribe",
+        "image": "/images/promise-monthly.jpg",
+        "title": "A bag every month"
+      }
+    ],
+    "reviews": {
+      "average": "average from",
+      "count": "reviews",
+      "line": "From people who buy a bag every week or two.",
+      "next": "Next reviews",
+      "prev": "Previous reviews",
+      "title": "What regulars say"
+    },
+    "roasted": "Roasted",
+    "sold_out": "Sold out"
+  },
+  "nav": {
+    "cta": {
+      "href": "/shop",
+      "label": "Shop the beans"
+    },
+    "links": [
+      {
+        "href": "/shop",
+        "label": "Beans"
+      },
+      {
+        "href": "/subscribe",
+        "label": "Monthly delivery"
+      },
+      {
+        "href": "/about",
+        "label": "Our story"
+      },
+      {
+        "href": "/contact",
+        "label": "Contact"
+      }
+    ],
+    "menu": {
+      "close": "Close menu",
+      "open": "Open menu"
     }
   },
   "pages": {
-    "home": {
-      "title": "Sample & Co.",
-      "description": "A short range of things for the kitchen, the house and the desk, sent the next working day."
-    },
-    "shop": {
-      "title": "Shop",
-      "description": "Everything in the shop, by department.",
-      "heading": "All departments",
-      "crumb": "Shop",
-      "count": "products",
-      "filter_department": "Department",
-      "clear": "Show everything",
-      "empty": "Nothing in the shop matches that.",
-      "searching": "Results for",
-      "previous": "Previous",
-      "next": "Next"
-    },
-    "product": {
-      "missing": "That is not in the shop any more.",
-      "back": "Back to the shop",
-      "option": "Choose",
-      "quantity": "Quantity",
-      "add": "Add to bag",
-      "added": "In your bag",
-      "in_stock": "In stock",
-      "low": "Only a few left",
-      "out": "Out of stock",
-      "saved": "You save",
-      "delivery": "Sent the next working day",
-      "returns": "Fourteen days to send it back",
-      "tab_about": "About it",
-      "tab_details": "Details",
-      "tab_care": "Care",
-      "spec_department": "Department",
-      "spec_material": "Made of",
-      "spec_options": "Comes in",
-      "related": "More from this department",
-      "buy": "Buy now"
-    },
-    "bag": {
-      "title": "Your bag",
-      "description": "What you have chosen.",
-      "heading": "Your bag",
-      "empty": "Nothing in your bag yet.",
-      "browse": "See the shop",
-      "total": "Total",
-      "checkout": "Check out",
-      "remove": "Remove",
-      "drawer_pay": "Check out"
-    },
-    "checkout": {
-      "title": "Check out",
-      "description": "Tell us where to send it.",
-      "heading": "Check out",
-      "lead": "Send your order and we confirm it by message, with the delivery charge. Nothing is charged on this page.",
-      "summary": "Your order",
-      "total": "Total",
-      "empty": "Your bag is empty."
-    },
-    "contact": {
-      "title": "Contact",
-      "description": "How to reach the shop.",
-      "lead": "Message us about an order, a product or a return. We answer the same day.",
-      "phone": "Phone",
-      "email": "Email",
-      "address": "Find us",
-      "hours": "Open"
-    },
     "admin": {
-      "nav": {
-        "overview": "Overview",
-        "catalogue": "Catalogue",
-        "products": "Products",
-        "kinds": "Departments"
-      },
-      "overview": {
-        "title": "Overview",
-        "products": "Products",
-        "drafts": "still in draft",
-        "kinds": "Departments",
-        "low": "Running low",
-        "low_note": "under ten left",
-        "worth": "Stock on the shelf",
-        "worth_note": "at the prices shown",
-        "low_title": "Running low",
-        "low_none": "Nothing is running low.",
-        "col_product": "Product",
-        "col_kind": "Department",
-        "col_stock": "In stock"
-      },
-      "products": {
-        "title": "Products",
-        "search": "Search by name",
-        "status": "Status",
-        "live": "Live",
-        "draft": "Draft"
-      },
       "kinds": {
         "title": "Departments"
       },
+      "nav": {
+        "catalogue": "Catalogue",
+        "kinds": "Departments",
+        "overview": "Overview",
+        "products": "Products"
+      },
+      "overview": {
+        "col_kind": "Department",
+        "col_product": "Product",
+        "col_stock": "In stock",
+        "drafts": "still in draft",
+        "kinds": "Departments",
+        "low": "Running low",
+        "low_none": "Nothing is running low.",
+        "low_note": "under ten left",
+        "low_title": "Running low",
+        "products": "Products",
+        "title": "Overview",
+        "worth": "Stock on the shelf",
+        "worth_note": "at the prices shown"
+      },
+      "products": {
+        "draft": "Draft",
+        "live": "Live",
+        "search": "Search by name",
+        "status": "Status",
+        "title": "Products"
+      },
       "signin": {
-        "title": "Welcome back",
         "description": "Sign in to run the shop.",
-        "note": "Ask the shop's owner for an account."
+        "note": "Ask the shop's owner for an account.",
+        "title": "Welcome back"
       }
+    },
+    "bag": {
+      "browse": "See the shop",
+      "checkout": "Check out",
+      "description": "What you have chosen.",
+      "drawer_pay": "Check out",
+      "empty": "Nothing in your bag yet.",
+      "heading": "Your bag",
+      "remove": "Remove",
+      "title": "Your bag",
+      "total": "Total"
+    },
+    "checkout": {
+      "description": "Tell us where to send it.",
+      "empty": "Your bag is empty.",
+      "heading": "Check out",
+      "lead": "Send your order and we confirm it by message, with the delivery charge. Nothing is charged on this page.",
+      "summary": "Your order",
+      "title": "Check out",
+      "total": "Total"
+    },
+    "contact": {
+      "address": "Find us",
+      "description": "How to reach the shop.",
+      "email": "Email",
+      "hours": "Open",
+      "lead": "Message us about an order, a product or a return. We answer the same day.",
+      "phone": "Phone",
+      "title": "Contact"
+    },
+    "home": {
+      "description": "A short range of things for the kitchen, the house and the desk, sent the next working day.",
+      "title": "Sample \u0026 Co."
+    },
+    "product": {
+      "add": "Add to bag",
+      "added": "In your bag",
+      "back": "Back to the shop",
+      "buy": "Buy now",
+      "delivery": "Sent the next working day",
+      "in_stock": "In stock",
+      "low": "Only a few left",
+      "missing": "That is not in the shop any more.",
+      "option": "Choose",
+      "out": "Out of stock",
+      "quantity": "Quantity",
+      "related": "More from this department",
+      "returns": "Fourteen days to send it back",
+      "saved": "You save",
+      "spec_department": "Department",
+      "spec_material": "Made of",
+      "spec_options": "Comes in",
+      "tab_about": "About it",
+      "tab_care": "Care",
+      "tab_details": "Details"
+    },
+    "shop": {
+      "clear": "Show everything",
+      "count": "products",
+      "crumb": "Shop",
+      "description": "Everything in the shop, by department.",
+      "empty": "Nothing in the shop matches that.",
+      "filter_department": "Department",
+      "heading": "All departments",
+      "next": "Next",
+      "previous": "Previous",
+      "searching": "Results for",
+      "title": "Shop"
     }
+  },
+  "site": {
+    "description": "A small coffee roastery in District 3, Saigon, roasting about ten beans a week, ground for your brew and delivered across inner HCMC with cash on delivery.",
+    "locale": "vi-VN",
+    "logo": "",
+    "name": "Hạt Mộc Roastery"
   }
 }
