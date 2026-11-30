@@ -53,19 +53,22 @@
         "cta": "Shop the beans",
         "headline": "Roasted on Trần Quốc Thảo, twice a week",
         "href": "/shop",
-        "image": "/images/hero-roaster.jpg"
+        "image": "/images/hero-roaster.jpg",
+        "line": "Beans from Cầu Đất, Sơn La, Đắk Lắk, Ethiopia and Colombia, ground for your brew and brought to your door."
       },
       {
         "cta": "Light roasts",
         "headline": "Ground for your pour-over the day it ships",
         "href": "/shop?roast=light",
-        "image": "/images/hero-pourover.jpg"
+        "image": "/images/hero-pourover.jpg",
+        "line": "Light roasts from Cầu Đất and Ethiopia, ground medium-fine on the morning they leave."
       },
       {
         "cta": "Dark roasts",
         "headline": "A phin as strong as you like it",
         "href": "/shop?roast=dark",
-        "image": "/images/hero-phin.jpg"
+        "image": "/images/hero-phin.jpg",
+        "line": "Honey robusta from Đắk Lắk and our house blend, roasted dark for cà phê sữa đá."
       }
     ]
   },
@@ -108,7 +111,7 @@
       {
         "cta": "Start monthly delivery",
         "href": "/subscribe",
-        "image": "/images/promise-monthly.jpg",
+        "image": "/images/order-band.jpg",
         "title": "A bag every month"
       }
     ],
@@ -266,12 +269,12 @@
         "col_status": "Status",
         "col_stock": "Bags left",
         "col_total": "Total",
-        "collect_note": "on orders out for delivery",
-        "latest_title": "Latest orders",
+        "collect_note": "with couriers",
+        "latest_title": "Orders",
         "low_none": "Nothing is running low.",
         "low_title": "Running low",
-        "new_note": "placed and not yet confirmed",
-        "new_orders": "Orders to confirm",
+        "new_note": "to confirm",
+        "new_orders": "New orders",
         "on_sale": "Beans on sale",
         "sold_out": "sold out",
         "subs": "Monthly deliveries",
@@ -395,7 +398,7 @@
     },
     "home": {
       "description": "Fresh-roasted beans from Cầu Đất, Sơn La, Đắk Lắk, Ethiopia and Colombia, ground for your brew and delivered across inner HCMC.",
-      "title": "Hạt Mộc Roastery — coffee roasted in District 3, Saigon"
+      "title": "Coffee roasted in District 3, Saigon"
     },
     "order": {
       "arrives": "Arrives in",
@@ -511,6 +514,7 @@
       "filter_roast": "Roast",
       "filters": "Filters",
       "heading": "This week's beans",
+      "home": "Home",
       "line": "Roasted on Tuesday and Friday. Every bean comes in 250 g and 500 g bags, ground the way you brew.",
       "more": "Show more beans",
       "price_between": "to",
