@@ -480,6 +480,7 @@
       },
       "related_line": "Other beans grown in the same hills, roasted this week.",
       "related_title": "From the same origin",
+      "review": "review",
       "reviews": "reviews",
       "roasted": "Roasted on",
       "size": "Bag size",
@@ -507,7 +508,7 @@
       "count": "beans",
       "crumb": "Beans",
       "description": "This week's beans from Hạt Mộc Roastery, in 250 g and 500 g bags, by origin, roast and price.",
-      "empty": "Try another roast or origin, or clear the filters to see all twelve.",
+      "empty": "Try another roast or origin, or clear the filters to see every bean.",
       "empty_title": "No bean matches that",
       "filter_origin": "Origin",
       "filter_price": "Price of a 250 g bag",
@@ -548,10 +549,6 @@
         {
           "label": "Price, high to low",
           "value": "-price"
-        },
-        {
-          "label": "Best rated",
-          "value": "-rating"
         }
       ],
       "title": "Beans"
@@ -622,7 +619,7 @@
     }
   },
   "site": {
-    "description": "A small coffee roastery in District 3, Saigon, roasting about ten beans a week, ground for your brew and delivered across inner HCMC with cash on delivery.",
+    "description": "A small coffee roastery in District 3, Saigon, roasting beans from Cầu Đất, Sơn La, Đắk Lắk, Ethiopia and Colombia every Tuesday and Friday, ground for your brew and delivered across inner HCMC with cash on delivery.",
     "locale": "vi-VN",
     "logo": "",
     "name": "Hạt Mộc Roastery"
