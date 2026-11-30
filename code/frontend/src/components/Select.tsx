@@ -18,8 +18,9 @@ import { useEffect, useId, useRef, useState } from "react";
  *
  * WHAT IT IS. A button that says the chosen option, and a listbox under it.
  * The keyboard works the way a listbox is expected to (arrows, Home, End,
- * Enter, Escape, type-ahead), the open list closes on an outside click or a
- * scroll, and the button carries the combobox roles a screen reader needs.
+ * Enter, Escape, type-ahead), the open list closes on an outside press,
+ * Escape or Tab, and the button carries the combobox roles a screen reader
+ * needs.
  *
  * WHAT IT IS NOT. It does not reach for a portal, a popper or a focus trap:
  * a site's select sits in the flow of its own section, and a dependency per
@@ -59,22 +60,29 @@ export default function Select({
   const chosen = options.findIndex((o) => o.value === value);
   const label = chosen >= 0 ? options[chosen].label : placeholder;
 
-  // Closing: an outside click, a scroll of the page under it, or Escape. A
-  // list left open while the page moves is a list floating over the wrong
-  // row, which is worse than no list.
+  // Closing: a press outside the box, Escape or Tab — never a scroll. The
+  // list is placed in the flow under its own button, so when the page moves
+  // it moves with it. A scroll is what happens when the field is brought into
+  // view, when the list itself is scrolled down to its tenth district, and
+  // when a phone's page settles; closing on those left every option below
+  // the first screenful of the list impossible to choose.
   useEffect(() => {
     if (!open) return;
     const away = (e: Event) => {
       if (!box.current?.contains(e.target as Node)) setOpen(false);
     };
-    const shut = () => setOpen(false);
     document.addEventListener("pointerdown", away);
-    window.addEventListener("scroll", shut, true);
     return () => {
       document.removeEventListener("pointerdown", away);
-      window.removeEventListener("scroll", shut, true);
     };
   }, [open]);
+
+  // Opened near the foot of the screen, the list is brought into sight
+  // (clear of the phone's call/Zalo dock, by its scroll margin).
+  useEffect(() => {
+    if (!open) return;
+    document.getElementById(listId)?.scrollIntoView({ block: "nearest" });
+  }, [open, listId]);
 
   const choose = (i: number) => {
     const o = options[i];
@@ -83,7 +91,12 @@ export default function Select({
     setOpen(false);
   };
 
-  const move = (to: number) => setActive(Math.max(0, Math.min(options.length - 1, to)));
+  // The option the keyboard moves to stays in sight inside the list.
+  const move = (to: number) => {
+    const i = Math.max(0, Math.min(options.length - 1, to));
+    setActive(i);
+    document.getElementById(`${listId}-${i}`)?.scrollIntoView({ block: "nearest" });
+  };
 
   // Split in two because the shipped lint's complexity ceiling is 20 and one
   // handler for every key is 22 — which is the rule working: these are two
@@ -164,7 +177,7 @@ export default function Select({
           id={listId}
           role="listbox"
           tabIndex={-1}
-          className="absolute left-0 right-0 top-[calc(100%+4px)] z-20 max-h-64 overflow-auto rounded border border-field bg-surface py-1 shadow-lg"
+          className="absolute left-0 right-0 top-[calc(100%+4px)] z-20 max-h-64 scroll-mb-[var(--dock-space)] overflow-auto overscroll-contain rounded border border-field bg-surface py-1 shadow-lg lg:scroll-mb-4"
         >
           {options.map((o, i) => (
             <li
