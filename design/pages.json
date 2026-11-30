@@ -18,5 +18,6 @@
   { "path": "/admin/kinds", "name": "Origins", "auth": true, "dashboard": true },
   { "path": "/admin/reviews", "name": "Reviews", "auth": true, "dashboard": true },
   { "path": "/admin/team", "name": "Team", "auth": true, "dashboard": true },
+  { "path": "/admin/faqs", "name": "Questions", "auth": true, "dashboard": true },
   { "path": "/admin/settings", "name": "Delivery and terms", "auth": true, "dashboard": true }
 ]
