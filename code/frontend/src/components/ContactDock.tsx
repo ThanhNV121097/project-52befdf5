@@ -15,6 +15,8 @@ import Icon from "./Icon";
  * page with its own fixed bottom bar (a cart's checkout) must not show both:
  * leave the dock out of that page's layout.
  */
+import SocialIcon from "./SocialIcon";
+
 export default function ContactDock() {
   const phone = useContent("contact.phone");
   const zalo = useContent("contact.zalo");
@@ -29,7 +31,7 @@ export default function ContactDock() {
       {chat && (
         <a href={`https://zalo.me/${chat}`} target="_blank" rel="noreferrer" aria-label={zaloLabel}
           className="pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full bg-surface text-ink shadow-lg ring-1 ring-line text-sm font-semibold">
-          Zalo
+          <SocialIcon network="zalo" size={26} />
         </a>
       )}
       {tel && (
