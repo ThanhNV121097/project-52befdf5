@@ -5,30 +5,37 @@ import { Motion } from "./motion";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
 import { useSession } from "./lib/session";
+import About from "./pages/About";
+import AdminFaqs from "./pages/AdminFaqs";
 import AdminKinds from "./pages/AdminKinds";
+import AdminOrder from "./pages/AdminOrder";
+import AdminOrders from "./pages/AdminOrders";
 import AdminOverview from "./pages/AdminOverview";
 import AdminProduct from "./pages/AdminProduct";
 import AdminProducts from "./pages/AdminProducts";
+import AdminReviews from "./pages/AdminReviews";
+import AdminSettings from "./pages/AdminSettings";
 import AdminSignIn from "./pages/AdminSignIn";
+import AdminSubscriptions from "./pages/AdminSubscriptions";
+import AdminTeam from "./pages/AdminTeam";
 import Bag from "./pages/Bag";
 import Checkout from "./pages/Checkout";
 import Contact from "./pages/Contact";
 import Home from "./pages/Home";
+import Order from "./pages/Order";
 import Product from "./pages/Product";
 import Shop from "./pages/Shop";
+import Subscribe from "./pages/Subscribe";
 
 /**
- * Two sites in one address: the shop a customer visits, and the side the
- * shop runs itself from.
+ * Two sites in one address: the roastery's shop, and the side the owner runs
+ * it from. They do not share a shell: a customer's page sits inside the
+ * page's measure above the cream footer; a management page sits in
+ * <DashboardLayout>, which each of them brings with it.
  *
- * They do not share a shell. A customer's page sits inside the page's
- * measure, above the footer's rounded panel; a management page sits in
- * <DashboardLayout>, which each of them brings with it. So the shop's routes
- * are children of one layout route and the management routes are not.
- *
- * THE HOME PAGE DRAWS ITS OWN HEADER. There the header lies across the top of
- * the hero photograph, inside its rounded rectangle, so the hero places it
- * (pages/Home.tsx); on every other page it is the row above the content.
+ * THE HOME PAGE DRAWS ITS OWN HEADER, lying across the top of the hero
+ * photograph (pages/Home.tsx); on every other page it is the row above the
+ * content.
  */
 function Shell() {
   const home = useLocation().pathname === "/";
@@ -44,12 +51,7 @@ function Shell() {
   );
 }
 
-/**
- * The management area's door. Through the scaffold's own session
- * (src/lib/session.ts) and nothing else: the Studio and the walk sign a
- * visitor in by writing THAT session, and a page gated on any other is drawn
- * and walked signed out.
- */
+/** The management area's door, through the scaffold's own session. */
 function SignedIn({ children }: { children: ReactNode }) {
   return useSession() ? <>{children}</> : <Navigate to="/admin/sign-in" replace />;
 }
@@ -63,13 +65,23 @@ export default function App() {
         <Route path="/shop/:id" element={<Product />} />
         <Route path="/bag" element={<Bag />} />
         <Route path="/checkout" element={<Checkout />} />
+        <Route path="/order/:id" element={<Order />} />
+        <Route path="/subscribe" element={<Subscribe />} />
+        <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
       </Route>
       <Route path="/admin/sign-in" element={<AdminSignIn />} />
       <Route path="/admin" element={<SignedIn><AdminOverview /></SignedIn>} />
+      <Route path="/admin/orders" element={<SignedIn><AdminOrders /></SignedIn>} />
+      <Route path="/admin/orders/:id" element={<SignedIn><AdminOrder /></SignedIn>} />
+      <Route path="/admin/subscriptions" element={<SignedIn><AdminSubscriptions /></SignedIn>} />
       <Route path="/admin/products" element={<SignedIn><AdminProducts /></SignedIn>} />
       <Route path="/admin/products/:id" element={<SignedIn><AdminProduct /></SignedIn>} />
       <Route path="/admin/kinds" element={<SignedIn><AdminKinds /></SignedIn>} />
+      <Route path="/admin/reviews" element={<SignedIn><AdminReviews /></SignedIn>} />
+      <Route path="/admin/team" element={<SignedIn><AdminTeam /></SignedIn>} />
+      <Route path="/admin/faqs" element={<SignedIn><AdminFaqs /></SignedIn>} />
+      <Route path="/admin/settings" element={<SignedIn><AdminSettings /></SignedIn>} />
     </Routes>
   );
 }
