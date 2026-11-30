@@ -1,34 +1,91 @@
 import { T, useContent } from "../editable";
 import { usePageMeta } from "../seo";
+import { useCollection } from "../data";
 import ContactForm from "../components/ContactForm";
-import SpecList from "../components/SpecList";
+import { digits } from "../components/ContactDock";
+import Icon, { type IconName } from "../components/Icon";
+import MapEmbed from "../components/MapEmbed";
+import PhotoBand from "../components/PhotoBand";
+import { brown, cream } from "../components/ProductCard";
+import SectionHead from "../components/SectionHead";
+import SocialIcon from "../components/SocialIcon";
+
+interface Faq { id: string; q: string; a: string }
 
 /**
- * How to reach the shop, and the form that reaches it. The details at the
- * left are drawn only where the owner has given them: a shop with no street
- * address shows no "Find us" row, and never a sentence about what is missing.
+ * HOW TO REACH THE ROASTERY. A photograph band with its line on it; then the
+ * five ways in — phone, Zalo, email, the address and the hours, exactly as
+ * the owner gave them, each with its icon and its action — beside the
+ * message form; the map; and the questions people ask most.
  */
 export default function Contact() {
   usePageMeta("pages.contact.title", "pages.contact.description");
   const phone = useContent("contact.phone");
+  const zalo = useContent("contact.zalo");
   const email = useContent("contact.email");
   const address = useContent("contact.address");
-  const hours = useContent("contact.hours");
+  const faqs = useCollection<Faq>("faqs", { pageSize: 20 }).items;
+  const row = (icon: IconName, k: string, value: string, action?: React.ReactNode) => (
+    <li className="flex items-start gap-4 border-b border-line py-5">
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-surface text-accent"><Icon name={icon} size={20} /></span>
+      <div className="min-w-0 flex-1">
+        <T k={k} as="p" className="text-xs uppercase tracking-wider text-ink-soft" />
+        <p className="mt-1 text-lg text-ink">{value}</p>
+      </div>
+      {action}
+    </li>
+  );
+  const link = "self-center whitespace-nowrap text-sm font-medium text-accent underline-offset-4 hover:underline";
   return (
-    <div className="py-8">
-      <h1 data-testid="contact-heading" className="text-[length:var(--size-h1)] leading-tight text-ink"><T k="contact.heading" /></h1>
-      <T k="pages.contact.lead" as="p" className="mt-6 max-w-[52ch] text-sm leading-relaxed text-ink-soft" />
-      <section className="mt-8 flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-14">
-        <ContactForm className="min-w-0 flex-1 lg:max-w-[40rem]" />
-        <div className="rounded bg-surface p-6 lg:w-96 lg:shrink-0">
-          <SpecList items={[
-            [<T key="p" k="pages.contact.phone" />, phone && <a href={`tel:${phone}`} className="font-medium text-accent hover:underline">{phone}</a>],
-            [<T key="e" k="pages.contact.email" />, email && <a href={`mailto:${email}`} className="font-medium text-accent hover:underline">{email}</a>],
-            [<T key="a" k="pages.contact.address" />, address],
-            [<T key="h" k="pages.contact.hours" />, hours],
-          ]} />
+    <div className="pt-8">
+      <PhotoBand image="/images/contact-shop.jpg">
+        <T k="pages.contact.band_title" as="h1" className="max-w-[16ch] font-display text-[length:var(--size-h1)] font-semibold leading-[1.08]" />
+        <div className="flex flex-wrap gap-3">
+          {phone && <a href={`tel:${digits(phone)}`} data-testid="contact-phone" className={`gap-2 ${cream}`}><Icon name="phone" size={18} /><T k="pages.contact.call" /></a>}
+          {zalo && <a href={`https://zalo.me/${digits(zalo)}`} target="_blank" rel="noreferrer" data-testid="contact-zalo" className={`gap-2 ${brown}`}><SocialIcon network="zalo" size={18} /><T k="pages.contact.message" /></a>}
+        </div>
+      </PhotoBand>
+
+      <section className="pt-24">
+        <SectionHead k="pages.contact.ways" />
+        <div className="flex flex-col gap-14 lg:flex-row lg:items-start lg:gap-16">
+          <ul className="border-t border-line lg:w-1/2">
+            {phone && row("phone", "pages.contact.phone", phone, <a href={`tel:${digits(phone)}`} className={link}><T k="pages.contact.call" /></a>)}
+            {zalo && row("chat", "pages.contact.zalo", zalo, <a href={`https://zalo.me/${digits(zalo)}`} target="_blank" rel="noreferrer" className={link}><T k="pages.contact.message" /></a>)}
+            {email && row("mail", "pages.contact.email", email, <a href={`mailto:${email}`} className={link}><T k="pages.contact.write" /></a>)}
+            {address && row("address", "pages.contact.address", address, <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`} target="_blank" rel="noreferrer" className={link}><T k="pages.contact.directions" /></a>)}
+            {row("hours", "pages.contact.hours", useContent("contact.hours"))}
+          </ul>
+          <div className="rounded bg-surface p-6 lg:w-1/2 lg:p-8">
+            <T k="pages.contact.form_title" as="h2" className="font-display text-2xl font-semibold text-ink" />
+            <T k="pages.contact.form_line" as="p" className="mb-6 mt-1 text-sm text-ink-soft" />
+            <ContactForm />
+          </div>
         </div>
       </section>
+
+      {address && (
+        <section className="pt-24">
+          <SectionHead k="pages.contact.map" />
+          <MapEmbed className="h-[26rem] overflow-hidden rounded" />
+        </section>
+      )}
+
+      {faqs.length > 0 && (
+        <section className="pt-24">
+          <SectionHead k="pages.contact.faq" />
+          <div className="mx-auto max-w-3xl divide-y divide-line border-y border-line">
+            {faqs.map((f) => (
+              <details key={f.id} data-record={`faqs:${f.id}`} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl font-semibold text-ink">
+                  {f.q}<span className="shrink-0 text-ink-soft transition-transform group-open:rotate-45"><Icon name="plus" size={20} /></span>
+                </summary>
+                <p className="mt-3 max-w-[65ch] leading-relaxed text-ink-soft">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
