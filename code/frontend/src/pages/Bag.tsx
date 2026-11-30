@@ -29,7 +29,7 @@ export default function Bag() {
   const subtotal = lines.reduce((s, l) => s + l.price * l.qty, 0);
   const count = lines.reduce((n, l) => n + l.qty, 0);
   const remove = useContent("pages.bag.remove");
-  const suggestions = useCollection<Product>("products", { where: { status: "live" }, sort: "-rating", pageSize: 3 }).items;
+  const suggestions = useCollection<Product>("products", { where: { status: "live" }, sort: "-roast_date", pageSize: 3 }).items;
   return (
     <div className="pt-12">
       <header className="mx-auto mb-10 max-w-[36rem] text-center">
