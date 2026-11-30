@@ -1,33 +1,115 @@
+import { useRecord } from "../data";
+
 /**
- * What this shop's records are, as the pages read them. The fields are the
- * ones src/data/schema.json declares; change both together.
+ * What this roastery's records are, as the pages read them. The fields are
+ * the ones src/data/schema.json declares; change both together.
  */
+export type Roast = "light" | "medium" | "dark";
+export type Size = "250g" | "500g";
+export type Grind = "whole" | "phin" | "pour-over" | "espresso";
+
+export const SIZES: readonly Size[] = ["250g", "500g"];
+export const GRINDS: readonly Grind[] = ["whole", "phin", "pour-over", "espresso"];
+export const ROASTS: readonly Roast[] = ["light", "medium", "dark"];
+
 export interface Product {
   id: string;
   name: string;
+  /** The origin's id (categories.json). */
   category: string;
+  roast: Roast;
+  process?: "washed" | "natural" | "honey";
+  /** The 250 g bag. */
   price: number;
-  /** The price before a reduction; drawn struck through beside the price. */
-  was?: number;
-  /** The one fact a buyer compares by, under the name: a size, a capacity. */
-  fact?: string;
+  price_500: number;
+  /** ISO date this batch was roasted. */
+  roast_date?: string;
+  /** 250 g bags left; 0 is sold out until the next roast. */
   stock?: number;
   status?: string;
-  /** Reduced: its old price is shown struck through on its page. */
-  deal?: boolean;
+  fact?: string;
+  notes?: string[];
+  description?: string;
+  brew?: string[];
+  recipe?: string;
+  altitude?: string;
+  variety?: string;
+  producer?: string;
+  rating?: number;
+  review_count?: number;
   image?: string;
   image_back?: string;
   image_detail?: string;
-  options?: string[];
-  material?: string;
-  care?: string;
-  description?: string;
 }
 
+/** An origin: where a bean grows. Stored as the scaffold's "categories". */
 export interface Department {
   id: string;
   name: string;
+  region?: string;
+  line?: string;
   image?: string;
+}
+
+/** The roastery's own terms and figures — one record, src/data/shop.json. */
+export interface Terms {
+  id: string;
+  delivery_fee: number;
+  free_over: number;
+  delivery_days: string;
+  cutoff: string;
+  districts: string[];
+  cancel_window: string;
+  sold_out: string;
+  roast_days: string;
+  sub_discount: number;
+  sub_ship_day: number;
+  sub_rules: string;
+  founded: number;
+  beans_per_week: number;
+  kg_per_week: number;
+  rating: number;
+  review_count: number;
+}
+
+export interface Review {
+  id: string;
+  name: string;
+  district?: string;
+  rating: number;
+  date: string;
+  product?: string;
+  text: string;
+}
+
+export interface TeamMember {
+  id: string;
+  name: string;
+  role: string;
+  line: string;
+  since?: number;
+}
+
+export interface OrderLine {
+  id: string;
+  name: string;
+  variant?: string;
+  qty: number;
+  price: number;
+  image?: string;
+}
+
+export interface Order {
+  id: string;
+  placed: string;
+  status: "new" | "roasting" | "out" | "delivered" | "cancelled";
+  district: string;
+  summary: string;
+  items: OrderLine[];
+  subtotal: number;
+  delivery_fee: number;
+  total: number;
+  payment: string;
 }
 
 /** One link of the header, as content.json holds it. */
@@ -52,7 +134,23 @@ export interface Promise {
   image?: string;
 }
 
-/** Every picture a product has, the main one first. */
+/** Every picture a bean has, the main one first. */
 export function picturesOf(p: Product): string[] {
   return [p.image, p.image_back, p.image_detail].filter((s): s is string => Boolean(s));
+}
+
+/** The price of one bag of a size. */
+export function priceFor(p: Product, size: Size): number {
+  return size === "500g" ? p.price_500 : p.price;
+}
+
+/** The roastery's terms, from src/data/shop.json. */
+export function useTerms(): Terms | undefined {
+  return useRecord<Terms>("shop", "hat-moc").item;
+}
+
+/** What delivery costs on a bag of this value. */
+export function deliveryFor(subtotal: number, terms: Terms | undefined): number {
+  if (!terms || subtotal <= 0) return 0;
+  return subtotal >= terms.free_over ? 0 : terms.delivery_fee;
 }
