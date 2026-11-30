@@ -5,7 +5,10 @@ a soft serif over a plain sans, the goods on pale tiles, every section head
 centred. There is no direction left to choose. This file says how *this*
 business — a small roastery on Trần Quốc Thảo in District 3 that roasts about
 ten beans a week, sells them in 250 g and 500 g bags, grinds to order and takes
-cash on delivery — fills that template.
+cash on delivery — fills that template. (The site never types that figure in:
+/shop and /about count the beans on sale in `products.json`, and every rating
+and review count is worked out from `reviews.json`, so no two pages can
+disagree.)
 
 ## What carries what
 
