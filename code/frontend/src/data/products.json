@@ -88,7 +88,7 @@
     "brew": ["Espresso", "Phin"],
     "recipe": "Espresso: 18 g in, 34 g out, 26 seconds. Phin: 22 g, medium-coarse, 5 minutes.",
     "altitude": "700 m", "variety": "Robusta", "producer": "One family farm in Ea Tân, Krông Năng",
-    "image": "/images/products-dak-lak-fine-robusta-2.jpg", "image_back": "/images/products-dak-lak-fine-robusta.jpg", "image_detail": "",
+    "image": "/images/products-dak-lak-fine-robusta.jpg", "image_back": "/images/products-dak-lak-fine-robusta-2.jpg", "image_detail": "",
     "_source": "assumed",
     "_picture": "stand-in"
   },
