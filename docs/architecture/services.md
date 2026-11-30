@@ -198,7 +198,7 @@ Rules that apply everywhere:
 **Success** — `200`, with `Set-Cookie: hm_session=…`:
 
 ```json
-{ "account": { "id": "0b8f…", "email": "hello@hatmoc.vn", "name": "Owner", "role": "OWNER" } }
+{ "account": { "id": "0b8f…", "email": "hello@hatmoc.vn", "name": "Owner", "role": "owner" } }
 ```
 
 `role` is `owner` or `admin` (lower case, the values of the ERD); nothing else about the account, never a hash.
@@ -539,7 +539,7 @@ The request carries **no price, name, fee or total**; any such key is an undefin
 
 No `monthly` or any price is accepted (undefined field → `MALFORMED_REQUEST`).
 
-**Price rule** — `bag_price`: the bean's price for the size; for the roaster's choice the mean of that size's price over **all** On-sale beans (sold-out ones included), rounded to the nearest 1 000 ₫, halves up: `((2·S + 1000·n) div (2000·n))·1000` with `S` the sum and `n` the count. `full = bag_price × bags`. `monthly = ((2·full·(100 − d) + 100000) div 200000)·1000` with `d` = `shop.sub_discount` (exact integer arithmetic; 2 × 175 000 at 10 % → 315 000; 2 × 190 200→190 000 at 10 % → 342 000; at 0 % → `full`).
+**Price rule** — `bag_price`: the bean's price for the size; for the roaster's choice the mean of that size's price over **all** On-sale beans (sold-out ones included), rounded to the nearest 1 000 ₫, halves up: `((2·S + 1000·n) div (2000·n))·1000` with `S` the sum and `n` the count. `full = bag_price × bags`. `monthly = ((2·full·(100 − d) + 100000) div 200000)·1000` with `d` = `shop.sub_discount` (exact integer arithmetic). Examples: 2 bags at 175 000 with 10 % → 315 000; roaster's choice, mean 190 200 → bag price 190 000, 2 bags with 10 % → 342 000; at 0 % the monthly price is `full`.
 
 **Success** — `201`, `Location: /v1/subscriptions/s-207` (not readable by the public; the header is informational), body `{ "id": "s-207", "monthly": 315000, "status": "active", "started": "2026-11-30" }`. `started` is today in Vietnam time. Stock is not read for update or changed.
 
