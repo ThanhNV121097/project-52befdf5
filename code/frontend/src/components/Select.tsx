@@ -169,6 +169,7 @@ export default function Select({
           {options.map((o, i) => (
             <li
               key={o.value}
+              id={`${listId}-${i}`}
               role="option"
               aria-selected={o.value === value}
               onMouseEnter={() => setActive(i)}
