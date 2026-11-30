@@ -6,7 +6,7 @@ import { useCollection } from "../data";
 import { Picture } from "../picture";
 import { SplitHeading } from "../motion";
 import { formatDate } from "../lib/format";
-import { useTerms, type Department, type Product, type Promise as Promised, type Review, type Slide } from "../lib/shop";
+import { useReviewStats, useTerms, type Department, type Product, type Promise as Promised, type Review, type Slide } from "../lib/shop";
 import { digits } from "../components/ContactDock";
 import Grid from "../components/Grid";
 import Icon from "../components/Icon";
@@ -183,12 +183,13 @@ function Monthly() {
 
 /**
  * What regulars say: three at a time, turned with the template's round arrow
- * pair, under the roastery's average and its count.
+ * pair, under the roastery's average and its count — both worked out from
+ * these same reviews, so they agree with every bean's own.
  */
 function Reviews() {
   const { items, total } = useCollection<Review>("reviews", { sort: "-date", pageSize: 30 });
   const beans = useCollection<Product>("products", { pageSize: 50 }).items;
-  const terms = useTerms();
+  const stats = useReviewStats();
   const prev = useContent("home.reviews.prev");
   const next = useContent("home.reviews.next");
   const [page, setPage] = useState(0);
@@ -200,13 +201,11 @@ function Reviews() {
     <section className="pt-24">
       <SectionHead k="home.reviews" />
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-        {terms && (
-          <p data-record="shop:hat-moc" className="flex items-center gap-3 text-sm text-ink-soft">
-            <span className="font-display text-3xl font-semibold tabular-nums text-ink">{terms.rating.toFixed(1)}</span>
-            <Rating value={terms.rating} />
-            <span><T k="home.reviews.average" /> <span className="tabular-nums">{terms.review_count}</span> <T k="home.reviews.count" /></span>
-          </p>
-        )}
+        <p data-testid="reviews-average" className="flex items-center gap-3 text-sm text-ink-soft">
+          <span className="font-display text-3xl font-semibold tabular-nums text-ink">{stats.average.toFixed(1)}</span>
+          <Rating value={stats.average} />
+          <span><T k="home.reviews.average" /> <span className="tabular-nums">{stats.count}</span> <T k="home.reviews.count" /></span>
+        </p>
         <div className="flex items-center gap-2">
           <button type="button" aria-label={prev} onClick={() => setPage((page + pages - 1) % pages)} className={`${round} border border-line text-ink hover:bg-surface`}><Icon name="back" size={18} /></button>
           <button type="button" aria-label={next} onClick={() => setPage((page + 1) % pages)} className={`${round} bg-accent text-accent-ink`}><Icon name="next" size={18} /></button>
