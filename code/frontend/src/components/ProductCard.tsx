@@ -12,8 +12,8 @@ export const brown = "inline-flex items-center justify-center whitespace-nowrap 
 
 /**
  * A BEAN, AS THIS LOOK SHOWS ONE: its photograph on a pale tile (the second
- * picture under the pointer), then THE PRICE ABOVE THE NAME — the 250 g bag,
- * large, with the origin as a small chip at its right — the name, the
+ * picture under the pointer), then the name, then the price — the 250 g bag,
+ * large, with the origin as a small chip at its right — the
  * flavour notes, the roast scale, and THE PAIR: cream puts a 250 g bag of
  * whole beans in the bag, brown buys it now. A sold-out bean keeps its card
  * and says so instead of offering the pair.
@@ -30,12 +30,12 @@ export default function ProductCard({ product }: { product: Product }) {
     <article data-record={`products:${product.id}`} data-tilt="" className="flex h-full flex-col">
       <Link to={`/shop/${product.id}`} data-testid={`card-${product.id}`} className="group block">
         <ProductImage src={product.image} hover={product.image_back} alt={product.name} aspect="1/1" />
-        <span className="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <span className="mt-5 block text-base font-medium text-ink underline-offset-4 group-hover:underline">{product.name}</span>
+        <span className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           <span className="text-2xl font-semibold tabular-nums tracking-tight text-ink">{formatPrice(product.price)}</span>
           {origin && <span className="rounded-full bg-surface px-2.5 py-0.5 text-[0.6875rem] text-ink-soft">{origin}</span>}
         </span>
-        <span className="mt-2 block text-base font-medium text-ink underline-offset-4 group-hover:underline">{product.name}</span>
-        <span className="mt-1 block text-sm leading-relaxed text-ink-soft">{(product.notes ?? []).join(" · ")}</span>
+        <span className="mt-2 block text-sm leading-relaxed text-ink-soft">{(product.notes ?? []).join(" · ")}</span>
       </Link>
       <RoastScale roast={product.roast} className="mt-3" />
       <div className="mt-auto flex gap-3 pt-5">
