@@ -22,7 +22,7 @@ export default function BagSummary({ subtotal, children, title }: { subtotal: nu
         <T k="pages.bag.delivery" className="text-ink-soft" />
         <span className="tabular-nums text-ink">{delivery === 0 ? <T k="pages.bag.free" /> : formatPrice(delivery)}</span>
       </p>
-      {terms && (
+      {terms && subtotal > 0 && (
         <div>
           <div className="h-1.5 overflow-hidden rounded-full bg-ground" aria-hidden="true">
             <div className="h-full rounded-full bg-accent" style={{ width: `${share}%` }} />
