@@ -175,7 +175,7 @@ export default function Product() {
         ) },
       ]} />
 
-      <RelatedRow<Bean> collection="products" exclude={item.id} where={{ category: item.category, status: "live" }} max={3} className="pt-24"
+      <RelatedRow<Bean> collection="products" exclude={item.id} where={{ status: "live" }} max={3} className="pt-24"
         title={<SectionHead k="pages.product.related" />}>
         {(p) => <ProductCard product={p} />}
       </RelatedRow>
