@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { T } from "../editable";
 import { usePageMeta } from "../seo";
 import { useDemo } from "../lib/demo";
@@ -34,7 +35,7 @@ export default function Checkout() {
         <aside className="rounded bg-surface p-6 lg:sticky lg:top-6 lg:w-[26rem] lg:shrink-0 lg:p-8">
           <T k="pages.checkout.summary" as="h2" className="mb-5 block font-display text-2xl font-semibold text-ink" />
           {lines.length === 0 ? (
-            <T k="pages.checkout.empty" as="p" className="text-sm text-ink-soft" />
+            <p className="mb-6 text-sm text-ink-soft"><T k="pages.checkout.empty" /> <Link to="/shop" className="font-medium text-accent underline-offset-4 hover:underline"><T k="pages.bag.browse" /></Link></p>
           ) : (
             <ul className="mb-6 flex flex-col gap-4">
               {lines.map((l) => (
@@ -55,7 +56,7 @@ export default function Checkout() {
           <BagSummary subtotal={subtotal}>
             {terms && (
               <p data-record="shop:hat-moc" className="flex items-center gap-2 text-xs text-ink-soft">
-                <Icon name="shipping" size={16} /><T k="pages.checkout.delivers_in" /> {terms.delivery_days} · {terms.cutoff}
+                <Icon name="shipping" size={16} /><span><T k="pages.checkout.delivers_in" /> {terms.delivery_days} · {terms.cutoff}</span>
               </p>
             )}
           </BagSummary>
