@@ -43,7 +43,7 @@
     "search": "Search the beans",
     "search_close": "Close search",
     "search_go": "Search",
-    "search_placeholder": "Search by bean, origin or flavour"
+    "search_placeholder": "Search beans, origins or flavours"
   },
   "hero": {
     "next": "Next photograph",
@@ -527,7 +527,7 @@
         "light": "Light",
         "medium": "Medium"
       },
-      "search": "Search by bean, origin or flavour",
+      "search": "Search beans or flavours",
       "search_go": "Search",
       "searching": "Results for",
       "sort": "Sort",
