@@ -21,8 +21,8 @@
       { "action": "type", "selector": "#co-name", "value": "Lan" },
       { "action": "type", "selector": "#co-phone", "value": "0901234567" },
       { "action": "type", "selector": "#co-address", "value": "12 Lý Chính Thắng" },
-      { "action": "press", "selector": "#co-district", "key": "Enter" },
-      { "action": "press", "selector": "#co-district", "key": "Enter" },
+      { "action": "click", "selector": "#co-district" },
+      { "action": "click", "selector": "#co-district-list-1" },
       { "action": "click", "selector": "[data-testid='place-order']" },
       { "action": "expect", "selector": "[data-testid='order-placed']" }
     ]
@@ -60,8 +60,8 @@
       { "action": "type", "selector": "#sub-name", "value": "Minh" },
       { "action": "type", "selector": "#sub-phone", "value": "0909876543" },
       { "action": "type", "selector": "#sub-address", "value": "88 Nguyễn Đình Chiểu" },
-      { "action": "press", "selector": "#sub-district", "key": "Enter" },
-      { "action": "press", "selector": "#sub-district", "key": "Enter" },
+      { "action": "click", "selector": "#sub-district" },
+      { "action": "click", "selector": "#sub-district-list-1" },
       { "action": "click", "selector": "[data-testid='sub-submit']" },
       { "action": "expect", "selector": "[data-testid='sub-confirmed']" }
     ]
