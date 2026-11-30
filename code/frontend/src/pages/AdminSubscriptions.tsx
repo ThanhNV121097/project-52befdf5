@@ -5,14 +5,20 @@ import { columnsOf, useAdminNav } from "./admin-nav";
 /** The monthly deliveries: who, which bean, how many bags, and whether it is running. */
 export default function AdminSubscriptions() {
   const nav = useAdminNav();
-  const s = (k: string) => useContent(`pages.admin.subscriptions.${k}`);
+  const title = useContent("pages.admin.subscriptions.title");
+  const status = useContent("pages.admin.subscriptions.status");
+  const words = {
+    active: useContent("pages.admin.subscriptions.active"),
+    paused: useContent("pages.admin.subscriptions.paused"),
+    cancelled: useContent("pages.admin.subscriptions.cancelled"),
+  };
   return (
     <ListPage
       collection="subscriptions"
-      title={s("title")}
+      title={title}
       nav={nav}
       columns={columnsOf("subscriptions", ["customer", "district", "bean", "size", "grind", "bags", "monthly", "status"])}
-      filters={[{ key: "status", label: s("status"), options: [["active", s("active")], ["paused", s("paused")], ["cancelled", s("cancelled")]] }]}
+      filters={[{ key: "status", label: status, options: Object.entries(words) }]}
     />
   );
 }
