@@ -26,7 +26,13 @@ export default function AdminOverview() {
   const live = beans.filter((p) => p.status === "live");
   const soldOut = live.filter((p) => (p.stock ?? 0) === 0).length;
   const low = live.filter((p) => (p.stock ?? 0) < 15);
-  const statusWord = (s: string) => useContentSafe(s);
+  const words: Record<string, string> = {
+    new: useContent("pages.admin.orders.new"),
+    roasting: useContent("pages.admin.orders.roasting"),
+    out: useContent("pages.admin.orders.out"),
+    delivered: useContent("pages.admin.orders.delivered"),
+    cancelled: useContent("pages.admin.orders.cancelled"),
+  };
   const lowLabels = [
     useContent("pages.admin.overview.col_product"),
     useContent("pages.admin.overview.col_kind"),
@@ -67,7 +73,7 @@ export default function AdminOverview() {
                     <TableCell className="tabular-nums text-ink-soft">{formatDateTime(o.placed)}</TableCell>
                     <TableCell className="text-ink-soft">{o.district}</TableCell>
                     <TableCell className="text-right tabular-nums">{formatPrice(o.total)}</TableCell>
-                    <TableCell><Badge tone={toneOf(o.status)}>{statusWord(o.status)}</Badge></TableCell>
+                    <TableCell><Badge tone={toneOf(o.status)}>{words[o.status] ?? o.status}</Badge></TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -81,9 +87,4 @@ export default function AdminOverview() {
       ]}
     />
   );
-}
-
-/** A status's word from content.json (pages.admin.orders.<status>). */
-function useContentSafe(status: string): string {
-  return useContent(`pages.admin.orders.${status}`) || status;
 }
