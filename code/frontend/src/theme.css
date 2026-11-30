@@ -105,6 +105,17 @@
   /* The dark button that sits on a photograph, and the white one. */
   --pill-dark: #352818;
   --pill-light: #FFFFFF;
+
+  /* The one band of soft colour: the monthly delivery on the home page. */
+  --accent-soft: #EDE2D2;
+
+  /* The roast scale: three dots on every bean, filled to its roast, in the
+     colour a bean is at that roast. Read on the white ground and on the
+     cream tile alike. */
+  --roast-light: #B98A5C;
+  --roast-medium: #7E5130;
+  --roast-dark: #3A2414;
+  --roast-empty: rgba(51, 39, 27, 0.16);
 }
 
 /* THE MANAGEMENT AREA IS AN APPLICATION, AND IT IS NOT THIS SITE.
