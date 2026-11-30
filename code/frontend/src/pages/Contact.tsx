@@ -1,3 +1,4 @@
+import { type ReactNode } from "react";
 import { T, useContent } from "../editable";
 import { usePageMeta } from "../seo";
 import { useCollection } from "../data";
@@ -24,8 +25,9 @@ export default function Contact() {
   const zalo = useContent("contact.zalo");
   const email = useContent("contact.email");
   const address = useContent("contact.address");
+  const hours = useContent("contact.hours");
   const faqs = useCollection<Faq>("faqs", { pageSize: 20 }).items;
-  const row = (icon: IconName, k: string, value: string, action?: React.ReactNode) => (
+  const row = (icon: IconName, k: string, value: string, action?: ReactNode) => (
     <li className="flex items-start gap-4 border-b border-line py-5">
       <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-surface text-accent"><Icon name={icon} size={20} /></span>
       <div className="min-w-0 flex-1">
@@ -54,7 +56,7 @@ export default function Contact() {
             {zalo && row("chat", "pages.contact.zalo", zalo, <a href={`https://zalo.me/${digits(zalo)}`} target="_blank" rel="noreferrer" className={link}><T k="pages.contact.message" /></a>)}
             {email && row("mail", "pages.contact.email", email, <a href={`mailto:${email}`} className={link}><T k="pages.contact.write" /></a>)}
             {address && row("address", "pages.contact.address", address, <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`} target="_blank" rel="noreferrer" className={link}><T k="pages.contact.directions" /></a>)}
-            {row("hours", "pages.contact.hours", useContent("contact.hours"))}
+            {hours && row("hours", "pages.contact.hours", hours)}
           </ul>
           <div className="rounded bg-surface p-6 lg:w-1/2 lg:p-8">
             <T k="pages.contact.form_title" as="h2" className="font-display text-2xl font-semibold text-ink" />
