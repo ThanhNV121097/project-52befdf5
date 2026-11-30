@@ -41,7 +41,7 @@ export default function Contact() {
   return (
     <div className="pt-8">
       <PhotoBand image="/images/contact-shop.jpg" aside={hours && (
-        <p className="flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--pill-dark)] px-5 py-3 text-sm"><Icon name="hours" size={18} /><T k="pages.contact.hours" />: {hours}</p>
+        <p className="flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--pill-dark)] px-5 py-3 text-sm"><Icon name="hours" size={18} /><span><T k="pages.contact.hours" />: {hours}</span></p>
       )}>
         <T k="pages.contact.band_title" as="h1" className="max-w-[16ch] font-display text-[length:var(--size-h1)] font-semibold leading-[1.08]" />
         <div className="flex flex-wrap gap-3">
