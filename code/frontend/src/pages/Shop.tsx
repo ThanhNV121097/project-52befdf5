@@ -60,6 +60,7 @@ export default function Shop() {
   const searchLabel = useContent("pages.shop.search");
   const [q, setQ] = useState(t.q);
   const [filters, setFilters] = useState(false);
+  const homeLabel = useContent("pages.shop.home");
   useEffect(() => { setQ(t.q); }, [t.q]);
   const search = (e: FormEvent) => { e.preventDefault(); t.setQ(q.trim()); };
   const one = t.list("category").length === 1 ? origins.find((d) => d.id === t.list("category")[0]) : undefined;
@@ -67,16 +68,16 @@ export default function Shop() {
   return (
     <div className="pt-10">
       <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-1.5 text-sm text-ink-soft">
-        <Link to="/" className="grid h-6 place-items-center hover:text-ink"><Icon name="home" size={16} label="Home" /></Link>
-        <Icon name="next" size={14} />
-        <Link to="/shop" className="hover:text-ink"><T k="pages.shop.crumb" /></Link>
-        {one && (<><Icon name="next" size={14} /><span className="text-ink">{one.name}</span></>)}
+        <Link to="/" className="grid h-6 place-items-center hover:text-ink"><Icon name="home" size={16} label={homeLabel} /></Link>
+        <Icon name="next" size={16} />
+        <Link to="/shop" className="whitespace-nowrap hover:text-ink"><T k="pages.shop.crumb" /></Link>
+        {one && (<><Icon name="next" size={16} /><span className="text-ink">{one.name}</span></>)}
       </nav>
 
       <header className="mx-auto mb-10 max-w-[40rem] text-center">
         <h1 className="text-[length:var(--size-h1)] leading-[1.1] text-ink">{one ? one.name : <T k="pages.shop.heading" />}</h1>
-        {one?.line ? <p className="mx-auto mt-3 max-w-[30rem] text-sm leading-relaxed text-ink-soft">{one.line}</p>
-          : <T k="pages.shop.line" as="p" className="mx-auto mt-3 max-w-[30rem] text-sm leading-relaxed text-ink-soft" />}
+        {one?.line ? <p className="mx-auto mt-5 max-w-[30rem] text-sm leading-relaxed text-ink-soft">{one.line}</p>
+          : <T k="pages.shop.line" as="p" className="mx-auto mt-5 max-w-[30rem] text-sm leading-relaxed text-ink-soft" />}
         <p data-testid="shop-count" className="mt-4 text-sm text-ink-soft">
           <span className="font-display text-2xl font-semibold tabular-nums text-ink">{total}</span>{" "}<T k="pages.shop.count" />
         </p>
@@ -142,7 +143,7 @@ export default function Shop() {
               </button>
             </div>
           ) : (
-            <Grid count={items.length} max={3}>
+            <Grid count={items.length} max={3} phone={1}>
               {items.map((p) => <ProductCard key={p.id} product={p} />)}
             </Grid>
           )}
