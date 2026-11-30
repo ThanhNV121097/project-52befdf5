@@ -4,7 +4,7 @@ import { usePageMeta } from "../seo";
 import { useCollection } from "../data";
 import { Picture } from "../picture";
 import { formatDate } from "../lib/format";
-import { useTerms, type Review, type TeamMember } from "../lib/shop";
+import { useReviewStats, useTerms, type Product, type Review, type TeamMember } from "../lib/shop";
 import Grid from "../components/Grid";
 import Icon, { type IconName } from "../components/Icon";
 import PhotoBand from "../components/PhotoBand";
@@ -27,6 +27,10 @@ export default function About() {
   const steps = useList<{ title: string; text: string; icon: IconName }>("pages.about.process");
   const team = useCollection<TeamMember>("team", { pageSize: 12 }).items;
   const reviews = useCollection<Review>("reviews", { sort: "-date", pageSize: 6 }).items;
+  // The figures that are counts are counted: the beans on sale are the ones
+  // /shop lists, the rating is the reviews' own average.
+  const beans = useCollection<Product>("products", { where: { status: "live" }, pageSize: 1 }).total;
+  const stats = useReviewStats();
   const figure = "font-display text-5xl font-semibold tabular-nums tracking-tight text-ink lg:text-6xl";
   return (
     <div className="pt-8">
@@ -56,9 +60,9 @@ export default function About() {
           <SectionHead k="pages.about.figures_head" />
           <div className="grid grid-cols-2 border-y border-line lg:grid-cols-4">
             <div className="border-b border-r border-line p-6 lg:border-b-0 lg:p-8"><p className={figure}><span data-count="">{terms.founded}</span></p><p className="mt-2 text-sm text-ink-soft"><T k="pages.about.fig_founded" /></p></div>
-            <div className="border-b border-line p-6 lg:border-b-0 lg:border-r lg:p-8"><p className={figure}><span data-count="">{terms.beans_per_week}</span></p><p className="mt-2 text-sm text-ink-soft"><T k="pages.about.fig_beans" /></p></div>
+            <div className="border-b border-line p-6 lg:border-b-0 lg:border-r lg:p-8"><p className={figure}><span data-count="" data-testid="about-beans">{beans}</span></p><p className="mt-2 text-sm text-ink-soft"><T k="pages.about.fig_beans" /></p></div>
             <div className="border-r border-line p-6 lg:p-8"><p className={figure}><span data-count="">{terms.kg_per_week}</span></p><p className="mt-2 text-sm text-ink-soft"><T k="pages.about.fig_kg" /></p></div>
-            <div className="p-6 lg:p-8"><p className={figure}><span>{terms.rating.toFixed(1)}</span></p><p className="mt-2 text-sm text-ink-soft"><T k="pages.about.fig_rating" /></p></div>
+            <div className="p-6 lg:p-8"><p className={figure}><span>{stats.average.toFixed(1)}</span></p><p className="mt-2 text-sm text-ink-soft"><T k="pages.about.fig_rating" /></p></div>
           </div>
         </section>
       )}
