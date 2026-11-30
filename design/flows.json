@@ -22,7 +22,8 @@
       { "action": "type", "selector": "#co-phone", "value": "0901234567" },
       { "action": "type", "selector": "#co-address", "value": "12 Lý Chính Thắng" },
       { "action": "click", "selector": "#co-district" },
-      { "action": "click", "selector": "#co-district-list-1" },
+      { "action": "click", "selector": "#co-district-list-10" },
+      { "action": "expect", "selector": "#co-district", "text": "Bình Thạnh" },
       { "action": "click", "selector": "[data-testid='place-order']" },
       { "action": "expect", "selector": "[data-testid='order-placed']" }
     ]
@@ -61,7 +62,8 @@
       { "action": "type", "selector": "#sub-phone", "value": "0909876543" },
       { "action": "type", "selector": "#sub-address", "value": "88 Nguyễn Đình Chiểu" },
       { "action": "click", "selector": "#sub-district" },
-      { "action": "click", "selector": "#sub-district-list-1" },
+      { "action": "click", "selector": "#sub-district-list-16" },
+      { "action": "expect", "selector": "#sub-district", "text": "Thủ Đức" },
       { "action": "click", "selector": "[data-testid='sub-submit']" },
       { "action": "expect", "selector": "[data-testid='sub-confirmed']" }
     ]
