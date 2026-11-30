@@ -91,12 +91,12 @@ function Hero() {
   return (
     <section className="relative mx-[calc(50%-50vw)] flex min-h-[34rem] flex-col justify-center overflow-hidden bg-[var(--photo-deep)] text-[var(--on-photo)] lg:h-[min(44rem,calc(100svh-1rem))]">
       {slide?.image && <Picture key={slide.image} src={slide.image} alt="" loading="eager" motion="parallax" width={1600} height={900} className="absolute inset-0 h-full w-full object-cover" />}
-      <span className="absolute inset-0 bg-[linear-gradient(180deg,var(--scrim),transparent_11rem),linear-gradient(0deg,var(--scrim),transparent_90%)] lg:bg-[linear-gradient(180deg,var(--scrim),transparent_11rem),linear-gradient(90deg,var(--scrim),transparent_62%)]" />
+      <span className="absolute inset-0 bg-[linear-gradient(180deg,var(--scrim),transparent_11rem),linear-gradient(90deg,var(--scrim),transparent_90%),linear-gradient(0deg,var(--scrim),transparent_90%)] lg:bg-[linear-gradient(180deg,var(--scrim),transparent_11rem),linear-gradient(90deg,var(--scrim),var(--scrim)_18%,transparent_70%)]" />
       <SiteHeader over />
       {slide && (
         <div className="relative mx-auto w-full max-w-page px-[var(--gutter)] pt-[var(--header-h)]">
-          <SplitHeading key={i} k={`hero.slides.${i}.headline`} as="h1" className="max-w-[13ch] text-[length:var(--size-h1)] leading-[1.08]" />
-          <T k={`hero.slides.${i}.line`} as="p" className="mt-5 max-w-[42ch] text-base leading-relaxed [text-shadow:0_1px_12px_var(--scrim)] lg:text-lg" />
+          <SplitHeading key={i} k={`hero.slides.${i}.headline`} as="h1" className="max-w-[13ch] text-[length:var(--size-h1)] leading-[1.08] [text-shadow:0_1px_3px_var(--scrim)]" />
+          <T k={`hero.slides.${i}.line`} as="p" className="mt-5 max-w-[38ch] text-base leading-relaxed [text-shadow:0_1px_3px_var(--scrim),0_0_14px_var(--scrim)] lg:text-lg" />
           <Link to={slide.href} data-testid="hero-cta" data-magnetic="" className={`mt-8 ${cream} px-7 py-3 text-base`}><T k={`hero.slides.${i}.cta`} /></Link>
         </div>
       )}
