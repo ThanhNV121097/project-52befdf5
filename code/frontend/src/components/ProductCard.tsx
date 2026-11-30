@@ -30,7 +30,7 @@ export default function ProductCard({ product }: { product: Product }) {
     <article data-record={`products:${product.id}`} data-tilt="" className="flex h-full flex-col">
       <Link to={`/shop/${product.id}`} data-testid={`card-${product.id}`} className="group block">
         <ProductImage src={product.image} hover={product.image_back} alt={product.name} aspect="1/1" />
-        <span className="mt-5 flex items-center justify-between gap-3">
+        <span className="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           <span className="text-2xl font-semibold tabular-nums tracking-tight text-ink">{formatPrice(product.price)}</span>
           {origin && <span className="rounded-full bg-surface px-2.5 py-0.5 text-[0.6875rem] text-ink-soft">{origin}</span>}
         </span>
