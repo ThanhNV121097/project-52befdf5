@@ -63,7 +63,7 @@ export default function About() {
 
       <section className="pt-24">
         <SectionHead k="pages.about.process_head" />
-        <ol className="grid gap-px overflow-hidden rounded bg-line sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="grid gap-px overflow-hidden rounded bg-line md:grid-cols-5">
           {steps.map((s, i) => (
             <li key={s.title} className="flex flex-col gap-3 bg-surface p-6">
               <span className="flex items-center justify-between text-accent"><Icon name={s.icon} size={26} /><span className="font-display text-2xl font-semibold tabular-nums text-ink-soft">{i + 1}</span></span>
