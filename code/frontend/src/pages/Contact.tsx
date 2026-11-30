@@ -40,7 +40,9 @@ export default function Contact() {
   const link = "self-center whitespace-nowrap text-sm font-medium text-accent underline-offset-4 hover:underline";
   return (
     <div className="pt-8">
-      <PhotoBand image="/images/contact-shop.jpg">
+      <PhotoBand image="/images/contact-shop.jpg" aside={hours && (
+        <p className="flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--pill-dark)] px-5 py-3 text-sm"><Icon name="hours" size={18} /><T k="pages.contact.hours" />: {hours}</p>
+      )}>
         <T k="pages.contact.band_title" as="h1" className="max-w-[16ch] font-display text-[length:var(--size-h1)] font-semibold leading-[1.08]" />
         <div className="flex flex-wrap gap-3">
           {phone && <a href={`tel:${digits(phone)}`} data-testid="contact-phone" className={`gap-2 ${cream}`}><Icon name="phone" size={18} /><T k="pages.contact.call" /></a>}
@@ -69,7 +71,17 @@ export default function Contact() {
       {address && (
         <section className="pt-24">
           <SectionHead k="pages.contact.map" />
-          <MapEmbed className="h-[26rem] overflow-hidden rounded" />
+          <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
+            <MapEmbed className="h-[26rem] overflow-hidden rounded" />
+            <div className="flex flex-col justify-between gap-8 rounded bg-surface p-6 lg:p-8">
+              <div className="flex flex-col gap-4">
+                <span className="grid h-11 w-11 place-items-center rounded-full bg-ground text-accent"><Icon name="address" size={20} /></span>
+                <p className="font-display text-2xl font-semibold leading-snug text-ink">{address}</p>
+                <p className="flex items-center gap-2 text-sm text-ink-soft"><Icon name="hours" size={16} />{hours}</p>
+              </div>
+              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`} target="_blank" rel="noreferrer" className={`gap-2 ${brown}`}><Icon name="arrow-out" size={16} /><T k="pages.contact.directions" /></a>
+            </div>
+          </div>
         </section>
       )}
 
