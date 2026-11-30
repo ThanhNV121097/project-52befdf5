@@ -95,10 +95,8 @@ function Hero() {
       <SiteHeader over />
       {slide && (
         <div className="relative mx-auto w-full max-w-page px-[var(--gutter)] pt-[var(--header-h)]">
-          <div className="[text-shadow:0_2px_24px_var(--scrim)]">
-            <SplitHeading key={i} k={`hero.slides.${i}.headline`} as="h1" className="max-w-[13ch] text-[length:var(--size-h1)] leading-[1.08]" />
-            <T k={`hero.slides.${i}.line`} as="p" className="mt-5 max-w-[42ch] text-base leading-relaxed lg:text-lg" />
-          </div>
+          <SplitHeading key={i} k={`hero.slides.${i}.headline`} as="h1" className="max-w-[13ch] text-[length:var(--size-h1)] leading-[1.08]" />
+          <T k={`hero.slides.${i}.line`} as="p" className="mt-5 max-w-[42ch] text-base leading-relaxed [text-shadow:0_1px_12px_var(--scrim)] lg:text-lg" />
           <Link to={slide.href} data-testid="hero-cta" data-magnetic="" className={`mt-8 ${cream} px-7 py-3 text-base`}><T k={`hero.slides.${i}.cta`} /></Link>
         </div>
       )}
