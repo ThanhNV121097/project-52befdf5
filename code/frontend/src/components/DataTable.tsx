@@ -105,7 +105,7 @@ export default function DataTable<T>({
                 >
                   {c.sortable && onSort ? (
                     <button type="button" onClick={() => onSort(c.key)}
-                      className={`inline-flex items-center gap-1 hover:text-ink ${c.align === "right" ? "flex-row-reverse" : ""}`}>
+                      className="inline-flex items-center gap-1 hover:text-ink">
                       {c.label}
                       <span aria-hidden="true" className="text-[0.75em]">{arrow(sort, c.key)}</span>
                     </button>
