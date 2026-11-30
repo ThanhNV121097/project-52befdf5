@@ -1,0 +1,100 @@
+[
+  {
+    "name": "From the hero to the shop",
+    "steps": [
+      {
+        "action": "open",
+        "path": "/"
+      },
+      {
+        "action": "click",
+        "selector": "[data-testid='hero-cta']"
+      },
+      {
+        "action": "expect",
+        "selector": "[data-testid='shop-count']"
+      }
+    ]
+  },
+  {
+    "name": "Buy a thing now from its card",
+    "steps": [
+      {
+        "action": "open",
+        "path": "/"
+      },
+      {
+        "action": "click",
+        "selector": "[data-testid='buy-stoneware-teapot']"
+      },
+      {
+        "action": "expect",
+        "selector": "[data-testid='place-order']"
+      }
+    ]
+  },
+  {
+    "name": "Put a thing in the bag and check out",
+    "steps": [
+      {
+        "action": "open",
+        "path": "/shop/stoneware-teapot"
+      },
+      {
+        "action": "click",
+        "selector": "[data-testid='product-add']"
+      },
+      {
+        "action": "open",
+        "path": "/bag"
+      },
+      {
+        "action": "expect",
+        "selector": "[data-testid='bag-line-stoneware-teapot']"
+      },
+      {
+        "action": "click",
+        "selector": "[data-testid='bag-checkout']"
+      },
+      {
+        "action": "expect",
+        "selector": "[data-testid='place-order']"
+      }
+    ]
+  },
+  {
+    "name": "Open a collection from the mosaic",
+    "steps": [
+      {
+        "action": "open",
+        "path": "/"
+      },
+      {
+        "action": "click",
+        "selector": "[data-testid='collection-audio']"
+      },
+      {
+        "action": "expect",
+        "selector": "[data-testid='card-over-ear']"
+      }
+    ]
+  },
+  {
+    "name": "Turn the hero to its next photograph",
+    "steps": [
+      {
+        "action": "open",
+        "path": "/"
+      },
+      {
+        "action": "click",
+        "selector": "[data-testid='hero-next']"
+      },
+      {
+        "action": "expect",
+        "selector": "[data-testid='hero-cta']",
+        "text": "Shop the kitchen"
+      }
+    ]
+  }
+]

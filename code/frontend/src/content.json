@@ -1,0 +1,238 @@
+{
+  "site": {
+    "name": "Sample & Co.",
+    "logo": "",
+    "description": "A short range of things for the kitchen, the house and the desk, sent the next working day.",
+    "locale": "vi-VN"
+  },
+  "nav": {
+    "links": [
+      {
+        "label": "Shop",
+        "href": "/shop"
+      },
+      {
+        "label": "Kitchen",
+        "href": "/shop?category=kitchen"
+      },
+      {
+        "label": "Home",
+        "href": "/shop?category=home"
+      },
+      {
+        "label": "Bags",
+        "href": "/shop?category=bags"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    ],
+    "cta": {
+      "label": "Shop",
+      "href": "/shop"
+    },
+    "menu": {
+      "open": "Open menu",
+      "close": "Close menu"
+    }
+  },
+  "header": {
+    "search": "Search the shop",
+    "account": "Shop sign-in",
+    "bag": "Bag"
+  },
+  "hero": {
+    "slides": [
+      {
+        "headline": "Things that earn their place every day",
+        "cta": "Shop now",
+        "href": "/shop",
+        "image": ""
+      },
+      {
+        "headline": "A kitchen that works as hard as you do",
+        "cta": "Shop the kitchen",
+        "href": "/shop?category=kitchen",
+        "image": ""
+      }
+    ]
+  },
+  "home": {
+    "promises": [
+      {
+        "title": "Made to be used, comfortable to live with, and always in stock.",
+        "cta": "Find yours",
+        "href": "/shop",
+        "image": ""
+      },
+      {
+        "title": "New this month. A short list, each one chosen by hand.",
+        "cta": "See what is new",
+        "href": "/shop",
+        "image": ""
+      },
+      {
+        "title": "For the desk",
+        "cta": "Shop audio",
+        "href": "/shop?category=audio",
+        "image": ""
+      }
+    ],
+    "goods": {
+      "title": "Newly arrived in the shop",
+      "line": "From the kitchen to the desk — a short range, each thing chosen to be used every day.",
+      "more": "See everything"
+    },
+    "collections": {
+      "title": "Find it by collection",
+      "line": "Four parts of the house, and what we keep for each of them.",
+      "cta": "View all"
+    },
+    "add": "Add to cart",
+    "buy": "Buy now"
+  },
+  "footer": {
+    "line": "Sample & Co. — things for the kitchen, the house and the desk.",
+    "departments": "Collections",
+    "help": "Help",
+    "contact": "Contact us",
+    "bag": "Your bag",
+    "admin": "Shop sign-in"
+  },
+  "credits": {
+    "label": "Photos"
+  },
+  "contact": {
+    "heading": "Ask us anything",
+    "phone": "",
+    "zalo": "",
+    "email": "",
+    "address": "",
+    "hours": "",
+    "dock": {
+      "call": "Call us",
+      "zalo": "Message us on Zalo"
+    },
+    "form": {
+      "name": "Your name",
+      "reply_to": "Phone or email",
+      "message": "Your message",
+      "send": "Send",
+      "sending": "Sending…",
+      "sent": "Thank you — we have your message and will answer soon.",
+      "offline": "This form is not connected yet — call or message us instead.",
+      "fields": {
+        "address": "Where to deliver"
+      }
+    }
+  },
+  "pages": {
+    "home": {
+      "title": "Sample & Co.",
+      "description": "A short range of things for the kitchen, the house and the desk, sent the next working day."
+    },
+    "shop": {
+      "title": "Shop",
+      "description": "Everything in the shop, by department.",
+      "heading": "All departments",
+      "crumb": "Shop",
+      "count": "products",
+      "filter_department": "Department",
+      "clear": "Show everything",
+      "empty": "Nothing in the shop matches that.",
+      "searching": "Results for",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "product": {
+      "missing": "That is not in the shop any more.",
+      "back": "Back to the shop",
+      "option": "Choose",
+      "quantity": "Quantity",
+      "add": "Add to bag",
+      "added": "In your bag",
+      "in_stock": "In stock",
+      "low": "Only a few left",
+      "out": "Out of stock",
+      "saved": "You save",
+      "delivery": "Sent the next working day",
+      "returns": "Fourteen days to send it back",
+      "tab_about": "About it",
+      "tab_details": "Details",
+      "tab_care": "Care",
+      "spec_department": "Department",
+      "spec_material": "Made of",
+      "spec_options": "Comes in",
+      "related": "More from this department",
+      "buy": "Buy now"
+    },
+    "bag": {
+      "title": "Your bag",
+      "description": "What you have chosen.",
+      "heading": "Your bag",
+      "empty": "Nothing in your bag yet.",
+      "browse": "See the shop",
+      "total": "Total",
+      "checkout": "Check out",
+      "remove": "Remove",
+      "drawer_pay": "Check out"
+    },
+    "checkout": {
+      "title": "Check out",
+      "description": "Tell us where to send it.",
+      "heading": "Check out",
+      "lead": "Send your order and we confirm it by message, with the delivery charge. Nothing is charged on this page.",
+      "summary": "Your order",
+      "total": "Total",
+      "empty": "Your bag is empty."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "How to reach the shop.",
+      "lead": "Message us about an order, a product or a return. We answer the same day.",
+      "phone": "Phone",
+      "email": "Email",
+      "address": "Find us",
+      "hours": "Open"
+    },
+    "admin": {
+      "nav": {
+        "overview": "Overview",
+        "catalogue": "Catalogue",
+        "products": "Products",
+        "kinds": "Departments"
+      },
+      "overview": {
+        "title": "Overview",
+        "products": "Products",
+        "drafts": "still in draft",
+        "kinds": "Departments",
+        "low": "Running low",
+        "low_note": "under ten left",
+        "worth": "Stock on the shelf",
+        "worth_note": "at the prices shown",
+        "low_title": "Running low",
+        "low_none": "Nothing is running low.",
+        "col_product": "Product",
+        "col_kind": "Department",
+        "col_stock": "In stock"
+      },
+      "products": {
+        "title": "Products",
+        "search": "Search by name",
+        "status": "Status",
+        "live": "Live",
+        "draft": "Draft"
+      },
+      "kinds": {
+        "title": "Departments"
+      },
+      "signin": {
+        "title": "Welcome back",
+        "description": "Sign in to run the shop.",
+        "note": "Ask the shop's owner for an account."
+      }
+    }
+  }
+}
