@@ -67,13 +67,13 @@ Each story is built, reviewed, tested and merged on its own.
 | # | Story | Module | Priority | Status |
 |---|---|---|---|---|
 | 1 | The site as designed | site | P1 | done |
-| 2 | Site data from the database | data | P1 | planned |
-| 3 | Owner and admin sign-in | auth | P1 | planned |
-| 4 | Admin: manage beans and site content | admin | P1 | planned |
-| 5 | Place orders and monthly deliveries | orders | P1 | planned |
-| 6 | Manage orders and monthly deliveries | orders | P1 | planned |
-| 7 | Manage admin accounts | auth | P3 | planned |
-| 8 | Create orders from monthly deliveries automatically | orders | P3 | planned |
+| 2 | Site data from the database | data | P1 | in progress |
+| 3 | Owner and admin sign-in | auth | P1 | in progress |
+| 4 | Admin: manage beans and site content | admin | P1 | in progress |
+| 5 | Place orders and monthly deliveries | orders | P1 | in progress |
+| 6 | Manage orders and monthly deliveries | orders | P1 | in progress |
+| 7 | Manage admin accounts | auth | P3 | in progress |
+| 8 | Create orders from monthly deliveries automatically | orders | P3 | in progress |
 
 ## Built with
 
